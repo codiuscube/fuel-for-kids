@@ -621,11 +621,12 @@ export const OPTIONS=[
   awd:"RWD on this car — 4x4 was optional",mpg:19,mpgLab:"19",ins:12000,res:17500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
   url:"https://www.bbmotors.com/used-New+Braunfels-2024-Ford-Expedition-XLT-1FMJU1H81REA15241?store=105797",lt:"View this listing"},
  // Bluebonnet Ford, New Braunfels, added 4 Dec 2026 at Cody's request. VIN
- // 1FMJU1K85REA69621, Oxford White, 14,448 mi. Ford's window sticker: LIMITED
+ // 1FMJU1K85REA69621, Oxford White, 50,019 mi (corrected the same day: 14,448
+ // was the page's "below market average" figure, not the odometer). Ford's window sticker: LIMITED
  // 4X2, 7-PASSENGER, 2ND ROW CAPTAIN CHAIR SEATS, $70,305 MSRP. $42,780
  // posted: $41,995 + $225 doc + $61 inventory tax + $499 Bluebonnet Care Package.
- {n:"Ford Expedition Limited",y:"2024 · 14k mi · captains · RWD · $42,780",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:42780,cash:0,apr:.0449,offer:"Bluebonnet Ford, New Braunfels — price includes the $499 Bluebonnet Care Package",
-  awd:"RWD on this car — 4x4 was optional",mpg:19,mpgLab:"19",ins:12500,res:20500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
+ {n:"Ford Expedition Limited",y:"2024 · 50k mi · captains · RWD · $42,780",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:42780,cash:0,apr:.0449,offer:"Bluebonnet Ford, New Braunfels — price includes the $499 Bluebonnet Care Package",
+  awd:"RWD on this car — 4x4 was optional",mpg:19,mpgLab:"19",ins:12500,res:18500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
   vin:"1FMJU1K85REA69621", url:"https://www.bbmotors.com/used-New+Braunfels-2024-Ford-Expedition-Limited-1FMJU1K85REA69621",lt:"View this listing"},
  // Ancira Winton Chevrolet, San Antonio, added 4 Dec 2026 at Cody's request.
  // VIN 1FMJU1RG2PEA53953, white, 44,602 mi, CARFAX one-owner, dealer-certified
