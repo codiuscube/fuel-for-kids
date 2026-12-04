@@ -64,7 +64,10 @@ rather than the full page text:
     head: t.slice(0, 400) }; })()
 ```
 
-Look at `head` before trusting `price`: on a sold cars.com page the first
+Read mileage from the page's own Mileage / Odometer field, never the first
+"N miles" in the text: dealer pages also say "Odometer is 14448 miles below
+market average", which put a 50k-mile Expedition on the page at 14k (4 Dec
+2026). Look at `head` before trusting `price`: on a sold cars.com page the first
 price can belong to a *similar* car. Site notes:
 
 - **cars.com** shows "Performing security verification" first. Wait about
