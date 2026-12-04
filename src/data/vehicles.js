@@ -613,6 +613,16 @@ export const OPTIONS=[
  {n:"Ford Expedition XLT",y:"2024 · 51k mi · captains · RWD · $40,777",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:40777,cash:0,apr:.0449,offer:"Bluebonnet Ford, New Braunfels — Blue Certified; price includes a $499 add-on",
   awd:"RWD on this car — 4x4 was optional",mpg:19,mpgLab:"19",ins:12000,res:17500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
   url:"https://www.bbmotors.com/used-New+Braunfels-2024-Ford-Expedition-XLT-1FMJU1H81REA15241?store=105797",lt:"View this listing"},
+ // Ancira Winton Chevrolet, San Antonio, added 4 Dec 2026 at Cody's request.
+ // VIN 1FMJU1RG2PEA53953, white, 44,602 mi, CARFAX one-owner, dealer-certified
+ // (3 mo / 3,000 mi). $48,226 all-in: $47,991 + $225 doc + $10 deputy fee.
+ // Timberline is the off-road trim: 10.6" clearance, skid plates, all-terrain
+ // tyres, 440 hp high-output EcoBoost, 17 mpg. The dealer's spec sheet says 8
+ // passengers and nothing on the page mentions captain's chairs, so the second
+ // row is unconfirmed: ask, or check the interior photos.
+ {n:"Ford Expedition Timberline 4WD",y:"2023 \u00b7 45k mi \u00b7 off-road trim \u00b7 $48,226",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:48226,cash:0,apr:.0449,offer:"Ancira Winton Chevrolet, San Antonio \u2014 dealer lists 8 seats; ask about captain's chairs",
+  awd:"4WD standard",mpg:17,mpgLab:"17",ins:12500,res:21000,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
+  url:"https://www.ancirachev.com/inventory/used-2023-ford-expedition-timberline-na-suv-1fmju1rg2pea53953/",lt:"View this listing"},
  {n:"Expedition MAX Active 4WD",y:"2026 \u00b7 redesigned \u00b7 $71,945",cat:"suv",cond:"new",seats:7,sticker:71945,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Ford of Boerne \u2014 37.4 cu ft, 36.5in third row",
   awd:"4WD standard on this build",mpg:18,mpgLab:"18",ins:13500,res:41000,rel:3.0,cln:3.0,leg2:41.5,leg3:36.5,cargo:37.4,
   url:"https://www.cars.com/vehicledetail/f73e5dc5-4943-4a7d-9c4f-8ccb820665c0/",lt:"View this listing"},
@@ -1025,7 +1035,7 @@ export const SPECS=[
  ["suv","Nissan Pathfinder 2017",7,41.7,30.7,16.0,"20",0]
 ];
 
-export const GC=[[/Woodland/,6.9],[/Sienna/,6.3],[/Odyssey/,4.9],[/Pacifica/,5.1],[/Carnival/,6.8],
+export const GC=[[/Expedition Timberline/,10.6],[/Woodland/,6.9],[/Sienna/,6.3],[/Odyssey/,4.9],[/Pacifica/,5.1],[/Carnival/,6.8],
  [/Pacifica.*AWD/,6.5],[/Voyager/,5.1],[/Grand Caravan/,5.0],[/ID\. Buzz/,6.4],
  [/Telluride X-Line/,8.4],[/Telluride Hybrid/,8.0],[/Telluride/,8.4],[/Palisade/,7.9],
  [/Grand Highlander/,8.0],[/Pilot TrailSport/,8.3],[/Ascent/,8.7],[/CX-90/,8.0],
