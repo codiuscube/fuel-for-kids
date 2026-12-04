@@ -594,6 +594,13 @@ export const OPTIONS=[
  {n:"Ford Explorer ST-Line AWD",y:"2023 \u00b7 ~58k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:31590,ship:1290,cash:0,apr:.0449,offer:"Buckets optional, check it",
   awd:"AWD standard on this build",mpg:22,mpgLab:"22",ins:11500,res:13500,rel:2.5,cln:3.5,leg2:39.0,leg3:32.2,cargo:18.2,
   url:"https://www.carvana.com/cars/ford-explorer",lt:"Browse listings"},
+ // Group 1 Ford of South Austin, found in the 4 Dec 2026 corridor sweep
+ // (cars.com, 40 mi). Ford's window sticker for this VIN reads "EXPLORER
+ // ST-LINE 4WD" and "2ND ROW CAPTAIN'S CHAIRS", so six seats. 40,658 mi.
+ // $36,196 all-in: $35,971 + $225 doc fee.
+ {n:"Ford Explorer ST-Line 4WD",y:"2025 \u00b7 41k mi \u00b7 captains on the sticker \u00b7 $36,196",cat:"suv",cond:"used",seats:6,row2:"captains",sticker:36196,cash:0,apr:.0449,offer:"Group 1 Ford of South Austin \u2014 all-in price on the listing",
+  awd:"4WD on this car",mpg:22,mpgLab:"22",ins:11500,res:17500,rel:2.5,cln:3.5,leg2:39.0,leg3:32.2,cargo:18.2,
+  vin:"1FMUK8KHXSGB86701", url:"https://www.cars.com/vehicledetail/6be3dc48-e811-4428-9540-1a6ed6b7a15f/",lt:"View this listing"},
  {n:"Ford Explorer Platinum AWD",y:"2026 \u00b7 4WD \u00b7 captains \u00b7 $50,775",cat:"suv",cond:"new",seats:7,sticker:50775,row2:"captains",cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Northside Ford, San Antonio \u2014 includes $4,000 Ford retail cash",
   awd:"AWD standard on this build",mpg:23,mpgLab:"23",ins:12500,res:26000,rel:2.5,cln:3.5,leg2:39.0,leg3:32.2,cargo:18.2,
   url:"https://www.cars.com/vehicledetail/a70aee5c-7e9f-42d4-afcc-0c9b1a5f0333/",lt:"View this listing"},
@@ -623,6 +630,14 @@ export const OPTIONS=[
  {n:"Ford Expedition Timberline 4WD",y:"2023 \u00b7 45k mi \u00b7 off-road trim \u00b7 $48,226",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:48226,cash:0,apr:.0449,offer:"Ancira Winton Chevrolet, San Antonio \u2014 dealer lists 8 seats; ask about captain's chairs",
   awd:"4WD standard",mpg:17,mpgLab:"17",ins:12500,res:21000,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
   url:"https://www.ancirachev.com/inventory/used-2023-ford-expedition-timberline-na-suv-1fmju1rg2pea53953/",lt:"View this listing"},
+ // Leif Johnson Ford of Buda, found in the 4 Dec 2026 corridor sweep (cars.com,
+ // 31 mi). Ford's own window sticker for this VIN reads "TIMBERLINE 4X4,
+ // 7-PASSENGER, 2ND ROW CAPTAIN CHAIR SEATS", so the seating is confirmed,
+ // unlike the Ancira car above. 66,279 mi, Forged Green. $47,000 is the
+ // listed price; the dealer's doc fee is not shown, so ask for the out-the-door.
+ {n:"Ford Expedition Timberline 4WD",y:"2023 \u00b7 66k mi \u00b7 captains on the sticker \u00b7 $47,000",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:47000,cash:0,apr:.0449,offer:"Leif Johnson Ford of Buda \u2014 listed price, ask about the doc fee",
+  awd:"4WD standard",mpg:17,mpgLab:"17",ins:12500,res:19500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
+  vin:"1FMJU1RG5PEA10580", url:"https://www.cars.com/vehicledetail/1bb32df9-99ae-433b-b7c1-a640997627a6/",lt:"View this listing"},
  {n:"Expedition MAX Active 4WD",y:"2026 \u00b7 redesigned \u00b7 $71,945",cat:"suv",cond:"new",seats:7,sticker:71945,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Ford of Boerne \u2014 37.4 cu ft, 36.5in third row",
   awd:"4WD standard on this build",mpg:18,mpgLab:"18",ins:13500,res:41000,rel:3.0,cln:3.0,leg2:41.5,leg3:36.5,cargo:37.4,
   url:"https://www.cars.com/vehicledetail/f73e5dc5-4943-4a7d-9c4f-8ccb820665c0/",lt:"View this listing"},
@@ -828,6 +843,14 @@ export const OPTIONS=[
   awd:"No AWD offered",mpg:21,mpgLab:"21",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12500,res:24500,rel:3.0,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   vin:"KNDNE5K37V6662626", url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-carnival-sx/125148963/",lt:"View this listing"},
+ // 2027 V6 EX, 4 Dec 2026: the window sticker says "8-Passenger Seating w/
+ // 2nd Row Child-Minding Seat" with sliding, removable second-row seats, so
+ // the middle seat comes out and leaves two captain-style seats. MSRP $44,570
+ // less $750 Kia cash plus the $225 doc fee is the dealer's $44,045 sale price.
+ {n:"Kia Carnival EX",y:"2027 \u00b7 V6 \u00b7 8 seats \u00b7 Snow White \u00b7 $44,045",cat:"van",cond:"new",seats:8,row2:"flex",sticker:44045,cash:0,apr:.0449,offer:"World Car Kia New Braunfels \u2014 $750 Kia cash in the price, at RBFCU; or 2.90% / 48 at $44,795 (4 Dec)",
+  awd:"No AWD offered",mpg:21,mpgLab:"21",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
+  ins:12000,res:21500,rel:3.0,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
+  vin:"KNDNC5K36V6668181", url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-carnival-ex/126364647/",lt:"View this listing"},
  // The one 2027 Hybrid SX at World Car NB (VIN KNDNE5KA2V6216267, Astra Blue):
  // 8-passenger on its Kia sticker, no Captain's Chairs Package. Seen in person
  // 16 Oct 2026: the second-row middle seat comes out, leaving a walkway. The

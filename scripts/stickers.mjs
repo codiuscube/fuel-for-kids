@@ -104,9 +104,11 @@ function store(vin, src) {
   return { ok: true, text };
 }
 
+// The total MSRP is the largest dollars-and-cents figure on the label (the
+// fuel-cost boxes print whole dollars, so they never win).
 const msrpIn = (t) => {
-  const m = t.match(/TOTAL\s+(?:VEHICLE\s+PRICE|MSRP|SUGGESTED[^$]*?)[^$]{0,40}\$\s?([\d,]+)/i) || t.match(/\$\s?([\d,]{6,})\s*(?:\n|$)/);
-  return m ? Number(m[1].replace(/,/g, '')) : null;
+  const all = [...t.matchAll(/\$\s?([\d,]+)\.\d\d\b/g)].map((m) => Number(m[1].replace(/,/g, '')));
+  return all.length ? Math.max(...all) : null;
 };
 // The line that settles the second row, if the label has one.
 const seatingIn = (t) => {

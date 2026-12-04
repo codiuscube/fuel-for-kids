@@ -16,6 +16,20 @@
     "tried": "2026-12-04",
     "source": "https://www.windowsticker.forddirect.com/windowsticker.pdf?vin=1FMJU1RG2PEA53953"
   },
+  "1FMJU1RG5PEA10580": {
+    "file": "/stickers/1FMJU1RG5PEA10580.jpg",
+    "source": "https://www.windowsticker.forddirect.com/windowsticker.pdf?vin=1FMJU1RG5PEA10580",
+    "fetched": "2026-12-04",
+    "msrp": 83445,
+    "seating": "2ND ROW CAPTAIN CHAIR SEATS NO CHARGE"
+  },
+  "1FMUK8KHXSGB86701": {
+    "file": "/stickers/1FMUK8KHXSGB86701.jpg",
+    "source": "https://www.windowsticker.forddirect.com/windowsticker.pdf?vin=1FMUK8KHXSGB86701",
+    "fetched": "2026-12-04",
+    "msrp": 46595,
+    "seating": "2ND ROW CAPTAIN'S CHAIRS NO CHARGE"
+  },
   "1GKS1BKD8PR166956": {
     "miss": "no sticker source for this maker: find the dealer page's Window Sticker link",
     "tried": "2026-12-04",
@@ -130,7 +144,7 @@
     "file": "/stickers/5XYPC5SA6VG062447.jpg",
     "source": "https://www.worldcarkiaonline.com/resrc/kiawindowsticker/getByVIN/?vin=5XYPC5SA6VG062447",
     "fetched": "2026-12-04",
-    "msrp": null,
+    "msrp": 48710,
     "seating": "One-Touch Slide 2nd Row Captain's Chairs (2 Seats)"
   },
   "JM3KKBHA5T1390966": {
@@ -148,11 +162,18 @@
     "tried": "2026-12-04",
     "source": null
   },
+  "KNDNC5K36V6668181": {
+    "file": "/stickers/KNDNC5K36V6668181.jpg",
+    "source": "https://www.worldcarkiaonline.com/resrc/kiawindowsticker/getByVIN/?vin=KNDNC5K36V6668181",
+    "fetched": "2026-12-04",
+    "msrp": 44570,
+    "seating": "8-Passenger Seating w/ 2nd Row Child-Minding Seat"
+  },
   "KNDNE5K37V6662626": {
     "file": "/stickers/KNDNE5K37V6662626.jpg",
     "source": "https://www.worldcarkiaonline.com/resrc/kiawindowsticker/getByVIN/?vin=KNDNE5K37V6662626",
     "fetched": "2026-12-04",
-    "msrp": null,
+    "msrp": 50145,
     "seating": "Aurora Black Pearl Paint Captain's Chairs Package - 7-Passenger Seating"
   },
   "KNDNE5KA2V6191578": {
