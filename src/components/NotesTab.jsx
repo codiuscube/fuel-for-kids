@@ -480,10 +480,10 @@ const NotesTab = () => (
       <br />
       <b>What it costs you to say yes.</b> 17 mpg, and $74,300 before destination for the PRO-4X. At {miK}{' '}
       miles a year that is {money(N.armadaPro4x.fuel)} of petrol over five years and a five-year total of about{' '}
-      {$(N.armadaPro4x.net)}, {ord(N.armadaPro4x.rank)} of {F.count}. The SL 4x4 is on the list too at $7,160
-      less for the same body, engine and third row. Nissan still offers 2.9% for 72 months or $3,500 customer
-      cash, not both, through 2 November. On 16 October Ancira Nissan listed a base SV 4x2 at $54,074; taking
-      the 2.9% puts it near $57,574. That is the cheapest new Armada on the page, and it is still rear-drive.
+      {$(N.armadaPro4x.net)}, {ord(N.armadaPro4x.rank)} of {F.count}. The SL 4x4 is on the list too, with the same body, engine and
+      third row. Nissan&rsquo;s 2.9% for 72 months ended on 2 November. On 4 December Nissan of Boerne listed
+      the SL 4x4 at $59,635 all-in, which likely includes Nissan&rsquo;s cash, so it is priced here at
+      RBFCU&rsquo;s rate. The PRO-4X and the cheaper SV 4x2 priced here in October have both sold.
       Captain&rsquo;s chairs are an option on SV and PRO-4X, not standard, and the PRO-4X priced here has the
       split bench. The award is real; so is the price.
       <br />
@@ -591,26 +591,26 @@ const NotesTab = () => (
       <br />
       <b>The discounts are real but small.</b> Dealers here are taking $1,500&ndash;$2,000 off, and Kia adds
       $750 of its own rebate on top. That takes a $41,190 Carnival EX down to about $39,690. On the
-      petrol <b>V6</b> version, Kia will instead sell you a cheap 2.99% loan over 72 months &mdash; but you
+      petrol <b>V6</b> version, Kia will instead sell you a cheap 1.90% loan over 48 months &mdash; but you
       have to pick one or the other, the discount or the cheap loan, so this page prices them as two separate
       cards. Taking the discount and borrowing from RBFCU comes out ahead.
       <br />
       <br />
       <b>On the 2026 hybrid you can have the cheap loan </b><i>and</i><b> the dealer discount.</b> Kia&rsquo;s
-      own finance arm is offering 1.90% if you pay it off in 48 months, 2.99% over 60, or 3.99% over 72,
-      through 30 September 2026, if your credit qualifies. Normally Kia&rsquo;s offers cannot be stacked, but
+      own finance arm is offering 1.90% if you pay it off in 48 months, if your credit qualifies. Until 30
+      September there was also 2.99% over 60 and 3.99% over 72; on 4 December only the 48-month rate was
+      left, so the longer terms here use RBFCU&rsquo;s 4.49%. Normally Kia&rsquo;s offers cannot be stacked, but
       its own small print makes an exception for money the dealer puts in &mdash; which is exactly the
       $1,500&ndash;$2,000 already in these prices. What you cannot also have is Kia&rsquo;s $750 rebate or the
       $500 military discount, so neither is counted here. One thing to watch at the dealer: Kia&rsquo;s
       payment calculator shows a Military tickbox next to a 4.49% rate. That 4.49% is Kia&rsquo;s
       <em> ordinary</em> rate, the same as RBFCU &mdash; not the 1.90% deal. Make sure the 1.90% is still
-      selected before you tick anything. That offer ended on 30 September 2026, and on 16 October World
-      Car New Braunfels had no 2026 hybrids left.
+      selected before you tick anything. On 16 October World Car New Braunfels had no 2026 hybrids left.
       <br />
       <br />
-      <b>The 2027s, hybrid and V6, have their own ladder: 2.90% up to 48 months, 3.99% over 60, 4.99% over
-      72,</b> through 2 November 2026. Each 2027 card follows the loan-term slider and picks the matching
-      rate, capped at RBFCU&rsquo;s 4.49%. Paying a van off in four years instead of five means a bigger
+      <b>The 2027s, hybrid and V6, get 2.90% up to 48 months.</b> Until 2 November there was also 3.99% over
+      60 and 4.99% over 72; on 4 December kia.com showed only the 48-month rate. Each 2027 card follows the
+      loan-term slider: 2.90% at 48 months, RBFCU&rsquo;s 4.49% beyond. Paying a van off in four years instead of five means a bigger
       monthly payment and less total interest.
       <br />
       <br />

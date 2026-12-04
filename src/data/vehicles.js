@@ -186,26 +186,48 @@
 //     (one replacing the old 2025 Hybrid EX search-page card), each opened
 //     for seats and drivetrain. Carvana's location was left at 78705; its
 //     shipping fee to 78130 may differ.
+//
+// 4 Dec 2026, the first run of the refresh-listings skill (scripts/listings.mjs
+// lists what to check). Every card that links to one specific car was opened
+// in a browser: 46 cars.com, 17 Carvana and 17 dealer pages.
+//   - 65 had sold and are marked SOLD: all 17 Carvana cars, 37 of 46 cars.com
+//     listings and 11 of the dealer cars (World Car Kia, Round Rock, San
+//     Marcos Toyota, Third Coast). The October new-SUV sweep is nearly gone.
+//   - Repriced: VW Atlas $44,665; Armada SL $59,635 and CX-90 PHEV $46,223,
+//     both now at RBFCU because their dealer prices look net of maker cash
+//     and the 2.9% / 0% offers ended 2 Nov.
+//   - Corrected: the used 2027 Carnival SX Prestige in Austin is a hybrid
+//     (VIN KNDNE5KA2V6191578), 59 mi, $52,323, 32 mpg, not a V6.
+//   - Kia rates from kia.com (78130): 2027 Carnival 2.90% / 48 only, the 60
+//     and 72 rungs gone; 2026 Carnival and Carnival Hybrid 1.90% / 48;
+//     Telluride Hybrid 3.99% / 48 and the EV9's 0% + $5,000 unchanged.
+//   - Added: a 2024 Expedition XLT at Bluebonnet Ford, New Braunfels.
+//   - Not checked: two Facebook Marketplace Sequoias (login), the five dealer
+//     search-page cards, and the 50 market-estimate cards, whose prices are
+//     still the October estimates.
 // ---------------------------------------------------------------------------
 
-// 2026 Carnival Hybrid KFA, through 30 Sep 2026. Dealer discount stays (Kia
+// 2026 Carnival Hybrid KFA. The 30 Sep ladder (1.90% / 48, 2.99% / 60, 3.99% /
+// 72) is gone; kia.com for 78130 showed 1.90% / 48 only on 4 Dec 2026, so the
+// 60 and 72 rungs fall back to RBFCU's 4.49%. Dealer discount stays (Kia
 // calls that dealer contribution). Kia bonus cash and military are not counted
 // with the cheap APR — "offers may not be combined except where specified."
 // 66-month 3.49% and 84-month 5.99% exist; 84 is worse than RBFCU, and the
 // slider is 48 / 60 / 72 only.
-export const KFA_CARNIVAL_HYBRID_2026 = { 48: 0.019, 60: 0.0299, 72: 0.0399 };
+export const KFA_CARNIVAL_HYBRID_2026 = { 48: 0.019, 60: 0.0449, 72: 0.0449 };
 
-// 2027 Carnival, hybrid and V6, KFA Low APR through 2 Nov 2026: 2.90% to 48
-// months, 3.99% at 60, 4.99% at 72 (read off World Car's VDPs, 16 Oct 2026).
-// 72 is capped at RBFCU's 4.49%, which beats it.
-export const KFA_CARNIVAL_2027 = { 48: 0.029, 60: 0.0399, 72: 0.0449 };
+// 2027 Carnival, hybrid and V6, KFA Low APR. On 16 Oct it was 2.90% to 48
+// months, 3.99% at 60, 4.99% at 72. On 4 Dec 2026 kia.com (78130) showed only
+// 2.90% / 48, so 60 and 72 now fall back to RBFCU's 4.49%.
+export const KFA_CARNIVAL_2027 = { 48: 0.029, 60: 0.0449, 72: 0.0449 };
 
-// 2027 Telluride Hybrid, KFA Low APR through 2 Nov 2026: 3.99% to 48 months,
-// 4.49% at 60, 5.99% at 72. Capped at RBFCU's 4.49%.
+// 2027 Telluride Hybrid, KFA Low APR: 3.99% / 48, still on kia.com (78130) on
+// 4 Dec 2026. Longer terms are at or above RBFCU, so they use its 4.49%.
 export const KFA_TELLURIDE_HYBRID_2027 = { 48: 0.0399, 60: 0.0449, 72: 0.0449 };
 
-// 2026 Honda Pilot, through 2 Nov 2026 (KBB's Texas offer page, 16 Oct): 3.99%
-// for 37-60 months, 4.99% for 61-72, capped at RBFCU's 4.49%.
+// 2026 Honda Pilot, an offer that ran to 2 Nov (KBB's Texas offer page, 16 Oct):
+// 3.99% for 37-60 months, 4.99% for 61-72, capped at RBFCU's 4.49%. Both Pilot
+// cards using it had sold by 4 Dec 2026, so it was not re-checked.
 export const HONDA_PILOT_2026 = { 48: 0.0399, 60: 0.0399, 72: 0.0449 };
 
 export const OPTIONS=[
@@ -213,7 +235,7 @@ export const OPTIONS=[
  // (50 mi of 78130). Prices include the $225 doc fee. XLE comes as 7 or 8
  // seats and neither the listing nor Toyota's page says which, so it is "ask".
  // Avoid Universal Toyota: every Sienna there is about $7,020 over sticker.
- {n:"Toyota Sienna XLE",y:"2026 \u00b7 $1,846 under sticker \u00b7 $48,458",cat:"van",cond:"new",seats:7,row2:"ask",sticker:48458,cash:0,apr:.0449,offer:"North Park Toyota, San Antonio \u2014 7 or 8 seats not listed, ask",
+ {n:"Toyota Sienna XLE",y:"2026 \u00b7 $1,846 under sticker \u00b7 $48,458",cat:"van",cond:"new",seats:7,row2:"ask",sticker:48458,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was North Park Toyota, San Antonio \u2014 7 or 8 seats not listed, ask",
   awd:"AWD +$1,000",mpg:36,mpgLab:"36",ins:12500,res:32000,rel:4.0,cln:3.0,leg2:39.9,leg3:38.7,cargo:33.5,
   url:"https://www.cars.com/vehicledetail/e66e6d38-2b81-464e-ae97-31d761b1b266/",lt:"View this listing"},
  {n:"Toyota Sienna LE",y:"2026 \u00b7 8 seats \u00b7 $45,454",cat:"van",cond:"new",seats:8,row2:"flex",sticker:45454,cash:0,apr:.0449,offer:"AutoNation Toyota South Austin \u2014 at sticker, middle seat comes out (confirm)",
@@ -227,7 +249,7 @@ export const OPTIONS=[
   url:"https://www.carvana.com/vehicle/4683855",lt:"View this listing"},
  // Carvana, 16 Oct 2026. The only Woodland on Carvana (2026, 1.9k mi, $54,990) was
  // already being bought, so none is added.
- {n:"Toyota Sienna XLE",y:"2026 \u00b7 22k mi \u00b7 7 seats \u00b7 $44,990",cat:"van",cond:"used",seats:7,sticker:44990,cash:0,apr:.0449,offer:"Carvana \u2014 7 seats, FWD",
+ {n:"Toyota Sienna XLE",y:"2026 \u00b7 22k mi \u00b7 7 seats \u00b7 $44,990",cat:"van",cond:"used",seats:7,sticker:44990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 7 seats, FWD",
   awd:"FWD only on this car",mpg:36,mpgLab:"36",ins:12000,res:27000,rel:4.0,cln:3.0,leg2:39.9,leg3:38.7,cargo:33.5,
   url:"https://www.carvana.com/vehicle/4781051",lt:"View this listing"},
  {n:"Pacifica Hybrid Select",y:"2024 \u00b7 68k mi \u00b7 $21,990",cat:"van",cond:"used",seats:7,sticker:21990,cash:0,apr:.0449,offer:"SOLD 9 Sep 2026 \u2014 was Plug-in",
@@ -252,29 +274,29 @@ export const OPTIONS=[
   awd:"No AWD offered",mpg:33,mpgLab:"33",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",ins:13000,res:23500,rel:4.5,cln:3.5,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.carvana.com/vehicle/4725390",lt:"View this listing"},
  // Carvana, 16 Oct 2026. Seats read off each listing.
- {n:"Kia Carnival Hybrid SX Prestige",y:"2025 \u00b7 13k mi \u00b7 lounge 2nd row \u00b7 $47,990",cat:"van",cond:"used",seats:7,row2:"lounge",sticker:47990,ship:1590,cash:0,apr:.0449,offer:"Carvana \u2014 $1,590 shipping, lounge stays put",
+ {n:"Kia Carnival Hybrid SX Prestige",y:"2025 \u00b7 13k mi \u00b7 lounge 2nd row \u00b7 $47,990",cat:"van",cond:"used",seats:7,row2:"lounge",sticker:47990,ship:1590,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 $1,590 shipping, lounge stays put",
   awd:"No AWD offered",mpg:33,mpgLab:"33",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",ins:13000,res:22500,rel:4.5,cln:3.5,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.carvana.com/vehicle/4775991",lt:"View this listing"},
- {n:"Kia Carnival LXS",y:"2026 \u00b7 18k mi \u00b7 8 seats \u00b7 V6 \u00b7 $32,990",cat:"van",cond:"used",seats:8,row2:"flex",sticker:32990,ship:990,cash:0,apr:.0449,offer:"Carvana \u2014 $990 shipping, 8 seats on the listing",
+ {n:"Kia Carnival LXS",y:"2026 \u00b7 18k mi \u00b7 8 seats \u00b7 V6 \u00b7 $32,990",cat:"van",cond:"used",seats:8,row2:"flex",sticker:32990,ship:990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 $990 shipping, 8 seats on the listing",
   awd:"No AWD offered",mpg:22,mpgLab:"22",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",ins:11500,res:15500,rel:3.0,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.carvana.com/vehicle/4820305",lt:"View this listing"},
  {n:"Toyota Sienna XLE",y:"2017 \u00b7 62k mi \u00b7 V6, not hybrid",cat:"van",cond:"used",seats:7,sticker:26990,ship:590,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was RBFCU \u2014 check age limit",
   awd:"AWD if optioned",mpg:22,mpgLab:"22",ins:9000,res:11000,rel:4.5,cln:3.0,leg2:37.6,leg3:36.3,cargo:39.1,
   url:"https://www.carvana.com/vehicle/4517273",lt:"View this listing"},
- {n:"Toyota Sienna XLE",y:"2020 \u00b7 75k mi \u00b7 V6, not hybrid",cat:"van",cond:"used",seats:7,sticker:31590,ship:1990,cash:0,apr:.0449,offer:"RBFCU \u2014 check age limit",
+ {n:"Toyota Sienna XLE",y:"2020 \u00b7 75k mi \u00b7 V6, not hybrid",cat:"van",cond:"used",seats:7,sticker:31590,ship:1990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was RBFCU \u2014 check age limit",
   awd:"AWD if optioned",mpg:22,mpgLab:"22",ins:9500,res:12500,rel:4.5,cln:3.0,leg2:37.6,leg3:36.3,cargo:39.1,
   url:"https://www.carvana.com/vehicle/4578369",lt:"View this listing"},
  {n:"Honda Odyssey EX-L",y:"2019 \u00b7 37k mi",cat:"van",cond:"used",seats:7,sticker:31990,cash:0,apr:.0449,offer:"SOLD 9 Sep 2026 \u2014 was RBFCU \u2014 check age limit",
   awd:"No AWD offered",mpg:22,mpgLab:"22",ins:9500,res:13000,rel:3.0,cln:4.0,leg2:40.9,leg3:38.1,cargo:32.8,
   url:"https://www.carvana.com/vehicle/4651600",lt:"View this listing"},
  // Toyota-certified, North Park Toyota San Antonio, 16 Oct 2026.
- {n:"Sienna Woodland Edition",y:"2025 \u00b7 22,810 mi \u00b7 certified \u00b7 $48,016",cat:"van",cond:"used",seats:7,sticker:48016,cash:0,apr:.0449,offer:"North Park Toyota CPO \u2014 one owner, no accidents (AutoCheck)",
+ {n:"Sienna Woodland Edition",y:"2025 \u00b7 22,810 mi \u00b7 certified \u00b7 $48,016",cat:"van",cond:"used",seats:7,sticker:48016,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was North Park Toyota CPO \u2014 one owner, no accidents (AutoCheck)",
   awd:"AWD standard, 6.9\" clearance",mpg:35,mpgLab:"35",ins:12500,res:27500,rel:4.0,cln:3.5,leg2:39.9,leg3:38.7,cargo:33.5,
   url:"https://www.cars.com/vehicledetail/613ebc42-2a2c-48c3-89ca-f40b97254a7c/",lt:"View this listing"},
- {n:"Toyota Sienna LE",y:"2025 \u00b7 23k mi \u00b7 certified \u00b7 8 seats \u00b7 $39,216",cat:"van",cond:"used",seats:8,row2:"flex",sticker:39216,cash:0,apr:.0449,offer:"North Park Toyota CPO \u2014 middle seat comes out (confirm)",
+ {n:"Toyota Sienna LE",y:"2025 \u00b7 23k mi \u00b7 certified \u00b7 8 seats \u00b7 $39,216",cat:"van",cond:"used",seats:8,row2:"flex",sticker:39216,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was North Park Toyota CPO \u2014 middle seat comes out (confirm)",
   awd:"FWD only on this car",mpg:36,mpgLab:"36",ins:11500,res:22500,rel:4.0,cln:3.0,leg2:39.9,leg3:38.7,cargo:33.5,
   url:"https://www.cars.com/vehicledetail/4eedd0dc-3aa0-4c30-ac53-d378f535358a/",lt:"View this listing"},
- {n:"Toyota Sienna XLE",y:"2023 \u00b7 67k mi \u00b7 hybrid",cat:"van",cond:"used",seats:7,sticker:36990,cash:0,apr:.0449,offer:"RBFCU 4.49%",
+ {n:"Toyota Sienna XLE",y:"2023 \u00b7 67k mi \u00b7 hybrid",cat:"van",cond:"used",seats:7,sticker:36990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was RBFCU 4.49%",
   awd:"AWD if optioned",mpg:36,mpgLab:"36",ins:11500,res:22000,rel:4.0,cln:3.0,leg2:39.9,leg3:38.7,cargo:33.5,
   url:"https://www.carvana.com/vehicle/4554451",lt:"View this listing"},
  {n:"Toyota Sienna XSE",y:"2022 \u00b7 32k mi \u00b7 20\" wheels",cat:"van",cond:"used",seats:7,sticker:45590,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was Sport trim",
@@ -291,38 +313,38 @@ export const OPTIONS=[
  // Hill Country Honda, VIN 5FNRL6H65TB091279, 16 Oct 2026: $42,162 with the $225
  // doc fee, after Honda's $2,000 sales credit. EX-L is 8 seats; the 2nd-row
  // middle seat lifts out (Magic Slide) -- confirm on the car.
- {n:"Honda Odyssey EX-L",y:"2026 \u00b7 new \u00b7 8 seats \u00b7 $42,162",cat:"van",cond:"new",seats:8,row2:"flex",sticker:42162,cash:0,apr:.0449,offer:"Hill Country Honda, San Antonio \u2014 ask about the $1,250 conquest bonus",
+ {n:"Honda Odyssey EX-L",y:"2026 \u00b7 new \u00b7 8 seats \u00b7 $42,162",cat:"van",cond:"new",seats:8,row2:"flex",sticker:42162,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Hill Country Honda, San Antonio \u2014 ask about the $1,250 conquest bonus",
   awd:"No AWD offered",mpg:22,mpgLab:"22",ins:12000,res:21000,rel:3.0,cln:4.0,leg2:40.9,leg3:38.1,cargo:32.8,
   url:"https://www.cars.com/vehicledetail/b97d14f3-8f1b-49ff-9a8f-ea713d81af8b/",lt:"View this listing"},
  {n:"Honda Odyssey EX-L",y:"2024 \u00b7 34k mi",cat:"van",cond:"used",seats:7,sticker:36990,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was RBFCU 4.49%",
   awd:"No AWD offered",mpg:22,mpgLab:"22",ins:11500,res:19000,rel:3.0,cln:4.0,leg2:40.9,leg3:38.1,cargo:32.8,
   url:"https://www.carvana.com/vehicle/4674135",lt:"View this listing"},
  // Carvana, 16 Oct 2026.
- {n:"Honda Odyssey EX-L",y:"2025 \u00b7 18k mi \u00b7 8 seats \u00b7 $38,590",cat:"van",cond:"used",seats:8,row2:"flex",sticker:38590,cash:0,apr:.0449,offer:"Carvana \u2014 free shipping",
+ {n:"Honda Odyssey EX-L",y:"2025 \u00b7 18k mi \u00b7 8 seats \u00b7 $38,590",cat:"van",cond:"used",seats:8,row2:"flex",sticker:38590,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 free shipping",
   awd:"No AWD offered",mpg:22,mpgLab:"22",ins:11500,res:20000,rel:3.0,cln:4.0,leg2:40.9,leg3:38.1,cargo:32.8,
   url:"https://www.carvana.com/vehicle/4831883",lt:"View this listing"},
  // Re-checked on cars.com 16 Oct 2026, 50 mi of 78130; prices include the $225 doc fee.
- {n:"Grand Highlander Hybrid Ltd",y:"2026 \u00b7 $60,585",cat:"suv",cond:"new",seats:7,sticker:60585,cash:0,apr:.0449,offer:"San Marcos Toyota, 10 mi \u2014 at sticker",
+ {n:"Grand Highlander Hybrid Ltd",y:"2026 \u00b7 $60,585",cat:"suv",cond:"new",seats:7,sticker:60585,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Marcos Toyota, 10 mi \u2014 at sticker",
   awd:"AWD available",mpg:36,mpgLab:"36",ins:13000,res:35000,rel:4.5,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
   url:"https://www.cars.com/vehicledetail/2be93ea0-c8af-4f13-9e30-6b0a980150ef/",lt:"View this listing"},
- {n:"Grand Highlander Hybrid XLE",y:"2026 \u00b7 FWD \u00b7 $3,069 under sticker \u00b7 $51,544",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:51544,cash:0,apr:.0449,offer:"North Park Toyota, San Antonio \u2014 7 or 8 seats not listed, ask",
+ {n:"Grand Highlander Hybrid XLE",y:"2026 \u00b7 FWD \u00b7 $3,069 under sticker \u00b7 $51,544",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:51544,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was North Park Toyota, San Antonio \u2014 7 or 8 seats not listed, ask",
   awd:"FWD on this car \u2014 the cheapest AWD hybrid XLE is $56,665",mpg:36,mpgLab:"36",ins:12500,res:30000,rel:4.5,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
   url:"https://www.cars.com/vehicledetail/905e1cab-2190-45b3-a738-f8db77f78c19/",lt:"View this listing"},
- {n:"Honda Pilot TrailSport",y:"2026 \u00b7 AWD, skid plates \u00b7 $49,878",cat:"suv",cond:"new",seats:7,sticker:49878,aprByTerm:HONDA_PILOT_2026,cash:0,apr:.0399,offer:"Hill Country Honda, San Antonio \u2014 Honda 3.99% to 60 mo",
+ {n:"Honda Pilot TrailSport",y:"2026 \u00b7 AWD, skid plates \u00b7 $49,878",cat:"suv",cond:"new",seats:7,sticker:49878,aprByTerm:HONDA_PILOT_2026,cash:0,apr:.0399,offer:"SOLD 4 Dec 2026 \u2014 was Hill Country Honda, San Antonio \u2014 Honda 3.99% to 60 mo",
   awd:"AWD standard",mpg:20,mpgLab:"20",ins:12500,res:28000,rel:4.0,cln:3.5,leg2:40.8,leg3:32.5,cargo:18.6,
   url:"https://www.cars.com/vehicledetail/0851e670-3cf8-4c18-a8ec-89acb8f6c4e5/",lt:"View this listing"},
- {n:"Honda Pilot TrailSport",y:"2025 \u00b7 17k mi \u00b7 $45,590",cat:"suv",cond:"used",seats:7,sticker:45590,ship:190,cash:0,apr:.0449,offer:"Carvana \u2014 7 seats, $190 shipping",
+ {n:"Honda Pilot TrailSport",y:"2025 \u00b7 17k mi \u00b7 $45,590",cat:"suv",cond:"used",seats:7,sticker:45590,ship:190,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 7 seats, $190 shipping",
   awd:"AWD standard",mpg:20,mpgLab:"20",ins:11500,res:23000,rel:4.0,cln:3.5,leg2:40.8,leg3:32.5,cargo:18.6,
   url:"https://www.carvana.com/vehicle/4745932",lt:"View this listing"},
- {n:"Telluride X-Line SX Hybrid",y:"2027 \u00b7 AWD, rugged trim \u00b7 $57,024",cat:"suv",cond:"new",seats:7,sticker:57024,cash:0,apr:.0399,aprByTerm:KFA_TELLURIDE_HYBRID_2027,offer:"World Car Kia New Braunfels \u2014 captains, built in Georgia",
+ {n:"Telluride X-Line SX Hybrid",y:"2027 \u00b7 AWD, rugged trim \u00b7 $57,024",cat:"suv",cond:"new",seats:7,sticker:57024,cash:0,apr:.0399,aprByTerm:KFA_TELLURIDE_HYBRID_2027,offer:"SOLD 4 Dec 2026 \u2014 was World Car Kia New Braunfels \u2014 captains, built in Georgia",
   awd:"AWD standard",mpg:31,mpgLab:"31",aw:"2020 N. American Utility of the Year",awUrl:"https://www.kia.com/sd/en/util/news/Kia-Telluride-wins-Triple-Crown.html",
   ins:13500,res:32000,rel:3.5,cln:3.5,leg2:43.0,leg3:32.1,cargo:21.3,
   url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-telluride-hybrid-xline-sx/123940439/",lt:"View this listing"},
- {n:"Mazda CX-90 PHEV Preferred",y:"2026 \u00b7 AWD std \u00b7 0% \u00b7 $52,600",cat:"suv",cond:"new",seats:7,sticker:52600,term:72,cash:0,apr:0,offer:"None near you \u2014 Greenway Mazda, Houston; 0% / 72 mo or $5,000 cash, not both",
+ {n:"Mazda CX-90 PHEV Preferred",y:"2026 \u00b7 AWD std \u00b7 $46,223",cat:"suv",cond:"new",seats:7,sticker:46223,cash:0,apr:.0449,offer:"Greenway Mazda, Houston \u2014 listed $46,223 against $52,600 MSRP on 4 Dec 2026, likely net of Mazda's cash, so RBFCU, not the old 0% / 72",
   awd:"AWD standard",mpg:25,mpgLab:"56 MPGe",mpgBar:38,kwh100:48,phev:true,charger:true,
   ins:13000,res:26000,rel:3.0,cln:3.5,leg2:39.4,leg3:30.4,cargo:14.9,
   url:"https://www.cars.com/vehicledetail/4cfc8b4f-3de9-4a34-8c1b-4b55d52b9c13/",lt:"View this listing"},
- {n:"Subaru Ascent Onyx Touring",y:"2026 \u00b7 AWD std \u00b7 0.99% \u00b7 $50,845",cat:"suv",cond:"new",seats:7,sticker:50845,row2:"captains",term:72,cash:0,apr:.0099,offer:"North Park Subaru, San Antonio \u2014 0.99% / 72 mo; a Limited is $46,141",
+ {n:"Subaru Ascent Onyx Touring",y:"2026 \u00b7 AWD std \u00b7 0.99% \u00b7 $50,845",cat:"suv",cond:"new",seats:7,sticker:50845,row2:"captains",term:72,cash:0,apr:.0099,offer:"SOLD 4 Dec 2026 \u2014 was North Park Subaru, San Antonio \u2014 0.99% / 72 mo; a Limited is $46,141",
   awd:"AWD standard",mpg:21,mpgLab:"21",ins:12000,res:24000,rel:3.5,cln:3.5,leg2:38.6,leg3:31.7,cargo:17.6,
   url:"https://www.cars.com/vehicledetail/83e62623-19cd-4a82-ba53-6fc3a9e9c59d/",lt:"View this listing"},
  {n:"Highlander Hybrid XLE",y:"2026 \u00b7 AWD \u00b7 $49,528",cat:"suv",cond:"new",seats:7,sticker:49528,cash:0,apr:.0449,offer:"San Marcos Toyota, 10 mi \u2014 at sticker; last year before the EV-only 2027",
@@ -331,13 +353,13 @@ export const OPTIONS=[
  // Principle Hyundai Boerne, VIN KM8RL5SA2TU109442, 16 Oct 2026: Blue SEL 7P FWD,
  // $46,460 MSRP. Listed at $44,510, but that includes $1,500 that needs Hyundai
  // Motor Finance, so the card carries $46,010 and the offer text says so.
- {n:"Palisade Hybrid SEL",y:"2026 \u00b7 FWD \u00b7 Blue SEL 7P \u00b7 $46,010",cat:"suv",cond:"new",seats:7,sticker:46010,cash:0,apr:.0449,offer:"Principle Hyundai Boerne \u2014 $44,510 if you finance with Hyundai",
+ {n:"Palisade Hybrid SEL",y:"2026 \u00b7 FWD \u00b7 Blue SEL 7P \u00b7 $46,010",cat:"suv",cond:"new",seats:7,sticker:46010,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Principle Hyundai Boerne \u2014 $44,510 if you finance with Hyundai",
   awd:"AWD +$2,000",mpg:34,mpgLab:"34",ins:13000,res:26000,rel:3.5,cln:3.5,leg2:43.0,leg3:32.1,cargo:19.1,
   url:"https://www.cars.com/vehicledetail/01fde826-4dae-4508-9b02-045c772d7415/",lt:"View this listing"},
  {n:"Palisade Hybrid SEL AWD",y:"2026 \u00b7 AWD \u00b7 $46,080",cat:"suv",cond:"new",seats:7,sticker:46080,cash:0,apr:.0449,offer:"Red McCombs Hyundai, San Antonio \u2014 7 seats; no finance-only discount in the price",
   awd:"AWD standard on this build",mpg:29,mpgLab:"29",ins:13000,res:27000,rel:3.5,cln:3.5,leg2:43.0,leg3:32.1,cargo:19.1,
   url:"https://www.cars.com/vehicledetail/19d6af1a-1bc6-4a93-992b-38516d6cb584/",lt:"View this listing"},
- {n:"Hyundai Palisade SEL",y:"2025 \u00b7 21k mi \u00b7 captains \u00b7 $31,990",cat:"suv",cond:"used",seats:7,sticker:31990,row2:"captains",cash:0,apr:.0449,offer:"Carvana \u2014 7 seats, captain\u2019s chairs, free shipping",
+ {n:"Hyundai Palisade SEL",y:"2025 \u00b7 21k mi \u00b7 captains \u00b7 $31,990",cat:"suv",cond:"used",seats:7,sticker:31990,row2:"captains",cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 7 seats, captain\u2019s chairs, free shipping",
   awd:"FWD only on this car",mpg:22,mpgLab:"22",ins:11500,res:15500,rel:3.5,cln:3.5,leg2:42.4,leg3:31.4,cargo:18.0,
   url:"https://www.carvana.com/vehicle/4836378",lt:"View this listing"},
  {n:"Kia Telluride S",y:"2025 \u00b7 36k mi \u00b7 $31,990",cat:"suv",cond:"used",seats:7,sticker:31990,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was RBFCU 4.49%",
@@ -345,11 +367,11 @@ export const OPTIONS=[
   ins:11500,res:15500,rel:3.5,cln:3.5,leg2:42.4,leg3:31.4,cargo:21.0,
   url:"https://www.carvana.com/vehicle/4650636",lt:"View this listing"},
  // Carvana, 16 Oct 2026. Captain\u2019s Chair Package and FWD read off the listing.
- {n:"Kia Telluride EX",y:"2024 \u00b7 27k mi \u00b7 captains \u00b7 $34,590",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:34590,cash:0,apr:.0449,offer:"Carvana \u2014 EX Captain's Chair Package, free shipping",
+ {n:"Kia Telluride EX",y:"2024 \u00b7 27k mi \u00b7 captains \u00b7 $34,590",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:34590,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 EX Captain's Chair Package, free shipping",
   awd:"FWD only on this car",mpg:22,mpgLab:"22",aw:"2020 N. American Utility of the Year",awUrl:"https://www.kia.com/sd/en/util/news/Kia-Telluride-wins-Triple-Crown.html",
   ins:11500,res:16000,rel:3.5,cln:3.5,leg2:42.4,leg3:31.4,cargo:21.0,
   url:"https://www.carvana.com/vehicle/4802765",lt:"View this listing"},
- {n:"Kia Telluride Hybrid EX",y:"2027 \u00b7 AWD \u00b7 5 mi \u00b7 $50,935",cat:"suv",cond:"new",seats:7,sticker:50935,cash:0,apr:.0399,aprByTerm:KFA_TELLURIDE_HYBRID_2027,offer:"World Car Kia New Braunfels \u2014 captains standard, built in Georgia",
+ {n:"Kia Telluride Hybrid EX",y:"2027 \u00b7 AWD \u00b7 5 mi \u00b7 $50,935",cat:"suv",cond:"new",seats:7,sticker:50935,cash:0,apr:.0399,aprByTerm:KFA_TELLURIDE_HYBRID_2027,offer:"SOLD 4 Dec 2026 \u2014 was World Car Kia New Braunfels \u2014 captains standard, built in Georgia",
   awd:"AWD on this car",mpg:31,mpgLab:"31",aw:"2020 N. American Utility of the Year",awUrl:"https://www.kia.com/sd/en/util/news/Kia-Telluride-wins-Triple-Crown.html",
   ins:13000,res:29000,rel:3.5,cln:3.5,leg2:43.0,leg3:32.1,cargo:21.3,
   url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-telluride-hybrid-ex/125753649/",lt:"View this listing"},
@@ -360,17 +382,17 @@ export const OPTIONS=[
  // 2027 gas Telluride, cars.com 16 Oct 2026. The plain gas EX is an 8-seat bench on
  // its sticker; captains come on the X-Line EX. Kia\u2019s gas Telluride rate ladder
  // matches the hybrid one.
- {n:"Telluride X-Line EX",y:"2027 \u00b7 gas \u00b7 AWD \u00b7 captains \u00b7 $49,671",cat:"suv",cond:"new",seats:7,row2:"captains",sticker:49671,cash:0,apr:.0399,aprByTerm:KFA_TELLURIDE_HYBRID_2027,offer:"Kia of North Austin, 55 mi \u2014 20 mpg; the hybrid EX AWD is $1,264 more at 31",
+ {n:"Telluride X-Line EX",y:"2027 \u00b7 gas \u00b7 AWD \u00b7 captains \u00b7 $49,671",cat:"suv",cond:"new",seats:7,row2:"captains",sticker:49671,cash:0,apr:.0399,aprByTerm:KFA_TELLURIDE_HYBRID_2027,offer:"SOLD 4 Dec 2026 \u2014 was Kia of North Austin, 55 mi \u2014 20 mpg; the hybrid EX AWD is $1,264 more at 31",
   awd:"AWD standard",mpg:20,mpgLab:"20",aw:"2020 N. American Utility of the Year",awUrl:"https://www.kia.com/sd/en/util/news/Kia-Telluride-wins-Triple-Crown.html",
   ins:13000,res:27000,rel:3.5,cln:3.5,leg2:43.0,leg3:32.1,cargo:21.3,
   url:"https://www.cars.com/vehicledetail/c2805ee6-538a-49ad-8c45-4ebe93b94d99/",lt:"View this listing"},
- {n:"Toyota Sequoia Limited",y:"2023 \u00b7 16k mi \u00b7 $64,990",cat:"suv",cond:"used",seats:7,sticker:64990,cash:0,apr:.0449,offer:"Hybrid V6",
+ {n:"Toyota Sequoia Limited",y:"2023 \u00b7 16k mi \u00b7 $64,990",cat:"suv",cond:"used",seats:7,sticker:64990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Hybrid V6",
   awd:"4WD available",mpg:21,mpgLab:"21",ins:14000,res:36000,rel:3.5,cln:3.0,leg2:39.2,leg3:33.7,cargo:11.5,
   url:"https://www.carvana.com/vehicle/4665017",lt:"View this listing"},
- {n:"Toyota Sequoia Platinum",y:"2023 \u00b7 33k mi \u00b7 $65,590",cat:"suv",cond:"used",seats:7,sticker:65590,cash:0,apr:.0449,offer:"Hybrid V6",
+ {n:"Toyota Sequoia Platinum",y:"2023 \u00b7 33k mi \u00b7 $65,590",cat:"suv",cond:"used",seats:7,sticker:65590,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Hybrid V6",
   awd:"4WD available",mpg:21,mpgLab:"21",ins:14000,res:36500,rel:3.5,cln:3.0,leg2:39.2,leg3:33.7,cargo:11.5,
   url:"https://www.carvana.com/vehicle/4658098",lt:"View this listing"},
- {n:"Kia EV9 Light LR",y:"2024 \u00b7 29k mi \u00b7 +$1,390 shipping",cat:"suv",cond:"used",seats:6,sticker:36990,cash:0,apr:.0449,offer:"RBFCU 4.49%",
+ {n:"Kia EV9 Light LR",y:"2024 \u00b7 29k mi \u00b7 +$1,390 shipping",cat:"suv",cond:"used",seats:6,sticker:36990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was RBFCU 4.49%",
   awd:"RWD \u2014 AWD starts at Wind",kwh100:34.5,mpgLab:"88 MPGe",mpgBar:40,ship:1390,ev:true,charger:true,aw:"2024 World Car of the Year",awUrl:"https://www.kbb.com/car-news/the-kia-ev9-is-the-2024-world-car-of-the-year",ins:13500,res:15500,rel:1.5,cln:4.0,
   leg2:42.8,leg3:32.0,cargo:20.2,url:"https://www.carvana.com/vehicle/4814900",lt:"View this listing"},
  // Sep 2026 EV9 fire sale and a loaded used Land. 0% + $5,000 is the financed
@@ -381,17 +403,17 @@ export const OPTIONS=[
  {n:"Kia EV9 Land AWD",y:"2026 \u00b7 0% + $5k \u00b7 $68,900",cat:"suv",cond:"new",seats:6,sticker:68900,cash:5000,apr:0,offer:"0% / 60 mo + $5,000 \u00b7 or $10,000 cash",
   awd:"AWD standard",kwh100:35.6,mpgLab:"88 MPGe",mpgBar:40,ev:true,charger:true,aw:"2024 World Car of the Year",awUrl:"https://www.kbb.com/car-news/the-kia-ev9-is-the-2024-world-car-of-the-year",ins:14000,res:25500,rel:1.5,cln:4.0,
   leg2:42.8,leg3:32.0,cargo:20.2,url:"https://www.kia.com/us/en/ev9",lt:"Build and find one"},
- {n:"Kia EV9 Land AWD",y:"2026 \u00b7 7-seat bench \u00b7 $10k Kia cash \u00b7 $60,919",cat:"suv",cond:"new",seats:7,row2:"bench",sticker:60919,cash:0,apr:.0449,offer:"World Car Kia New Braunfels \u2014 Land 7-Passenger Package, bench 2nd row",
+ {n:"Kia EV9 Land AWD",y:"2026 \u00b7 7-seat bench \u00b7 $10k Kia cash \u00b7 $60,919",cat:"suv",cond:"new",seats:7,row2:"bench",sticker:60919,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was World Car Kia New Braunfels \u2014 Land 7-Passenger Package, bench 2nd row",
   awd:"AWD standard",kwh100:40,mpgLab:"84 MPGe",mpgBar:38,ev:true,charger:true,aw:"2024 World Car of the Year",awUrl:"https://www.kbb.com/car-news/the-kia-ev9-is-the-2024-world-car-of-the-year",ins:14000,res:27000,rel:1.5,cln:4.0,
   leg2:42.8,leg3:32.0,cargo:20.2,url:"https://www.worldcarkiaonline.com/auto/new-2026-kia-ev9-land-awd/125229621/",lt:"View this listing"},
  {n:"Kia EV9 Land AWD",y:"2024 \u00b7 15k mi \u00b7 $45,990",cat:"suv",cond:"used",seats:6,row2:"lounge",sticker:45990,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was VIP 2nd row \u00b7 Carvana",
   awd:"AWD standard",kwh100:35.6,mpgLab:"88 MPGe",mpgBar:40,ev:true,charger:true,aw:"2024 World Car of the Year",awUrl:"https://www.kbb.com/car-news/the-kia-ev9-is-the-2024-world-car-of-the-year",ins:13500,res:20000,rel:1.5,cln:4.0,
   leg2:42.8,leg3:32.0,cargo:20.2,url:"https://www.carvana.com/vehicle/4709411",lt:"View this listing"},
  // Carvana, 16 Oct 2026. Seats and drivetrain read off each listing.
- {n:"Kia EV9 Land AWD",y:"2024 \u00b7 21k mi \u00b7 $42,590",cat:"suv",cond:"used",seats:6,row2:"captains",sticker:42590,ship:1990,cash:0,apr:.0449,offer:"Carvana \u2014 captain's chairs, 280 mi range",
+ {n:"Kia EV9 Land AWD",y:"2024 \u00b7 21k mi \u00b7 $42,590",cat:"suv",cond:"used",seats:6,row2:"captains",sticker:42590,ship:1990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 captain's chairs, 280 mi range",
   awd:"AWD standard",kwh100:35.6,mpgLab:"88 MPGe",mpgBar:40,ev:true,charger:true,aw:"2024 World Car of the Year",awUrl:"https://www.kbb.com/car-news/the-kia-ev9-is-the-2024-world-car-of-the-year",ins:13500,res:19000,rel:1.5,cln:4.0,
   leg2:42.8,leg3:32.0,cargo:20.2,url:"https://www.carvana.com/vehicle/4678160",lt:"View this listing"},
- {n:"Kia EV9 Wind AWD",y:"2024 \u00b7 23k mi \u00b7 7 seats \u00b7 $40,590",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:40590,ship:190,cash:0,apr:.0449,offer:"Carvana \u2014 7-passenger bench, $190 shipping",
+ {n:"Kia EV9 Wind AWD",y:"2024 \u00b7 23k mi \u00b7 7 seats \u00b7 $40,590",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:40590,ship:190,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 7-passenger bench, $190 shipping",
   awd:"AWD standard",kwh100:35.6,mpgLab:"88 MPGe",mpgBar:40,ev:true,charger:true,aw:"2024 World Car of the Year",awUrl:"https://www.kbb.com/car-news/the-kia-ev9-is-the-2024-world-car-of-the-year",ins:13500,res:18000,rel:1.5,cln:4.0,
   leg2:42.8,leg3:32.0,cargo:20.2,url:"https://www.carvana.com/vehicle/4791948",lt:"View this listing"},
  {n:"Ford Expedition Limited",y:"2017 \u00b7 70k mi \u00b7 old body style",cat:"suv",cond:"used",seats:7,sticker:24990,ship:990,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was RBFCU \u2014 check age limit",
@@ -438,27 +460,27 @@ export const OPTIONS=[
  {n:"GMC Yukon AT4 4WD",y:"2022 \u00b7 87k mi \u00b7 6\" lift on 35s \u00b7 $51,500",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:51500,cash:0,apr:.0449,offer:"Private seller \u00b7 check for buckets",
   awd:"4WD standard on AT4",mpg:14,mpgLab:"14",ins:13500,res:15000,rel:2.5,cln:3.0,leg2:42.0,leg3:34.9,cargo:25.5,
   url:"https://www.facebook.com/marketplace/item/1037812272478124/",lt:"View this listing"},
- {n:"Chevy Tahoe LT 4WD",y:"2026 \u00b7 4WD, buckets optional \u00b7 $70,955",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:70955,cash:0,apr:.0449,offer:"Capitol Chevrolet, Austin \u2014 lists $67,955 only with ~$3,000 of military / first-responder cash",
+ {n:"Chevy Tahoe LT 4WD",y:"2026 \u00b7 4WD, buckets optional \u00b7 $70,955",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:70955,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Capitol Chevrolet, Austin \u2014 lists $67,955 only with ~$3,000 of military / first-responder cash",
   awd:"4WD standard on this build",mpg:17,mpgLab:"17",ins:13500,res:39000,rel:3.0,cln:3.0,leg2:42.0,leg3:34.9,cargo:25.5,
   url:"https://www.cars.com/vehicledetail/046017ee-1181-4204-829d-28fe5e44aa15/",lt:"View this listing"},
- {n:"Chevy Tahoe Z71",y:"2026 \u00b7 4WD std \u00b7 $74,222",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:74222,cash:0,apr:.0449,offer:"Group 1 Chevrolet NW, San Antonio \u2014 $4,588 under sticker",
+ {n:"Chevy Tahoe Z71",y:"2026 \u00b7 4WD std \u00b7 $74,222",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:74222,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Group 1 Chevrolet NW, San Antonio \u2014 $4,588 under sticker",
   awd:"4WD standard",mpg:17,mpgLab:"17",ins:13500,res:41500,rel:3.0,cln:3.0,leg2:42.0,leg3:34.9,cargo:25.5,
   url:"https://www.cars.com/vehicledetail/2f76dc20-fed4-4b2f-a825-21c24cb7e7db/",lt:"View this listing"},
- {n:"Chevy Suburban LT 4WD",y:"2026 \u00b7 4WD, 41.5 cu ft \u00b7 $75,495",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:75495,cash:0,apr:.0449,offer:"Capitol Chevrolet, Austin \u2014 lists $72,495 only with ~$3,000 of military / first-responder cash",
+ {n:"Chevy Suburban LT 4WD",y:"2026 \u00b7 4WD, 41.5 cu ft \u00b7 $75,495",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:75495,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Capitol Chevrolet, Austin \u2014 lists $72,495 only with ~$3,000 of military / first-responder cash",
   awd:"4WD standard on this build",mpg:17,mpgLab:"17",ins:13500,res:40500,rel:3.0,cln:3.0,leg2:42.0,leg3:36.7,cargo:41.5,
   url:"https://www.cars.com/vehicledetail/f11cdf97-6e25-4081-afc1-fc5d5db393af/",lt:"View this listing"},
- {n:"GMC Yukon Elevation 4WD",y:"2027 \u00b7 4WD, buckets optional \u00b7 $77,300",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:77300,cash:0,apr:.0449,offer:"South San Antonio Buick GMC \u2014 $225 over sticker",
+ {n:"GMC Yukon Elevation 4WD",y:"2027 \u00b7 4WD, buckets optional \u00b7 $77,300",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:77300,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was South San Antonio Buick GMC \u2014 $225 over sticker",
   awd:"4WD standard on this build",mpg:17,mpgLab:"17",ins:14000,res:43000,rel:3.0,cln:3.0,leg2:42.0,leg3:34.9,cargo:25.5,
   url:"https://www.cars.com/vehicledetail/b75a4e04-83a5-4d8f-abce-f58be372bfaf/",lt:"View this listing"},
- {n:"GMC Yukon XL Elevation 4WD",y:"2026 \u00b7 4WD, longest body \u00b7 $74,265",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:74265,cash:0,apr:.0449,offer:"Ancira Buick GMC, Boerne",
+ {n:"GMC Yukon XL Elevation 4WD",y:"2026 \u00b7 4WD, longest body \u00b7 $74,265",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:74265,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Ancira Buick GMC, Boerne",
   awd:"4WD standard on this build",mpg:17,mpgLab:"17",ins:14000,res:44500,rel:3.0,cln:3.0,leg2:42.0,leg3:36.7,cargo:41.5,
   url:"https://www.cars.com/vehicledetail/1ea1cb33-972b-4e80-b830-7eccce068255/",lt:"View this listing"},
- {n:"Rivian R1S Adventure",y:"2023 \u00b7 64k mi \u00b7 $57,990",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:57990,ship:1890,cash:0,apr:.0449,offer:"Quad-motor \u2014 bench 2nd row, like every R1S before 2027",
+ {n:"Rivian R1S Adventure",y:"2023 \u00b7 64k mi \u00b7 $57,990",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:57990,ship:1890,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Quad-motor \u2014 bench 2nd row, like every R1S before 2027",
   awd:"AWD standard",kwh100:49,mpgLab:"69 MPGe",mpgBar:34,ev:true,charger:true,ins:16000,res:16000,rel:2.0,cln:4.0,
   leg2:37.6,leg3:32.8,cargo:17.7,url:"https://www.carvana.com/vehicle/4549163",lt:"View this listing"},
  // San Marcos Toyota, 16 Oct 2026: $64,998 + $225 doc. Seven seats: the
  // 2027 R1S is the first that can have second-row captain's chairs.
- {n:"Rivian R1S Adventure",y:"2024 \u00b7 34k mi \u00b7 one owner \u00b7 $65,223",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:65223,cash:0,apr:.0449,offer:"San Marcos Toyota, 10 mi \u2014 Quad-Motor, Large pack, Glacier White",
+ {n:"Rivian R1S Adventure",y:"2024 \u00b7 34k mi \u00b7 one owner \u00b7 $65,223",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:65223,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Marcos Toyota, 10 mi \u2014 Quad-Motor, Large pack, Glacier White",
   awd:"AWD standard",kwh100:49,mpgLab:"69 MPGe",mpgBar:34,ev:true,charger:true,ins:16000,res:19500,rel:2.0,cln:4.0,
   leg2:37.6,leg3:32.8,cargo:17.7,url:"https://www.sanmarcostoyota.com/auto/used-2024-rivian-r1s-adventure-quad-motor-large-pack/126367338/",lt:"View this listing"},
  {n:"Rivian R1S Dual Standard",y:"2024 \u00b7 33k mi \u00b7 $62,590",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:62590,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was Longer range",
@@ -470,7 +492,7 @@ export const OPTIONS=[
  {n:"Tesla Model X Long Range",y:"2020 \u00b7 56k mi \u00b7 $38,990",cat:"suv",cond:"used",seats:6,sticker:38990,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was Falcon doors",
   awd:"AWD standard",kwh100:34,mpgLab:"100 MPGe",mpgBar:40,ev:true,charger:true,ins:15000,res:9000,rel:2.5,cln:4.0,
   leg2:38.5,leg3:32.2,cargo:15.0,url:"https://www.carvana.com/vehicle/4662079",lt:"View this listing"},
- {n:"Defender 130 SE",y:"2023 \u00b7 28k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:8,row2:"bench",sticker:52713,cash:0,apr:.0449,offer:"San Antonio, 38 mi \u2014 no captain’s chairs",
+ {n:"Defender 130 SE",y:"2023 \u00b7 28k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:8,row2:"bench",sticker:52713,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Antonio, 38 mi \u2014 no captain’s chairs",
   awd:"4WD standard",mpg:17,mpgLab:"17",ins:16000,res:20000,rel:1.5,cln:3.0,
   leg2:39.1,leg3:32.0,cargo:15.7,url:"https://www.cars.com/vehicledetail/98adb02f-e784-4474-909b-c4f388ec8aa5/",lt:"View this listing"},
  {n:"Jeep Wagoneer Series II",y:"2024 \u00b7 76k mi \u00b7 $31,590",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:31590,cash:0,apr:.0449,offer:"SOLD 9 Sep 2026 \u2014 was RBFCU 4.49%",
@@ -486,10 +508,10 @@ export const OPTIONS=[
  // lots now. Two real cars replace the 2026 build card, 16 Oct 2026, cars.com.
  // Both prices include Chrysler's $3,000 bonus cash and the $225 doc fee.
  // Neither listing states the 2nd row; Limited is normally Stow 'n Go captains.
- {n:"Pacifica Select",y:"2027 \u00b7 refreshed \u00b7 FWD \u00b7 $42,530",cat:"van",cond:"new",seats:7,row2:"ask",sticker:42530,cash:0,apr:.0449,offer:"San Marcos Chrysler, 16 mi \u2014 7 or 8 seats not listed, ask",
+ {n:"Pacifica Select",y:"2027 \u00b7 refreshed \u00b7 FWD \u00b7 $42,530",cat:"van",cond:"new",seats:7,row2:"ask",sticker:42530,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Marcos Chrysler, 16 mi \u2014 7 or 8 seats not listed, ask",
   awd:"FWD on this car \u2014 AWD +$2,995",mpg:22,mpgLab:"22",ins:11500,res:19500,rel:2.0,cln:4.0,leg2:39.0,leg3:36.5,cargo:32.3,
   url:"https://www.cars.com/vehicledetail/cab83af7-6064-4b75-b8df-ab08208a1788/",lt:"View this listing"},
- {n:"Pacifica Limited",y:"2027 \u00b7 refreshed \u00b7 FWD \u00b7 $46,660",cat:"van",cond:"new",seats:7,sticker:46660,cash:0,apr:.0449,offer:"San Pedro CDJR, San Antonio \u2014 Stow 'n Go captains (confirm)",
+ {n:"Pacifica Limited",y:"2027 \u00b7 refreshed \u00b7 FWD \u00b7 $46,660",cat:"van",cond:"new",seats:7,sticker:46660,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Pedro CDJR, San Antonio \u2014 Stow 'n Go captains (confirm)",
   awd:"FWD on this car \u2014 AWD +$2,995",mpg:22,mpgLab:"22",ins:12000,res:21500,rel:2.0,cln:4.0,leg2:39.0,leg3:36.5,cargo:32.3,
   url:"https://www.cars.com/vehicledetail/a39f7cd7-9c51-4e24-939b-30a083977f0e/",lt:"View this listing"},
  {n:"Chrysler Voyager LX",y:"2023 \u00b7 ~62k mi \u00b7 market estimate",cat:"van",cond:"used",seats:7,row2:"ask",sticker:23990,ship:1290,cash:0,apr:.0449,offer:"Cheapest new-ish van",
@@ -509,7 +531,7 @@ export const OPTIONS=[
  {n:"Chevy Traverse LT AWD",y:"2024 \u00b7 ~48k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,sticker:34590,ship:1290,cash:0,apr:.0449,offer:"Buckets standard above LS",
   awd:"AWD available",mpg:21,mpgLab:"21",ins:11500,res:15500,rel:3.0,cln:3.5,leg2:38.4,leg3:33.5,cargo:22.9,
   url:"https://www.carvana.com/cars/chevrolet-traverse",lt:"Browse listings"},
- {n:"Chevy Traverse RS AWD",y:"2027 \u00b7 AWD \u00b7 $64,808",cat:"suv",cond:"new",seats:7,sticker:64808,cash:0,apr:.0449,offer:"Seguin Chevrolet, 10 mi \u2014 the only RS AWD near you; every other RS is FWD",
+ {n:"Chevy Traverse RS AWD",y:"2027 \u00b7 AWD \u00b7 $64,808",cat:"suv",cond:"new",seats:7,sticker:64808,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Seguin Chevrolet, 10 mi \u2014 the only RS AWD near you; every other RS is FWD",
   awd:"AWD standard on this build",mpg:21,mpgLab:"21",ins:12500,res:26000,rel:3.0,cln:3.5,leg2:38.4,leg3:33.5,cargo:22.9,
   url:"https://www.cars.com/vehicledetail/3874d5fe-6333-4213-8e3e-2bd9da7b5ee5/",lt:"View this listing"},
  {n:"Chevy Traverse LT",y:"2021 \u00b7 ~78k mi \u00b7 old body style",cat:"suv",cond:"used",seats:7,sticker:24590,ship:1290,cash:0,apr:.0449,offer:"RBFCU \u2014 check age limit",
@@ -529,13 +551,13 @@ export const OPTIONS=[
  // A 2nd-row bench is standard (7 seats); captains are a $695 option (6 seats).
  // Room figures are the previous generation's until VW publishes the new ones;
  // the 25 mpg is the dealer's 22 / 29, not an EPA sticker.
- {n:"VW Atlas SE w/Technology",y:"2027 \u00b7 all-new \u00b7 FWD \u00b7 $45,165",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:45165,cash:0,apr:.0449,offer:"Group 1 VW Alamo Heights \u2014 bench or $695 captains, ask",
+ {n:"VW Atlas SE w/Technology",y:"2027 \u00b7 all-new \u00b7 FWD \u00b7 $44,665",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:44665,cash:0,apr:.0449,offer:"Group 1 VW Alamo Heights \u2014 bench or $695 captains, ask",
   awd:"FWD on this car \u2014 4Motion AWD available",mpg:25,mpgLab:"25",ins:12000,res:22000,rel:2.5,cln:3.5,leg2:37.6,leg3:33.7,cargo:20.6,
   url:"https://www.cars.com/vehicledetail/8184ebd3-fb44-4c95-9f9b-74313fd905c1/",lt:"View this listing"},
  {n:"Ford Explorer ST-Line AWD",y:"2023 \u00b7 ~58k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:31590,ship:1290,cash:0,apr:.0449,offer:"Buckets optional, check it",
   awd:"AWD standard on this build",mpg:22,mpgLab:"22",ins:11500,res:13500,rel:2.5,cln:3.5,leg2:39.0,leg3:32.2,cargo:18.2,
   url:"https://www.carvana.com/cars/ford-explorer",lt:"Browse listings"},
- {n:"Ford Explorer Platinum AWD",y:"2026 \u00b7 4WD \u00b7 captains \u00b7 $50,775",cat:"suv",cond:"new",seats:7,sticker:50775,row2:"captains",cash:0,apr:.0449,offer:"Northside Ford, San Antonio \u2014 includes $4,000 Ford retail cash",
+ {n:"Ford Explorer Platinum AWD",y:"2026 \u00b7 4WD \u00b7 captains \u00b7 $50,775",cat:"suv",cond:"new",seats:7,sticker:50775,row2:"captains",cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Northside Ford, San Antonio \u2014 includes $4,000 Ford retail cash",
   awd:"AWD standard on this build",mpg:23,mpgLab:"23",ins:12500,res:26000,rel:2.5,cln:3.5,leg2:39.0,leg3:32.2,cargo:18.2,
   url:"https://www.cars.com/vehicledetail/a70aee5c-7e9f-42d4-afcc-0c9b1a5f0333/",lt:"View this listing"},
  {n:"Expedition MAX Limited 4WD",y:"2023 \u00b7 ~61k mi \u00b7 long wheelbase",cat:"suv",cond:"used",seats:7,sticker:52590,cash:0,apr:.0449,offer:"36 cu ft behind row three",
@@ -544,7 +566,17 @@ export const OPTIONS=[
  {n:"Expedition MAX XLT",y:"2020 \u00b7 80k mi \u00b7 $32,990",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:32990,cash:0,apr:.0449,offer:"SOLD 16 Oct 2026 \u2014 was $9,200 factory options \u00b7 check buckets",
   awd:"4WD if optioned",mpg:18,mpgLab:"18",ins:11000,res:11000,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:36.0,
   url:"https://www.carvana.com/vehicle/4714436",lt:"View this listing"},
- {n:"Expedition MAX Active 4WD",y:"2026 \u00b7 redesigned \u00b7 $71,945",cat:"suv",cond:"new",seats:7,sticker:71945,cash:0,apr:.0449,offer:"Ford of Boerne \u2014 37.4 cu ft, 36.5in third row",
+ // Bluebonnet Ford, New Braunfels, added 4 Dec 2026 at Cody's request. VIN
+ // 1FMJU1H81REA15241, silver, 51,421 mi, Ford Blue Certified. Posted price
+ // $40,777 is the all-in figure: $39,995 sale + $225 doc + $58 inventory tax +
+ // a $499 "Bluebonnet Care Package" (ask to drop it). Dealer comments confirm
+ // power-folding second-row captain's chairs. Rear-wheel drive, not 4x4. Room
+ // figures are the regular-wheelbase 2018-24 Expedition's; 19 mpg is EPA
+ // combined for the 4x2 (17 / 23 on the listing).
+ {n:"Ford Expedition XLT",y:"2024 · 51k mi · captains · RWD · $40,777",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:40777,cash:0,apr:.0449,offer:"Bluebonnet Ford, New Braunfels — Blue Certified; price includes a $499 add-on",
+  awd:"RWD on this car — 4x4 was optional",mpg:19,mpgLab:"19",ins:12000,res:17500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
+  url:"https://www.bbmotors.com/used-New+Braunfels-2024-Ford-Expedition-XLT-1FMJU1H81REA15241?store=105797",lt:"View this listing"},
+ {n:"Expedition MAX Active 4WD",y:"2026 \u00b7 redesigned \u00b7 $71,945",cat:"suv",cond:"new",seats:7,sticker:71945,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Ford of Boerne \u2014 37.4 cu ft, 36.5in third row",
   awd:"4WD standard on this build",mpg:18,mpgLab:"18",ins:13500,res:41000,rel:3.0,cln:3.0,leg2:41.5,leg3:36.5,cargo:37.4,
   url:"https://www.cars.com/vehicledetail/f73e5dc5-4943-4a7d-9c4f-8ccb820665c0/",lt:"View this listing"},
  {n:"Grand Cherokee L Limited",y:"2023 \u00b7 ~57k mi \u00b7 4x4",cat:"suv",cond:"used",seats:7,sticker:33590,ship:1290,cash:0,apr:.0449,offer:"Small third row",
@@ -564,13 +596,13 @@ export const OPTIONS=[
   url:"https://www.carvana.com/cars/nissan-armada",lt:"Browse listings"},
  // The redesigned Armada. Nissan added nearly five inches to the third row and
  // four cubic feet behind it, and the PRO-4X took SUV of Texas two years running.
- {n:"Nissan Armada SV 4x2",y:"2026 \u00b7 2.9% / 72 mo \u00b7 $57,574",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:57574,cash:0,apr:.029,offer:"Ancira Nissan, San Antonio \u2014 lists $54,074, which may include $3,500 cash that excludes 2.9%",
+ {n:"Nissan Armada SV 4x2",y:"2026 \u00b7 2.9% / 72 mo \u00b7 $57,574",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:57574,cash:0,apr:.029,offer:"SOLD 4 Dec 2026 \u2014 was Ancira Nissan, San Antonio \u2014 lists $54,074, which may include $3,500 cash that excludes 2.9%",
   awd:"RWD on this build \u2014 4x4 extra",mpg:18,mpgLab:"18",aw:"2026 SUV of Texas, Texas Auto Writers",awUrl:"https://usa.nissannews.com/en-US/releases/nissan-armada-pro-4x-named-2026-suv-of-texas",ins:13000,res:26500,rel:2.5,cln:3.0,leg2:39.2,leg3:32.9,cargo:20.4,
   url:"https://www.cars.com/vehicledetail/71f861d7-6254-4f5d-b144-506f1e78a474/",lt:"View this listing"},
- {n:"Nissan Armada PRO-4X",y:"2026 \u00b7 4WD std \u00b7 2.9% \u00b7 $73,195",cat:"suv",cond:"new",seats:7,row2:"bench",sticker:73195,cash:0,apr:.029,offer:"Nissan of Boerne \u2014 split bench; lists $69,695 with $3,500 cash, which excludes 2.9%",
+ {n:"Nissan Armada PRO-4X",y:"2026 \u00b7 4WD std \u00b7 2.9% \u00b7 $73,195",cat:"suv",cond:"new",seats:7,row2:"bench",sticker:73195,cash:0,apr:.029,offer:"SOLD 4 Dec 2026 \u2014 was Nissan of Boerne \u2014 split bench; lists $69,695 with $3,500 cash, which excludes 2.9%",
   awd:"4WD standard",mpg:17,mpgLab:"17",aw:"2026 SUV of Texas, Texas Auto Writers",awUrl:"https://usa.nissannews.com/en-US/releases/nissan-armada-pro-4x-named-2026-suv-of-texas",ins:13500,res:34500,rel:2.5,cln:3.0,leg2:39.2,leg3:32.9,cargo:20.4,
   url:"https://www.cars.com/vehicledetail/7a7ef3d8-d200-4741-962d-70a32df3121e/",lt:"View this listing"},
- {n:"Nissan Armada SL 4x4",y:"2026 \u00b7 4WD \u00b7 2.9% \u00b7 $66,035",cat:"suv",cond:"new",seats:7,sticker:66035,cash:0,apr:.029,offer:"Nissan of Boerne \u2014 lists $62,535 with $3,500 cash, which excludes 2.9%",
+ {n:"Nissan Armada SL 4x4",y:"2026 \u00b7 4WD \u00b7 $59,635",cat:"suv",cond:"new",seats:7,sticker:59635,cash:0,apr:.0449,offer:"Nissan of Boerne \u2014 $59,635 all-in on 4 Dec 2026; the 2.9% ended 2 Nov, so RBFCU",
   awd:"4WD standard on this build",mpg:17,mpgLab:"17",aw:"2026 SUV of Texas, Texas Auto Writers",awUrl:"https://usa.nissannews.com/en-US/releases/nissan-armada-pro-4x-named-2026-suv-of-texas",ins:13500,res:31000,rel:2.5,cln:3.0,leg2:39.2,leg3:32.9,cargo:20.4,
   url:"https://www.cars.com/vehicledetail/eea841f1-2b7c-4aa8-ac32-57603ec42368/",lt:"View this listing"},
  {n:"Nissan Armada SL 4x4",y:"2025 \u00b7 ~31k mi \u00b7 redesigned body",cat:"suv",cond:"used",seats:7,sticker:52590,cash:0,apr:.0449,offer:"The redesign, used",
@@ -579,10 +611,10 @@ export const OPTIONS=[
  {n:"Nissan Pathfinder SL 4WD",y:"2023 \u00b7 ~54k mi \u00b7 yours, but new",cat:"suv",cond:"used",seats:7,sticker:31590,ship:1290,cash:0,apr:.0449,offer:"Your car, seven years on",
   awd:"4WD standard on this build",mpg:22,mpgLab:"22",ins:11000,res:13000,rel:3.0,cln:3.5,leg2:35.5,leg3:28.0,cargo:16.6,
   url:"https://www.carvana.com/cars/nissan-pathfinder",lt:"Browse listings"},
- {n:"Grand Highlander XLE",y:"2024 \u00b7 35k mi \u00b7 AWD \u00b7 $42,590",cat:"suv",cond:"used",seats:7,sticker:42590,ship:1290,cash:0,apr:.0449,offer:"Carvana \u2014 7 seats, $1,290 shipping",
+ {n:"Grand Highlander XLE",y:"2024 \u00b7 35k mi \u00b7 AWD \u00b7 $42,590",cat:"suv",cond:"used",seats:7,sticker:42590,ship:1290,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 7 seats, $1,290 shipping",
   awd:"AWD on this car",mpg:23,mpgLab:"23",ins:12000,res:21500,rel:4.0,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
   url:"https://www.carvana.com/vehicle/4662056",lt:"View this listing"},
- {n:"Grand Highlander XLE AWD",y:"2026 \u00b7 petrol AWD \u00b7 $48,613",cat:"suv",cond:"new",seats:7,sticker:48613,cash:0,apr:.0449,offer:"AutoNation Toyota South Austin, 40 mi \u2014 at sticker",
+ {n:"Grand Highlander XLE AWD",y:"2026 \u00b7 petrol AWD \u00b7 $48,613",cat:"suv",cond:"new",seats:7,sticker:48613,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was AutoNation Toyota South Austin, 40 mi \u2014 at sticker",
   awd:"AWD standard on this build",mpg:23,mpgLab:"23",ins:12500,res:30000,rel:4.0,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
   url:"https://www.cars.com/vehicledetail/faa4291e-30f0-4311-bfdd-a6883e200fab/",lt:"View this listing"},
  {n:"Toyota Highlander XLE AWD",y:"2023 \u00b7 ~56k mi \u00b7 petrol, not hybrid",cat:"suv",cond:"used",seats:7,sticker:33590,ship:1290,cash:0,apr:.0449,offer:"Tiny third row, big record",
@@ -591,7 +623,7 @@ export const OPTIONS=[
  {n:"Honda Pilot EX-L AWD",y:"2023 \u00b7 ~51k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,sticker:34590,ship:1290,cash:0,apr:.0449,offer:"TrailSport space, less money",
   awd:"AWD standard on this build",mpg:21,mpgLab:"21",ins:11500,res:15500,rel:4.0,cln:3.5,leg2:40.8,leg3:32.5,cargo:18.6,
   url:"https://www.carvana.com/cars/honda-pilot",lt:"Browse listings"},
- {n:"Honda Pilot EX-L AWD",y:"2026 \u00b7 AWD \u00b7 $46,541",cat:"suv",cond:"new",seats:7,sticker:46541,aprByTerm:HONDA_PILOT_2026,cash:0,apr:.0399,offer:"Hill Country Honda, San Antonio \u2014 $3,300 under TrailSport",
+ {n:"Honda Pilot EX-L AWD",y:"2026 \u00b7 AWD \u00b7 $46,541",cat:"suv",cond:"new",seats:7,sticker:46541,aprByTerm:HONDA_PILOT_2026,cash:0,apr:.0399,offer:"SOLD 4 Dec 2026 \u2014 was Hill Country Honda, San Antonio \u2014 $3,300 under TrailSport",
   awd:"AWD standard on this build",mpg:21,mpgLab:"21",ins:12000,res:26000,rel:4.0,cln:3.5,leg2:40.8,leg3:32.5,cargo:18.6,
   url:"https://www.cars.com/vehicledetail/a2030ba7-e88e-403b-954b-8b6ada357c92/",lt:"View this listing"},
  {n:"Santa Fe Calligraphy AWD",y:"2024 \u00b7 ~42k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,sticker:35590,cash:0,apr:.0449,offer:"Third row for kids only",
@@ -616,7 +648,7 @@ export const OPTIONS=[
  {n:"Toyota Sequoia Platinum",y:"2019 \u00b7 ~88k mi \u00b7 old body style",cat:"suv",cond:"used",seats:7,sticker:38590,cash:0,apr:.0449,offer:"Bulletproof, and drinks it",
   awd:"4WD available",mpg:15,mpgLab:"15",ins:11500,res:14000,rel:4.5,cln:3.0,leg2:40.9,leg3:35.3,cargo:18.9,
   url:"https://www.carvana.com/cars/toyota-sequoia",lt:"Browse listings"},
- {n:"Toyota Sequoia SR5",y:"2016 \u00b7 121k mi \u00b7 bench 2nd row \u00b7 $20,900",cat:"suv",cond:"used",seats:8,row2:"bench",sticker:20900,cash:0,apr:.0449,offer:"Third Coast NB \u2014 no captains",
+ {n:"Toyota Sequoia SR5",y:"2016 \u00b7 121k mi \u00b7 bench 2nd row \u00b7 $20,900",cat:"suv",cond:"used",seats:8,row2:"bench",sticker:20900,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Third Coast NB \u2014 no captains",
   awd:"RWD on this build",mpg:15,mpgLab:"15",ins:10000,res:8500,rel:4.5,cln:3.0,leg2:40.9,leg3:35.3,cargo:18.9,
   url:"https://www.thirdcoastautos.com/vehicle-details/used-2016-toyota-sequoia-sr5-5-7l-2wd-new-braunfels-tx-id-63154060",lt:"View this listing"},
  {n:"Toyota Sequoia SR5",y:"2016 \u00b7 141k mi \u00b7 bench 2nd row \u00b7 $22,114",cat:"suv",cond:"used",seats:8,row2:"bench",sticker:22114,cash:0,apr:.0449,offer:"Private seller SA \u2014 no captains",
@@ -654,7 +686,7 @@ export const OPTIONS=[
  {n:"Lexus TX 350 Premium AWD",y:"2024 \u00b7 ~38k mi \u00b7 6 seats",cat:"suv",cond:"used",seats:6,sticker:50590,cash:0,apr:.0449,offer:"Sienna bones, Lexus badge",
   awd:"AWD standard on this build",mpg:23,mpgLab:"23",ins:13000,res:25000,rel:4.5,cln:3.5,leg2:39.4,leg3:33.5,cargo:20.2,
   url:"https://www.carvana.com/cars/lexus-tx",lt:"Browse listings"},
- {n:"Lexus TX 350 AWD",y:"2026 \u00b7 base trim \u00b7 $60,539",cat:"suv",cond:"new",seats:7,sticker:60539,row2:"ask",term:48,cash:0,apr:.0349,offer:"Lexus of Lakeway, 47 mi \u2014 3.49% / 48 mo; nearest Premium is Houston, $66,777",
+ {n:"Lexus TX 350 AWD",y:"2026 \u00b7 base trim \u00b7 $60,539",cat:"suv",cond:"new",seats:7,sticker:60539,row2:"ask",term:48,cash:0,apr:.0349,offer:"SOLD 4 Dec 2026 \u2014 was Lexus of Lakeway, 47 mi \u2014 3.49% / 48 mo; nearest Premium is Houston, $66,777",
   awd:"AWD standard on this build",mpg:23,mpgLab:"23",ins:13500,res:36000,rel:4.5,cln:3.5,leg2:39.4,leg3:33.5,cargo:20.2,
   url:"https://www.cars.com/vehicledetail/2eabda2e-05f9-4bd7-817f-5a7579a7617d/",lt:"View this listing"},
  {n:"Volvo XC90 B6 Inscription",y:"2022 \u00b7 ~58k mi \u00b7 6 seats",cat:"suv",cond:"used",seats:6,sticker:36590,ship:1290,cash:0,apr:.0449,offer:"Small third row, big bills",
@@ -668,10 +700,10 @@ export const OPTIONS=[
   url:"https://www.carvana.com/cars/mercedes-benz-gls",lt:"Browse listings"},
 // The three-row electrics. Like the EV9, Rivian and Model X already here, every
 // one of them seats six once you fit captain's chairs.
- {n:"Hyundai Ioniq 9 SE AWD",y:"2026 \u00b7 6,808-mi loaner \u00b7 $57,000",cat:"suv",cond:"new",seats:7,sticker:57000,row2:"ask",cash:0,apr:.0449,offer:"Principle Hyundai Boerne \u2014 service loaner; no Calligraphy within 75 mi",
+ {n:"Hyundai Ioniq 9 SE AWD",y:"2026 \u00b7 6,808-mi loaner \u00b7 $57,000",cat:"suv",cond:"new",seats:7,sticker:57000,row2:"ask",cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Principle Hyundai Boerne \u2014 service loaner; no Calligraphy within 75 mi",
   awd:"AWD standard on this build",mpgLab:"88 MPGe",kwh100:38,mpgBar:38,ev:true,charger:true,ins:13500,res:28500,rel:2.5,cln:4.0,leg2:42.8,leg3:32.0,cargo:21.9,
   url:"https://www.cars.com/vehicledetail/46de5b44-aea3-4391-8195-d642d5dcd3ba/",lt:"View this listing"},
- {n:"Cadillac Vistiq Luxury",y:"2027 \u00b7 7 seats, AWD \u00b7 $74,449",cat:"suv",cond:"new",seats:7,sticker:74449,row2:"ask",term:72,cash:0,apr:.009,offer:"Covert Cadillac Bee Cave, 43 mi \u2014 0.9% / 72 mo through 2 Nov",
+ {n:"Cadillac Vistiq Luxury",y:"2027 \u00b7 7 seats, AWD \u00b7 $74,449",cat:"suv",cond:"new",seats:7,sticker:74449,row2:"ask",term:72,cash:0,apr:.009,offer:"SOLD 4 Dec 2026 \u2014 was Covert Cadillac Bee Cave, 43 mi \u2014 0.9% / 72 mo through 2 Nov",
   awd:"AWD standard on this build",mpgLab:"80 MPGe",kwh100:43,mpgBar:36,ev:true,charger:true,ins:15000,res:38000,rel:2.0,cln:3.5,leg2:40.2,leg3:30.6,cargo:15.2,
   url:"https://www.cars.com/vehicledetail/23263aac-a185-4089-82d1-bf25c2b269bc/",lt:"View this listing"},
  {n:"Volvo EX90 Twin Motor Plus",y:"2025 \u00b7 ~24k mi \u00b7 6 seats",cat:"suv",cond:"used",seats:6,sticker:54590,cash:0,apr:.0449,offer:"Smallest boot on this page",
@@ -687,13 +719,13 @@ export const OPTIONS=[
 // Every one is front-wheel drive; Kia has never built an
 // AWD Carnival. New prices are MSRP less the dealer discounts advertised in
 // the corridor (KFA Dealer Choice $1,500-$2,000) and Kia's $750 Sticker Sales
-// Event bonus cash. The 2026 Carnival Hybrid KFA ladder (1.90% / 48, 2.99% / 60,
-// 3.99% / 72, through 30 Sep 2026) keeps the dealer discount — Kia's own
+// Event bonus cash. The 2026 Carnival Hybrid KFA rate (1.90% / 48 on 4 Dec 2026;
+// 2.99% / 60 and 3.99% / 72 also ran to 30 Sep) keeps the dealer discount — Kia's own
 // disclosure allows dealer contribution — but not the $750 bonus cash or
 // military $500. Fine print: offers may not be combined except where specified.
 // The Kia payment estimator's 4.49% "sell rate" is the ordinary KFA rate, not
 // the cheap APR, and that is why Military appears as a separate tick. The
-// 2.99%/72 V6 rate cannot be combined with discounts, so it is priced as its
+// cheap V6 rate (2.99% / 72 in the autumn, 1.90% / 48 on 4 Dec 2026) cannot be combined with discounts, so it is priced as its
 // own card at full MSRP. New 2027 Carnival Hybrids carry Kia's 2.90% for 48
 // months (qualified) at the listed price. Used cars are Carvana San Antonio
 // stock; mileage is from the listing, the exact VIN was not opened, so the
@@ -703,15 +735,15 @@ export const OPTIONS=[
   awd:"No AWD offered",mpg:22,mpgLab:"22",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12000,res:20500,rel:3.0,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/search/new-kia-carnival/?tp=new&md=10821",lt:"Browse New Braunfels stock"},
- {n:"Kia Carnival EX",y:"2026 \u00b7 2.99% / 72 mo \u00b7 $41,190",cat:"van",cond:"new",seats:7,row2:"bench",sticker:41190,cash:0,apr:.0299,term:72,offer:"Cheap rate, no discounts stack",
+ {n:"Kia Carnival EX",y:"2026 \u00b7 1.90% / 48 mo \u00b7 $41,190",cat:"van",cond:"new",seats:7,row2:"bench",sticker:41190,cash:0,apr:.019,term:48,offer:"Cheap rate, no discounts stack \u2014 1.90% / 48 on kia.com, 4 Dec 2026",
   awd:"No AWD offered",mpg:22,mpgLab:"22",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12000,res:20500,rel:3.0,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkianorth.com/search/new-kia-carnival-san-antonio-tx/?cy=78201&md=10821&tp=new",lt:"Browse New Braunfels / SA stock"},
- {n:"Kia Carnival Hybrid EX",y:"2026 \u00b7 $1,500 off \u00b7 KFA \u00b7 $42,090",cat:"van",cond:"new",seats:7,row2:"bench",sticker:42090,cash:0,apr:.0299,aprByTerm:KFA_CARNIVAL_HYBRID_2026,offer:"KFA 1.90–3.99% + dealer off, no Kia cash \u00b7 World Car",
+ {n:"Kia Carnival Hybrid EX",y:"2026 \u00b7 $1,500 off \u00b7 KFA \u00b7 $42,090",cat:"van",cond:"new",seats:7,row2:"bench",sticker:42090,cash:0,apr:.0299,aprByTerm:KFA_CARNIVAL_HYBRID_2026,offer:"KFA 1.90% / 48 + dealer off, no Kia cash \u00b7 World Car",
   awd:"No AWD offered",mpg:33,mpgLab:"33",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12500,res:23000,rel:4.5,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.kiaworldcar.com/search/new-kia-carnival-hybrid-san-antonio-tx/?cy=78201&md=22648&tp=new",lt:"Browse hybrid stock"},
- {n:"Kia Carnival Hybrid SX",y:"2026 \u00b7 $2,000 off \u00b7 KFA \u00b7 $46,490",cat:"van",cond:"new",seats:7,row2:"bench",sticker:46490,cash:0,apr:.0299,aprByTerm:KFA_CARNIVAL_HYBRID_2026,offer:"KFA 1.90–3.99% + dealer off, no Kia cash \u00b7 World Car South",
+ {n:"Kia Carnival Hybrid SX",y:"2026 \u00b7 $2,000 off \u00b7 KFA \u00b7 $46,490",cat:"van",cond:"new",seats:7,row2:"bench",sticker:46490,cash:0,apr:.0299,aprByTerm:KFA_CARNIVAL_HYBRID_2026,offer:"KFA 1.90% / 48 + dealer off, no Kia cash \u00b7 World Car South",
   awd:"No AWD offered",mpg:33,mpgLab:"33",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12500,res:25500,rel:4.5,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.kiaworldcar.com/search/new-kia-carnival-hybrid-san-antonio-tx/?cy=78201&md=22648&tp=new",lt:"Browse hybrid stock"},
@@ -720,7 +752,7 @@ export const OPTIONS=[
   ins:13000,res:29000,rel:3.0,cln:3.5,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/auto/new-2026-kia-carnival-mpv-sx-prestige-new-braunfels-tx/120474272/",lt:"View this listing"},
  // Listing price only; 2026 SX Prestige is VIP lounge on every car, sticker not opened.
- {n:"Kia Carnival SX Prestige",y:"2026 \u00b7 V6, lounge 2nd \u00b7 $2,500 Kia cash \u00b7 $48,357",cat:"van",cond:"new",seats:7,row2:"lounge",sticker:48357,cash:0,apr:.0449,offer:"World Car Kia New Braunfels \u2014 $2,823 off + $2,500 Kia cash",
+ {n:"Kia Carnival SX Prestige",y:"2026 \u00b7 V6, lounge 2nd \u00b7 $2,500 Kia cash \u00b7 $48,357",cat:"van",cond:"new",seats:7,row2:"lounge",sticker:48357,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was World Car Kia New Braunfels \u2014 $2,823 off + $2,500 Kia cash",
   awd:"No AWD offered",mpg:21,mpgLab:"21",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:13000,res:27500,rel:3.0,cln:3.5,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/auto/new-2026-kia-carnival-sx-prestige/125023254/",lt:"View this listing"},
@@ -728,11 +760,11 @@ export const OPTIONS=[
   awd:"No AWD offered",mpg:32,mpgLab:"32",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12500,res:23500,rel:4.5,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.kianorthaustin.com/new-kia/carnival-north-austin-tx.htm",lt:"Browse Austin stock"},
- {n:"Kia Carnival Hybrid SX",y:"2027 \u00b7 captains \u00b7 $2,203 off \u00b7 $50,352",cat:"van",cond:"new",seats:7,row2:"captains",sticker:50352,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"2.90% / 48 mo \u00b7 Kia of Round Rock, \u224860 mi",
+ {n:"Kia Carnival Hybrid SX",y:"2027 \u00b7 captains \u00b7 $2,203 off \u00b7 $50,352",cat:"van",cond:"new",seats:7,row2:"captains",sticker:50352,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"SOLD 4 Dec 2026 \u2014 was 2.90% / 48 mo \u00b7 Kia of Round Rock, \u224860 mi",
   awd:"No AWD offered",mpg:32,mpgLab:"32",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:13000,res:27000,rel:4.5,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.kiaofroundrock.com/new/KNDNE5KA3V6190973.htm",lt:"View this listing"},
- {n:"Kia Carnival Hybrid EX",y:"2027 \u00b7 6 mi \u00b7 captains \u00b7 $636 off \u00b7 $46,224",cat:"van",cond:"new",seats:7,row2:"captains",sticker:46224,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"World Car Kia New Braunfels \u2014 captains + Dark Edition on the sticker",
+ {n:"Kia Carnival Hybrid EX",y:"2027 \u00b7 6 mi \u00b7 captains \u00b7 $636 off \u00b7 $46,224",cat:"van",cond:"new",seats:7,row2:"captains",sticker:46224,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"SOLD 4 Dec 2026 \u2014 was World Car Kia New Braunfels \u2014 captains + Dark Edition on the sticker",
   awd:"No AWD offered",mpg:32,mpgLab:"32",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12500,res:24500,rel:4.5,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-carnival-hybrid-ex-new-braunfels-tx/124889385/",lt:"View this listing"},
@@ -740,12 +772,12 @@ export const OPTIONS=[
   awd:"No AWD offered",mpg:32,mpgLab:"32",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:13000,res:31500,rel:4.5,cln:3.5,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-carnival-hybrid-sx-prestige-new-braunfels-tx/124186035/",lt:"View this listing"},
- {n:"Kia Carnival Hybrid SX Prestige",y:"2027 \u00b7 6 mi \u00b7 lounge 2nd \u00b7 $596 off \u00b7 $55,524",cat:"van",cond:"new",seats:7,row2:"lounge",sticker:55524,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"World Car Kia New Braunfels \u2014 Iceberg Green; Ivory Silver with rear screens is $58,310",
+ {n:"Kia Carnival Hybrid SX Prestige",y:"2027 \u00b7 6 mi \u00b7 lounge 2nd \u00b7 $596 off \u00b7 $55,524",cat:"van",cond:"new",seats:7,row2:"lounge",sticker:55524,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"SOLD 4 Dec 2026 \u2014 was World Car Kia New Braunfels \u2014 Iceberg Green; Ivory Silver with rear screens is $58,310",
   awd:"No AWD offered",mpg:32,mpgLab:"32",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:13000,res:30000,rel:4.5,cln:3.5,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-carnival-hybrid-sx-prestige/126521577/",lt:"View this listing"},
  // 2027 V6 SX with the Captain's Chairs Package on the sticker, 16 Oct 2026.
- {n:"Kia Carnival SX",y:"2027 \u00b7 V6 \u00b7 captains \u00b7 Aurora Black \u00b7 $50,370",cat:"van",cond:"new",seats:7,row2:"captains",sticker:50370,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"World Car Kia New Braunfels \u2014 two more like it there: $49,475 (no price posted) and $50,525",
+ {n:"Kia Carnival SX",y:"2027 \u00b7 V6 \u00b7 captains \u00b7 Aurora Black \u00b7 $50,370",cat:"van",cond:"new",seats:7,row2:"captains",sticker:50370,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"World Car Kia New Braunfels \u2014 2.90% / 48 at $50,370, or $49,620 with $750 Kia cash at RBFCU (4 Dec)",
   awd:"No AWD offered",mpg:21,mpgLab:"21",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:12500,res:24500,rel:3.0,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-carnival-sx/125148963/",lt:"View this listing"},
@@ -755,7 +787,7 @@ export const OPTIONS=[
  // dealer's addendum adds $898 of AVIA ceramic window tint: $51,435 MSRP +
  // $898 = $52,333 asking, + $225 doc = $52,558. The website's $51,660 left
  // the tint out. Scored as "flex" (8 seats, middle out) from 16 Oct 2026.
- {n:"Kia Carnival Hybrid SX",y:"2027 \u00b7 8 seats, middle comes out \u00b7 $52,558",cat:"van",cond:"new",seats:8,row2:"flex",sticker:52558,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"World Car Kia New Braunfels \u2014 $898 tint on the addendum, no discount",
+ {n:"Kia Carnival Hybrid SX",y:"2027 \u00b7 8 seats, middle comes out \u00b7 $52,558",cat:"van",cond:"new",seats:8,row2:"flex",sticker:52558,cash:0,apr:.029,aprByTerm:KFA_CARNIVAL_2027,offer:"SOLD 4 Dec 2026 \u2014 was World Car Kia New Braunfels \u2014 $898 tint on the addendum, no discount",
   awd:"No AWD offered",mpg:32,mpgLab:"32",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",
   ins:13000,res:26500,rel:4.5,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.worldcarkiaonline.com/auto/new-2027-kia-carnival-hybrid-sx/126071178/",lt:"View this listing"},
@@ -772,7 +804,7 @@ export const OPTIONS=[
   ins:11500,res:14000,rel:3.0,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.carvana.com/cars/kia-carnival-in-san-antonio-tx",lt:"Browse San Antonio listings"},
  // Carvana vehicle 4666668, opened 16 Oct 2026: 7,790 miles, 8 seats, free shipping.
- {n:"Kia Carnival Hybrid EX",y:"2025 \u00b7 7.8k mi \u00b7 8 seats \u00b7 $42,990",cat:"van",cond:"used",seats:8,row2:"flex",sticker:42990,cash:0,apr:.0449,offer:"Carvana \u2014 free shipping",
+ {n:"Kia Carnival Hybrid EX",y:"2025 \u00b7 7.8k mi \u00b7 8 seats \u00b7 $42,990",cat:"van",cond:"used",seats:8,row2:"flex",sticker:42990,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Carvana \u2014 free shipping",
   awd:"No AWD offered",mpg:33,mpgLab:"33",aw:"#1 minivan, J.D. Power 2026 quality",awUrl:"https://www.kiamedia.com/us/en/media/sitesection/3461/awards",ins:12500,res:21000,rel:4.5,cln:4.0,leg2:40.5,leg3:35.6,cargo:40.2,
   url:"https://www.carvana.com/vehicle/4666668",lt:"View this listing"},
 // --- Corridor listings, cars.com sweep 9 Sep 2026 (zip 78130, 75 mi).
@@ -781,47 +813,48 @@ export const OPTIONS=[
 // and cleanability are inherited from the matching model already on the list;
 // resale is that model’s figure scaled to this car’s price.
  // Ford Explorer XLT — “ActiveX Captain's Chairs”
- {n:"Ford Explorer XLT",y:"2022 \u00b7 87k mi \u00b7 $20,964",cat:"suv",cond:"used",seats:7,sticker:20964,cash:0,apr:.0449,offer:"Austin, 39 mi \u00b7 captains confirmed",
+ {n:"Ford Explorer XLT",y:"2022 \u00b7 87k mi \u00b7 $20,964",cat:"suv",cond:"used",seats:7,sticker:20964,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Austin, 39 mi \u00b7 captains confirmed",
   awd:"RWD on this listing",mpg:22,mpgLab:"22",ins:11500,res:9000,rel:2.5,cln:3.5,
   leg2:39,leg3:32.2,cargo:18.2,url:"https://www.cars.com/vehicledetail/8b390f02-f52b-48b7-8fbe-460da3715d80/",lt:"View this listing"},
  // Nissan Armada SL — “Captain's Chairs Package”
- {n:"Nissan Armada SL",y:"2023 \u00b7 50k mi \u00b7 $36,145",cat:"suv",cond:"used",seats:7,sticker:36145,cash:0,apr:.0449,offer:"Boerne, 39 mi \u00b7 captains confirmed",
+ {n:"Nissan Armada SL",y:"2023 \u00b7 50k mi \u00b7 $36,145",cat:"suv",cond:"used",seats:7,sticker:36145,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Boerne, 39 mi \u00b7 captains confirmed",
   awd:"RWD on this listing",mpg:15,mpgLab:"15",ins:12500,res:15000,rel:2.5,cln:3,
   leg2:41,leg3:28.4,cargo:16.5,url:"https://www.cars.com/vehicledetail/18b505ca-33f4-4815-ab35-e2275420620e/",lt:"View this listing"},
  // Subaru Ascent Touring — “Second Row Captain's Chairs”
- {n:"Subaru Ascent Touring",y:"2024 \u00b7 39k mi \u00b7 $33,868",cat:"suv",cond:"used",seats:7,sticker:33868,cash:0,apr:.0449,offer:"Austin, 51 mi \u00b7 captains confirmed",
+ {n:"Subaru Ascent Touring",y:"2024 \u00b7 39k mi \u00b7 $33,868",cat:"suv",cond:"used",seats:7,sticker:33868,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Austin, 51 mi \u00b7 captains confirmed",
   awd:"AWD standard",mpg:22,mpgLab:"22",ins:12000,res:18000,rel:3.5,cln:3.5,
   leg2:38.6,leg3:31.7,cargo:17.6,url:"https://www.cars.com/vehicledetail/912a0020-ac50-416b-84f4-2ed39ee70558/",lt:"View this listing"},
  // Navigator L Black Label — “Htd/Ventilated Captain's Chairs (B)”
- {n:"Navigator L Black Label",y:"2021 \u00b7 57k mi \u00b7 $46,725",cat:"suv",cond:"used",seats:7,sticker:46725,cash:0,apr:.0449,offer:"San Antonio, 29 mi \u00b7 captains confirmed",
+ {n:"Navigator L Black Label",y:"2021 \u00b7 57k mi \u00b7 $46,725",cat:"suv",cond:"used",seats:7,sticker:46725,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Antonio, 29 mi \u00b7 captains confirmed",
   awd:"4WD on this listing",mpg:18,mpgLab:"18",ins:14500,res:18500,rel:2.5,cln:3,
   leg2:41.5,leg3:36.1,cargo:34.3,url:"https://www.cars.com/vehicledetail/345d5ba9-7463-4015-83d6-fffa77529777/",lt:"View this listing"},
  // BMW X7 xDrive40i — “Second-Row Captain's Chairs”
- {n:"BMW X7 xDrive40i",y:"2019 \u00b7 89k mi \u00b7 $27,478",cat:"suv",cond:"used",seats:6,sticker:27478,cash:0,apr:.0449,offer:"Lakeway, 47 mi \u00b7 captains confirmed",
+ {n:"BMW X7 xDrive40i",y:"2019 \u00b7 89k mi \u00b7 $27,478",cat:"suv",cond:"used",seats:6,sticker:27478,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Lakeway, 47 mi \u00b7 captains confirmed",
   awd:"AWD standard",mpg:23,mpgLab:"23",ins:15000,res:10000,rel:2.5,cln:3,
   leg2:37.6,leg3:33.3,cargo:12.8,url:"https://www.cars.com/vehicledetail/f25563dc-bb43-47c1-9210-e6010e77c7ca/",lt:"View this listing"},
  // BMW X7 xDrive40i — “2nd-row captain's chairs”
- {n:"BMW X7 xDrive40i",y:"2024 \u00b7 19k mi \u00b7 $61,215",cat:"suv",cond:"used",seats:6,sticker:61215,cash:0,apr:.0449,offer:"Austin, 55 mi \u00b7 captains confirmed",
+ {n:"BMW X7 xDrive40i",y:"2024 \u00b7 19k mi \u00b7 $61,215",cat:"suv",cond:"used",seats:6,sticker:61215,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Austin, 55 mi \u00b7 captains confirmed",
   awd:"AWD standard",mpg:23,mpgLab:"23",ins:15000,res:22500,rel:2.5,cln:3,
   leg2:37.6,leg3:33.3,cargo:12.8,url:"https://www.cars.com/vehicledetail/e7f97a86-a88b-4d41-9a19-3c6983b685a4/",lt:"View this listing"},
  // Lexus TX 350 Luxury — “heated & ventilated 2nd row captain's chairs”
- {n:"Lexus TX 350 Luxury",y:"2026 \u00b7 3k mi \u00b7 $69,215",cat:"suv",cond:"used",seats:6,sticker:69215,cash:0,apr:.0449,offer:"Austin, 55 mi \u00b7 captains confirmed",
+ {n:"Lexus TX 350 Luxury",y:"2026 \u00b7 3k mi \u00b7 $69,215",cat:"suv",cond:"used",seats:6,sticker:69215,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Austin, 55 mi \u00b7 captains confirmed",
   awd:"AWD on this listing",mpg:23,mpgLab:"23",ins:13000,res:34000,rel:4.5,cln:3.5,
   leg2:39.4,leg3:33.5,cargo:20.2,url:"https://www.cars.com/vehicledetail/f1e1cf84-2e58-4b80-96b9-426e10295bc7/",lt:"View this listing"},
- // Kia Carnival SX Prestige — “2nd Row Power VIP Lounge Seats”
- {n:"Kia Carnival SX Prestige",y:"2027 \u00b7 51 mi \u00b7 $55,623",cat:"van",cond:"used",seats:7,row2:"lounge",sticker:55623,cash:0,apr:.0449,offer:"Austin, 55 mi \u00b7 captains confirmed",
-  awd:"No AWD offered",mpg:22,mpgLab:"22",ins:13000,res:30500,rel:3,cln:3.5,
+ // Kia Carnival Hybrid SX Prestige — “2nd Row Power VIP Lounge Seats”. Carried as
+ // a V6 until 4 Dec 2026; the listing and VIN (KNDNE5KA2V6191578) say hybrid.
+ {n:"Kia Carnival Hybrid SX Prestige",y:"2027 \u00b7 59 mi \u00b7 $52,323",cat:"van",cond:"used",seats:7,row2:"lounge",sticker:52323,cash:0,apr:.0449,offer:"Austin, 55 mi \u00b7 captains confirmed",
+  awd:"No AWD offered",mpg:32,mpgLab:"32",ins:13000,res:30500,rel:4.5,cln:3.5,
   leg2:40.5,leg3:35.6,cargo:40.2,url:"https://www.cars.com/vehicledetail/c380ad5e-2a17-4f6f-b793-084cfd07f6cd/",lt:"View this listing"},
  // Dodge Grand Caravan SE — “2nd Row Stow 'N Go Bucket Seats”
- {n:"Dodge Grand Caravan SE",y:"2019 \u00b7 21k mi \u00b7 $19,109",cat:"van",cond:"used",seats:7,sticker:19109,cash:0,apr:.0449,offer:"San Antonio, 34 mi \u00b7 captains confirmed",
+ {n:"Dodge Grand Caravan SE",y:"2019 \u00b7 21k mi \u00b7 $19,109",cat:"van",cond:"used",seats:7,sticker:19109,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Antonio, 34 mi \u00b7 captains confirmed",
   awd:"No AWD offered",mpg:20,mpgLab:"20",ins:8500,res:6000,rel:2,cln:3.5,
   leg2:36.5,leg3:32.7,cargo:33,url:"https://www.cars.com/vehicledetail/91f81586-5885-44d0-a541-54895d26db11/",lt:"View this listing"},
  // GMC Yukon Denali — “Power Release 2nd Row Bucket Seats”
- {n:"GMC Yukon Denali",y:"2023 \u00b7 76k mi \u00b7 $48,523",cat:"suv",cond:"used",seats:7,sticker:48523,cash:0,apr:.0449,offer:"Austin, 54 mi \u00b7 captains confirmed",
+ {n:"GMC Yukon Denali",y:"2023 \u00b7 76k mi \u00b7 $48,523",cat:"suv",cond:"used",seats:7,sticker:48523,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Austin, 54 mi \u00b7 captains confirmed",
   awd:"RWD on this listing",mpg:16,mpgLab:"16",ins:13500,res:23000,rel:2.5,cln:3,
   leg2:42,leg3:34.9,cargo:25.5,url:"https://www.cars.com/vehicledetail/70264cc3-cd36-41e3-a4c0-9076b68af616/",lt:"View this listing"},
  // GMC Yukon XL Denali — “Power Release 2nd Row Bucket Seats”
- {n:"GMC Yukon XL Denali",y:"2019 \u00b7 97k mi \u00b7 $31,741",cat:"suv",cond:"used",seats:7,sticker:31741,cash:0,apr:.0449,offer:"Austin, 43 mi \u00b7 captains confirmed",
+ {n:"GMC Yukon XL Denali",y:"2019 \u00b7 97k mi \u00b7 $31,741",cat:"suv",cond:"used",seats:7,sticker:31741,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was Austin, 43 mi \u00b7 captains confirmed",
   awd:"4WD on this listing",mpg:17,mpgLab:"17",ins:12500,res:14000,rel:2.5,cln:3,
   leg2:42,leg3:36.7,cargo:41.5,url:"https://www.cars.com/vehicledetail/5a9739f9-5b6d-4115-89dd-3207e0e24961/",lt:"View this listing"},
 ];
@@ -1172,11 +1205,10 @@ export const RELIABILITY_GROUPS = [
 
 export const FINANCE_OFFERS = [
   ['Kia EV9', '0% / 60 mo + $5,000', 'Or $10,000 cash. Do not stack.'],
-  ['Nissan Armada', '2.9% / 72 mo', 'Or $3,500 cash. Loyalty $2,000 with NMAC.'],
-  ['Carnival Hybrid 2026', '1.90–3.99% KFA', 'Ended 30 Sep 2026; not re-checked. Dealer off stayed; $750 Kia cash and military did not.'],
-  ['Carnival 2027, hybrid and V6', '2.90% / 48, 3.99% / 60, 4.99% / 72', 'KFA, qualified, through 2 Nov. Not with the $750 bonus cash or $500 military.'],
-  ['Telluride Hybrid 2027', '3.99% / 48, 4.49% / 60, 5.99% / 72', 'KFA, through 2 Nov. Ask about the $750 Competitive Bonus for non-Kia owners.'],
-  ['Carnival V6', '2.99% / 72 mo', 'Bought down — does not stack. Cash + RBFCU still wins on the V6.'],
+  ['Nissan Armada', 'RBFCU 4.49%', 'The 2.9% / 72 or $3,500 cash ended 2 Nov 2026. The one Armada left is priced at its listed price on RBFCU.'],
+  ['Carnival 2026, hybrid and V6', '1.90% / 48 mo', 'KFA, on kia.com 4 Dec 2026. Or $1,500 cash ($2,000 on SX Prestige) + $750 bonus, at RBFCU.'],
+  ['Carnival 2027, hybrid and V6', '2.90% / 48 mo', 'KFA, on kia.com 4 Dec 2026; the 60 and 72 month rungs are gone. Or $750 cash, at RBFCU.'],
+  ['Telluride Hybrid 2027', '3.99% / 48 mo', 'KFA, on kia.com 4 Dec 2026. Ask about the $750 Competitive Bonus for non-Kia owners.'],
   ['Carnival, discount path', '$1,500–$2,000 off + $750', 'KFA Dealer Choice + bonus cash. Bank / KFA 4.49% sell rate.'],
   ['Grand Highlander', '4.99% / 60 mo', 'Also at 72 months.'],
   ['Chevy / GMC full-size', '5.9% / 60 mo', 'Tahoe, Suburban, Yukon. No cash back.'],
@@ -1241,7 +1273,7 @@ export const CHECKS = [
     items: [
       'Ask for the out-the-door price in writing by email before visiting. Refuse to discuss monthly payment.',
       'Ask what add-ons are on the car. Paint protection, VIN etching and market adjustments are where $2,000–$4,000 hides.',
-      'Ask whether taking the promotional APR forfeits a cash rebate. On the EV9, the Armada and the Carnival V6 you must choose one. On the 2027 Carnival the KFA ladder is 2.90% / 3.99% / 4.99% at 48 / 60 / 72 months; Kia bonus cash and military $500 are not counted unless the contract shows them.',
+      'Ask whether taking the promotional APR forfeits a cash rebate. On the EV9, the Armada and the Carnival V6 you must choose one. On the 2027 Carnival the KFA rate is 2.90% at 48 months only (4 Dec 2026); Kia bonus cash and military $500 are not counted unless the contract shows them.',
       'On a new car, read the Final Assembly Point line on the window sticker. It decides whether your loan interest is deductible, and it varies by trim and model year — check the actual car, not the model name.',
       'On a Sienna, ask whether the eight-seat version’s middle seat comes out. If it does you get a bench for three teenagers and captain’s chairs in the same van.',
       'Walk in with a credit union pre-approval. It costs nothing and it is the only leverage that reliably works.',

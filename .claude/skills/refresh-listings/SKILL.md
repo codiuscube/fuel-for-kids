@@ -17,10 +17,17 @@ customer-facing: commit and push to `main` when the run is verified.
 
 - *(none)*: **quick**. Every card with its own listing link, plus every
   promotional rate. This is the regular run.
-- `full`: quick, then also re-price the market-estimate cards (the ones linking
-  to a Carvana or brand search page) and look for current listings to add.
-  Much longer; only when Cody asks for it.
-- A site or a name (`carvana`, `world car`, `sienna`): only those cards.
+- `full`: quick, then also re-price every market-estimate card (the ones
+  linking to a Carvana or brand search page) and sweep for current listings
+  on both sides. Much longer; only when Cody asks for it.
+- A site, a name or a body style (`carvana`, `world car`, `sienna`, `suv`):
+  only those cards.
+- A listing URL: add that car (step 4b), then carry on with the run if asked.
+
+**SUVs are half the job, not an afterthought.** The page started as a minivan
+comparison and the SUVs were added later, so it is easy to drift back to
+checking Siennas and Carnivals. Every run checks the SUV cards with the same
+care as the vans, and the report gives SUV and minivan results separately.
 
 ## 1. Get the checklist
 
@@ -29,7 +36,9 @@ node scripts/listings.mjs          # read it
 node scripts/listings.mjs --json   # the same, to save in the session scratchpad
 ```
 
-It prints the days since the last check, the **expired deadlines** in the file
+It prints the days since the last check, **live cards by body style** (SUVs
+and minivans, each split into real listings and estimates, flagged THIN when
+too few are real cars), the **expired deadlines** in the file
 (with line numbers), the **live cards on a rate below RBFCU's 4.49%**, and
 every live card grouped by site, each with its line and link. Cards already
 marked SOLD are left out; never re-open or re-price them.
@@ -70,6 +79,9 @@ price can belong to a *similar* car. Site notes:
   it against the card's own arithmetic comment (MSRP − discount + $225 doc
   fee) before changing anything.
 - **Facebook Marketplace** needs a login: skip it, and say so.
+- **Ad links** (`gad_source`, `gclid`, `gbraid`, `utm_*`): drop those query
+  parameters before opening or saving a URL; keep the ones the page needs
+  (such as `store=`).
 - Anything that will not load after one retry: leave the card unchanged and
   list it as unchecked. Never mark a car sold on a failed load.
 
@@ -111,6 +123,35 @@ Follow the conventions already in `src/data/vehicles.js`:
   or a `WHY` / Notes string with a hard-coded number), fix the prose too.
   `src/lib/figures.js` computes the Notes figures itself and needs no edit.
 
+### 4a. Refill a THIN side, every run
+
+When the checklist flags SUVs or minivans as THIN, sweep that side for
+current cars before finishing, even in quick mode. Cap it at about ten new
+cards per side per run, and tell Cody if that leaves it thin.
+
+- **SUVs**: search cars.com within 75 miles of 78130 for each SUV nameplate
+  already on the page (Tahoe, Suburban, Yukon / XL, Expedition / MAX,
+  Sequoia, Armada, Telluride, Palisade, Grand Highlander, Highlander Hybrid,
+  Pilot, Ascent, Atlas, Traverse, Explorer, CX-90, EV9, Ioniq 9, Lexus TX,
+  Vistiq, Wagoneer, R1S), plus local dealer sites. Look first for the cars
+  that replace a market-estimate card: the full-size body-on-frame SUVs
+  (Tahoe, Suburban, Yukon, Expedition, Sequoia) are almost all estimates.
+- **Minivans**: Sienna, Odyssey, Carnival (V6 and hybrid), Pacifica.
+- A car qualifies only if the listing text confirms second-row captain's
+  chairs (or a Sienna 8-seater whose middle seat comes out), it is under
+  100,000 miles, and it is within the corridor.
+
+### 4b. Adding a car
+
+Read seats, second-row seating, drivetrain, miles, VIN and the dealer's full
+price breakdown off the listing itself. Use the price breakdown's all-in
+figure as `sticker` and name any dealer add-on in `offer`. Take legroom, cargo
+and MPG from the matching row of `SPECS` for that generation, and `ins`, `res`,
+`rel` and `cln` from the nearest existing card of the same model, scaling
+`res` to the price. Put it in its section next to the same model, with a
+dated comment above it saying where it came from and anything to ask the
+dealer.
+
 In `full` mode only: replace a market-estimate card with a real listing when a
 matching car (same model, similar year and miles, captain's chairs confirmed
 from the listing text) is near 78130, and add genuinely new cars to the list
@@ -140,6 +181,9 @@ Tell Cody, plainly:
   biggest price moves;
 - which rates ended and what the cards now assume;
 - anything unchecked and why (cars.com challenge, Facebook, failed loads);
-- whether the top of the podium changed: that is the part he cares about.
+- SUVs and minivans separately: live real listings before and after, cars
+  added, and whether either side is still THIN;
+- whether the top of each podium (overall, SUV, minivan) changed: that is
+  the part he cares about.
 
 Close the Chrome tab when done.

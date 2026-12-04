@@ -105,8 +105,9 @@ net = depreciation + interest + fuel + insurance + maintenance
 - **Loan** is price + tax − cash − down payment, amortised over the chosen term
   at the vehicle's APR. Every APR is capped at **RBFCU's 4.49% for 60 months**,
   which they quote for used cars as well as new; a manufacturer promo is only
-  used where it beats that (0% EV9, 2.90% Armada, 2.99% Carnival, 3.99% Ioniq 9,
-  and Kia's 2027 Carnival and Telluride Hybrid ladders, which follow the loan-term slider).
+  used where it beats that (0% EV9, 1.90% / 48 on the 2026 Carnival, and Kia's
+  2027 Carnival and Telluride Hybrid rates, which follow the loan-term slider).
+  Offers are re-checked by the `refresh-listings` skill; see below.
   That rate is the well-qualified one at 60 months or less — the oldest and
   highest-mileage listings may be tiered higher or declined, and are labelled to
   check.
