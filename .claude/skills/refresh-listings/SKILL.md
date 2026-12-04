@@ -146,6 +146,23 @@ cards per side per run, and tell Cody if that leaves it thin.
   The results tiles show year, miles, price and shipping but not trim or
   drivetrain, so open each pick: many full-size SUVs and Siennas are 2WD/FWD.
 - cars.com's `keyword=` search ignores the distance limit; don't use it.
+- **Sweeping every dealer in the corridor (all makes, not only the ones with
+  stickers)**: from a cars.com tab, `fetch()` the search pages
+  (`/shopping/results/?makes[]=..&models[]=..&maximum_distance=75&zip=78130&stock_type=all&mileage_max=100000&page=N`,
+  24 per page). Each tile's `fuse-card[data-vehicle-details]` attribute is
+  JSON with VIN, year, trim, miles, price, drivetrain and the dealer's city.
+  Then fetch each listing page and read its text **only up to "Seller's
+  info"**: that block lists the dealer's other cars, and matching past it
+  credits one car with another's seats. Keep dealers in the corridor's
+  towns (Austin, Round Rock, Cedar Park, Kyle, Buda, San Marcos, New
+  Braunfels, Seguin, Boerne, San Antonio and suburbs); cars.com mixes in
+  Houston and DFW. Pace it (two at a time, about a second apart): cars.com
+  starts a security check after roughly 2,000 fast requests.
+- "7-passenger" means captains on most three-row SUVs, but an Acadia before
+  2024 or a Pathfinder before 2022 seats 7 as 2-3-2 (a bench). For those,
+  only "captain", "bucket" or "lounge" counts.
+- 4 Dec 2026 rule from Cody: list the cheapest qualifying car in each of the
+  newest six model years per nameplate, not every qualifying car.
 - Keep browser batches to about three pages; bigger ones time out.
 - A car qualifies only if the listing text confirms second-row captain's
   chairs (or a Sienna 8-seater whose middle seat comes out), it is under
