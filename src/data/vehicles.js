@@ -350,6 +350,16 @@ export const OPTIONS=[
  {n:"Grand Highlander Hybrid Ltd",y:"2026 \u00b7 $60,585",cat:"suv",cond:"new",seats:7,sticker:60585,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was San Marcos Toyota, 10 mi \u2014 at sticker",
   awd:"AWD available",mpg:36,mpgLab:"36",ins:13000,res:35000,rel:4.5,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
   url:"https://www.cars.com/vehicledetail/2be93ea0-c8af-4f13-9e30-6b0a980150ef/",lt:"View this listing"},
+ // 4 Dec 2026, Carvana, found with its "2nd Row Captain's Chairs" filter and
+ // opened for trim, drivetrain and miles. Both are the regular hybrid, not the
+ // Hybrid MAX. AWD is rated 36 city / 32 highway on the listing, about 34
+ // combined. Resale follows the 2026 Ltd above, scaled for age and miles.
+ {n:"Grand Highlander Hybrid XLE",y:"2026 \u00b7 25k mi \u00b7 AWD \u00b7 7 seats \u00b7 $51,590",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:51590,ship:990,cash:0,apr:.0449,offer:"Carvana \u2014 $990 shipping, 7-passenger on the listing",
+  awd:"AWD on this car",mpg:34,mpgLab:"34",ins:12500,res:31000,rel:4.5,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
+  url:"https://www.carvana.com/vehicle/4914291",lt:"View this listing"},
+ {n:"Grand Highlander Hybrid Ltd",y:"2025 \u00b7 39k mi \u00b7 AWD \u00b7 $51,990",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:51990,ship:990,cash:0,apr:.0449,offer:"Carvana \u2014 $990 shipping, marked a Great Deal",
+  awd:"AWD on this car",mpg:34,mpgLab:"34",ins:13000,res:29500,rel:4.5,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
+  url:"https://www.carvana.com/vehicle/4756382",lt:"View this listing"},
  {n:"Grand Highlander Hybrid XLE",y:"2026 \u00b7 FWD \u00b7 $3,069 under sticker \u00b7 $51,544",cat:"suv",cond:"new",seats:7,row2:"ask",sticker:51544,cash:0,apr:.0449,offer:"SOLD 4 Dec 2026 \u2014 was North Park Toyota, San Antonio \u2014 7 or 8 seats not listed, ask",
   awd:"FWD on this car \u2014 the cheapest AWD hybrid XLE is $56,665",mpg:36,mpgLab:"36",ins:12500,res:30000,rel:4.5,cln:3.5,leg2:39.5,leg3:33.5,cargo:20.6,
   url:"https://www.cars.com/vehicledetail/905e1cab-2190-45b3-a738-f8db77f78c19/",lt:"View this listing"},
