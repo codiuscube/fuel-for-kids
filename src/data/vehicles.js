@@ -620,6 +620,15 @@ export const OPTIONS=[
  {n:"Ford Expedition XLT",y:"2024 · 51k mi · captains · RWD · $40,777",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:40777,cash:0,apr:.0449,offer:"Bluebonnet Ford, New Braunfels — Blue Certified; price includes a $499 add-on",
   awd:"RWD on this car — 4x4 was optional",mpg:19,mpgLab:"19",ins:12000,res:17500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
   url:"https://www.bbmotors.com/used-New+Braunfels-2024-Ford-Expedition-XLT-1FMJU1H81REA15241?store=105797",lt:"View this listing"},
+ // Sent by Chelsea, 4 Dec 2026. Branded title: the car was totaled; the listing
+ // does not say why (AutoSavvy sells hail, water and theft recoveries). Resale
+ // is the clean XLT's at 11k miles (~$20k) cut by a third for the brand, and
+ // reliability is a notch under a clean one for the unknown repair. Seating is
+ // from the photos (two second-row chairs, a three-seat third row); Ford's
+ // window sticker is not released for this VIN.
+ {n:"Ford Expedition XLT (branded title)",y:"2024 \u00b7 11k mi \u00b7 totaled, branded title \u00b7 captains \u00b7 RWD \u00b7 $40,500",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:40500,cash:0,apr:.0449,offer:"AutoSavvy, San Antonio \u2014 no-haggle; BRANDED TITLE: ask what happened and for the repair records, get it inspected, check that your insurer will give full coverage and Ford's warranty status",
+  awd:"RWD on this car \u2014 4x4 was optional",mpg:19,mpgLab:"19",ins:12000,res:13000,rel:2.0,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
+  vin:"1FMJU1H86REB08000", url:"https://www.autosavvy.com/inventory/1fmju1h86reb08000/",lt:"View this listing"},
  // Bluebonnet Ford, New Braunfels, added 4 Dec 2026 at Cody's request. VIN
  // 1FMJU1K85REA69621, Oxford White, 50,019 mi (corrected the same day: 14,448
  // was the page's "below market average" figure, not the odometer). Ford's window sticker: LIMITED
