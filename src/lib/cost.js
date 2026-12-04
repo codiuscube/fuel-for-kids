@@ -414,7 +414,9 @@ export const gcFor = (o) => {
   return hit ? hit[1] : null;
 };
 
-export const hasAWD = (o) => !/No AWD|FWD only|RWD/i.test(o.awd);
+// A car is AWD unless its note says otherwise: "No AWD", "FWD only", "RWD",
+// or a specific car that is "FWD on this car" / "2WD on this car".
+export const hasAWD = (o) => !/No AWD|FWD only|FWD on this|RWD|2WD/i.test(o.awd);
 
 // A listing re-checked and found sold. It stays on the list for the record,
 // but it should not win the podium — you cannot buy it.
