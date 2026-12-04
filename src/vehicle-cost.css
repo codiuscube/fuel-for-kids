@@ -496,7 +496,7 @@
   font-weight: 600;
   color: var(--text-primary);
 }
-/* Thirteen of these stack up in the Mix sheet, so they sit tighter than the
+/* Fourteen of these stack up in the Mix sheet, so they sit tighter than the
    filter sliders, which each carry a note underneath. */
 .vehcost .pickrow {
   padding: 6px 0 2px;

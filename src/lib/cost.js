@@ -491,7 +491,7 @@ export const hasCaptains = (o) => {
 // SCORE_KEYS is the wire order — it is what encodeWeights/parseWeights write
 // into the `w` link parameter, so new factors are appended, never inserted.
 // SCORE_FACTORS is the display order for the sliders and may differ.
-export const SCORE_KEYS = ['cost', 'cap', 'leg3', 'rel', 'awd', 'cargo', 'cln', 'roof', 'gc', 'covid', 'mpg', 'seats', 'safe'];
+export const SCORE_KEYS = ['cost', 'cap', 'leg3', 'rel', 'awd', 'cargo', 'cln', 'roof', 'gc', 'covid', 'mpg', 'seats', 'safe', 'suv'];
 
 export const SCORE_FACTORS = [
   { id: 'cost', label: 'Five-year cost', short: 'cost' },
@@ -507,6 +507,7 @@ export const SCORE_FACTORS = [
   { id: 'roof', label: 'Sunroof', short: 'sunroof' },
   { id: 'gc', label: 'Ground clearance', short: 'clearance' },
   { id: 'covid', label: 'Skip COVID years', short: 'COVID years' },
+  { id: 'suv', label: 'SUV over minivan (looks)', short: 'SUV look' },
 ];
 
 export const DEFAULT_WEIGHTS = {
@@ -523,6 +524,7 @@ export const DEFAULT_WEIGHTS = {
   mpg: 3,
   seats: 9,
   safe: 9,
+  suv: 6,
 };
 
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
@@ -619,8 +621,9 @@ export const encodeWeights = (W) => SCORE_KEYS.map((k) => W[k] || 0).join('-');
 
 // Links written before a factor existed. Seven weights predate sunroof,
 // clearance and the COVID-year demotion; nine predate COVID; ten predate mpg;
-// eleven predate the seat-count factor; twelve predate safety.
-const LEGACY_WEIGHT_LENGTHS = [7, 9, 10, 11, 12];
+// eleven predate the seat-count factor; twelve predate safety; thirteen
+// predate the SUV-look bias.
+const LEGACY_WEIGHT_LENGTHS = [7, 9, 10, 11, 12, 13];
 
 export const parseWeights = (raw) => {
   let parts = String(raw || '').split('-').map((n) => parseInt(n, 10));
@@ -670,6 +673,8 @@ export const scoreParts = (r, lo, hi) => ({
   gc: gcScore(r.o),
   covid: covidScore(r.o),
   mpg: mpgScore(r.o),
+  // A pure taste bias: the family finds SUVs better looking than minivans.
+  suv: r.o.cat === 'suv' ? 1 : 0,
 });
 
 export const scoreRow = (r, lo, hi, W = DEFAULT_WEIGHTS) => {

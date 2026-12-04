@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 //
 // A phone hands any touch that lands on an <input type="range"> to that input,
 // and the input takes its value from wherever the finger came down. Every
-// slider here lives in a sheet — thirteen weight sliders in Mix, three gain
+// slider here lives in a sheet — fourteen weight sliders in Mix, three gain
 // sliders and two price sliders in Filters, six in Assumptions — and a sheet
 // full of them is still a scroller, so a swipe meant to scroll past one starts
 // on it and moves it, and a tap meant to arrest a flick nudges it.
