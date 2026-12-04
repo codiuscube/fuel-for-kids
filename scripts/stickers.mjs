@@ -42,20 +42,43 @@ const isSold = (o) => /^SOLD/.test(o.offer || '');
 
 // Makers whose sticker service answers a plain request with the real label.
 // Keyed by the VIN's first three characters (the maker code). Tried and found
-// closed in Dec 2026: Hyundai, Kia, GM, Toyota, VW, Stellantis. Those come
+// closed to scripts in Dec 2026: Hyundai, GM, Toyota, VW, Stellantis. Those come
 // from a dealer page's "Window Sticker" link instead (stickerUrl / --add).
 const MAKERS = [
   { name: 'Ford', wmi: /^(1FM|1FA|1FT|1FD|1LN|5LM|3FM|3FA|3LN|MAJ)/, url: (v) => `https://www.windowsticker.forddirect.com/windowsticker.pdf?vin=${v}` },
 ];
 
-const PLACEHOLDER = /not yet been released|check back later|no window sticker|not available for this vin/i;
+// Dealer sites on the Dealer eProcess platform (their car pages live under
+// /auto/: World Car Kia, San Marcos Toyota and others) serve the maker's
+// label for a car in their own stock at /resrc/<make>windowsticker/getByVIN/.
+// It answers "Invalid VIN" for other dealers' cars, and Texas Toyotas come
+// back "Unsupported region" (Gulf States Toyota does not feed it). Kia works.
+const PLATFORM_MAKE = [
+  [/^(KNA|KND|KNM|5XY|3KP|5XX|U5Y)/, 'kia'],
+  [/^(KM8|5NM|5NP|KMH)/, 'hyundai'],
+  [/^(5TD|5YF|4T1|JTD|JTE|JTM|2T3|5TF|7SV)/, 'toyota'],
+];
+const dealerRoute = (o, vin) => {
+  let u;
+  try { u = new URL(o.url); } catch { return null; }
+  if (!/^\/auto\//.test(u.pathname)) return null;
+  const make = PLATFORM_MAKE.find(([re]) => re.test(vin))?.[1];
+  return make ? `${u.origin}/resrc/${make}windowsticker/getByVIN/?vin=${vin}` : null;
+};
+
+
+// Dealer sites behind Cloudflare refuse an old or bare user agent (403) and
+// answer a current Chrome one.
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+
+const PLACEHOLDER = /not yet been released|check back later|no window sticker|not available for this vin|unsupported region/i;
 
 const work = mkdtempSync(join(tmpdir(), 'stickers-'));
 process.on('exit', () => rmSync(work, { recursive: true, force: true }));
 
 function fetchTo(src, dest) {
   if (!/^https?:/.test(src)) { copyFileSync(src, dest); return; }
-  execFileSync('curl', ['-sSL', '--fail', '--max-time', '40', '-A', 'Mozilla/5.0', '-o', dest, src]);
+  execFileSync('curl', ['-sSL', '--fail', '--max-time', '40', '-A', UA, '-o', dest, src]);
 }
 
 // Returns { ok, text } after writing public/stickers/<vin>.jpg, or { ok:false, why }.
@@ -121,7 +144,7 @@ for (const o of live) {
   const m = manifest[vin];
   if (m?.file && existsSync(join(root, 'public', m.file))) { had.push([o, vin]); continue; }
   if (checkOnly || (m?.miss && !retry && !o.stickerUrl)) { missed.push([o, vin, m?.miss || 'not tried yet']); continue; }
-  const sources = [o.stickerUrl, ...MAKERS.filter((k) => k.wmi.test(vin)).map((k) => k.url(vin))].filter(Boolean);
+  const sources = [o.stickerUrl, dealerRoute(o, vin), ...MAKERS.filter((k) => k.wmi.test(vin)).map((k) => k.url(vin))].filter(Boolean);
   if (!sources.length) { record(vin, null, { ok: false, why: 'no sticker source for this maker: find the dealer page\'s Window Sticker link' }); missed.push([o, vin, manifest[vin].miss]); continue; }
   let res;
   for (const src of sources) { res = store(vin, src); record(vin, src, res); if (res.ok) break; }
