@@ -137,6 +137,16 @@ cards per side per run, and tell Cody if that leaves it thin.
   that replace a market-estimate card: the full-size body-on-frame SUVs
   (Tahoe, Suburban, Yukon, Expedition, Sequoia) are almost all estimates.
 - **Minivans**: Sienna, Odyssey, Carnival (V6 and hybrid), Pacifica.
+- **Carvana first, it is the fastest.** Its "2nd Row Captain's Chairs" filter
+  confirms the seating for you. A search is a URL whose `cvnaid` is base64url
+  of `{"filters":{"cvnaFeatureIds":["c9e8e711-4c57-57f0-9376-095d44e81a07"],
+  "makes":[{"name":"Chevrolet","parentModels":[{"name":"Tahoe"}]}]}}` at
+  `https://www.carvana.com/cars/filters?cvnaid=...` (the Yukon search also
+  returns the Yukon XL). Prefer "Free shipping" cars, which are Texas stock.
+  The results tiles show year, miles, price and shipping but not trim or
+  drivetrain, so open each pick: many full-size SUVs and Siennas are 2WD/FWD.
+- cars.com's `keyword=` search ignores the distance limit; don't use it.
+- Keep browser batches to about three pages; bigger ones time out.
 - A car qualifies only if the listing text confirms second-row captain's
   chairs (or a Sienna 8-seater whose middle seat comes out), it is under
   100,000 miles, and it is within the corridor.
