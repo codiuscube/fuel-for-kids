@@ -185,10 +185,25 @@ node scripts/stickers.mjs --retry   # also retry VINs that failed before
 - Ford's sticker service answers a script directly, so Ford and Lincoln
   stickers come by themselves. A brand-new used Ford can return a "not yet
   released" placeholder: the script rejects it and retries with `--retry`.
-- Other makers (Toyota, Honda, Kia, Hyundai, GM, Stellantis, VW) close their
-  services to scripts. On the dealer's page for that car, find the "Window
-  Sticker" button and copy its link into the card as `stickerUrl:"..."`, or
-  store it directly: `node scripts/stickers.mjs --add VIN <url-or-file>`.
+- **Kia** comes from the selling dealer when its site is on the Dealer
+  eProcess platform (car pages under `/auto/`, like World Car Kia): the
+  script tries `<dealer>/resrc/kiawindowsticker/getByVIN/?vin=` for those
+  cards by itself. It only serves that dealer's own stock ("Invalid VIN"
+  otherwise). The same route for Toyota answers "Unsupported region" in
+  Texas (Gulf States Toyota), so Texas Toyotas have no sticker online.
+- Other makers (Toyota, Honda, Hyundai, GM, Nissan, Mazda, VW, Stellantis)
+  close their services to scripts (checked 4 Dec 2026). If a dealer's page
+  for the car has a "Window Sticker" button, copy its link into the card
+  as `stickerUrl:"..."`, or store it directly:
+  `node scripts/stickers.mjs --add VIN <url-or-file>`.
+- **Use the sticker to find cars, not only to show them.** Ford's label
+  names the second-row seats, so for Expedition and Explorer: collect the
+  VINs from a cars.com search within 50 miles of 78130 (the tiles' HTML
+  holds each VIN), fetch each Ford sticker, and keep the ones whose label
+  says "2ND ROW CAPTAIN". Ford withholds many used cars' labels ("not yet
+  released"); those stay unconfirmed. Kia's label does the same for
+  Carnivals ("Captain's Chairs Package", or 8-passenger with a removable
+  "Child-Minding" middle seat, which is `row2:"flex"`).
   Only the maker's original label counts. Never use a third-party site that
   redraws a sticker from decoded options.
 - The script writes `public/stickers/<VIN>.jpg` and `src/data/stickers.json`
