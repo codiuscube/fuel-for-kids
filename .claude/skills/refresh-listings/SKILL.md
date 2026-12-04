@@ -168,10 +168,39 @@ from the listing text) is near 78130, and add genuinely new cars to the list
 following the bar in the header comment. Each one needs its seats and
 second-row seating read off the listing itself.
 
+### 4c. Window stickers, every run
+
+Each real car should carry the maker's window sticker *inside the app*: the
+card's Details shows it and taps open a full-screen view. The listing link
+stays as well, but it is no substitute for the sticker.
+
+```bash
+node scripts/stickers.mjs           # fetch what is missing, then report
+node scripts/stickers.mjs --retry   # also retry VINs that failed before
+```
+
+- A card needs a VIN. Dealer links usually carry one; for Carvana and
+  cars.com, read it off the listing page while it is open in step 2 and add
+  `vin:"..."` to the card. The report lists real listings still missing one.
+- Ford's sticker service answers a script directly, so Ford and Lincoln
+  stickers come by themselves. A brand-new used Ford can return a "not yet
+  released" placeholder: the script rejects it and retries with `--retry`.
+- Other makers (Toyota, Honda, Kia, Hyundai, GM, Stellantis, VW) close their
+  services to scripts. On the dealer's page for that car, find the "Window
+  Sticker" button and copy its link into the card as `stickerUrl:"..."`, or
+  store it directly: `node scripts/stickers.mjs --add VIN <url-or-file>`.
+  Only the maker's original label counts. Never use a third-party site that
+  redraws a sticker from decoded options.
+- The script writes `public/stickers/<VIN>.jpg` and `src/data/stickers.json`
+  (MSRP when new and the seating line, read from the label). Commit both.
+- When a sticker's seating line disagrees with the card's `row2`, the
+  sticker wins: fix the card and say so in the report.
+
 ## 5. Verify, then land it
 
 ```bash
 node scripts/listings.mjs   # sold count up, no expired deadlines left unhandled
+node scripts/stickers.mjs --check   # stickers in the app, and what is missing
 npm run build               # must pass
 git diff --stat
 ```
@@ -193,6 +222,8 @@ Tell Cody, plainly:
 - anything unchecked and why (cars.com challenge, Facebook, failed loads);
 - SUVs and minivans separately: live real listings before and after, cars
   added, and whether either side is still THIN;
+- window stickers: how many live cards now show one, and which real cars
+  still don't and why;
 - whether the top of each podium (overall, SUV, minivan) changed: that is
   the part he cares about.
 

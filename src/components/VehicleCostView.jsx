@@ -36,6 +36,8 @@ import {
   weightMixLabel,
 } from '../lib/cost';
 import { cardId, hrefFor, parseUrl } from '../lib/urlState';
+import { vinOf } from '../lib/vin';
+import STICKERS from '../data/stickers.json';
 import { useScrollGuard } from '../lib/scrollGuard';
 import { Assumptions, KnownIssues, Spec, TrophyIcon, WhyContext, delta } from './pieces';
 import RangeInput from './RangeInput';
@@ -259,6 +261,41 @@ const Sheet = ({ open, title, onClose, footer, children }) => {
   );
 };
 
+// The maker's window sticker, full screen. It is a wide page of small print,
+// so it opens fitted to the screen and a tap toggles full size, which pans.
+const StickerViewer = ({ sticker, title, onClose }) => {
+  const [zoom, setZoom] = useState(false);
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+  return (
+    <div className="stkview" role="dialog" aria-modal="true" aria-label={`Window sticker, ${title}`}>
+      <div className="stkbar">
+        <div className="stktitle">
+          <b>Window sticker</b>
+          <span>{title}</span>
+        </div>
+        <button type="button" className="stkzoom" onClick={() => setZoom((z) => !z)}>
+          {zoom ? 'Fit' : 'Zoom'}
+        </button>
+        <button type="button" className="iconbtn" onClick={onClose} aria-label="Close">
+          <CloseIcon />
+        </button>
+      </div>
+      <div className={zoom ? 'stkscroll zoomed' : 'stkscroll'}>
+        <img src={sticker.file} alt={`Window sticker for the ${title}`} onClick={() => setZoom((z) => !z)} />
+      </div>
+    </div>
+  );
+};
+
 const Toggle = ({ on, label, hint, onClick }) => (
   <button type="button" className="toggle" aria-pressed={on} onClick={onClick}>
     <span className="tglab">
@@ -299,6 +336,9 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
   const roof = roofLabel(o);
   const covid = covidLabel(o);
   const safe = safeLabel(o);
+  const sticker = STICKERS[vinOf(o)]?.file ? STICKERS[vinOf(o)] : null;
+  const [stickerOpen, setStickerOpen] = useState(false);
+  const closeSticker = useCallback(() => setStickerOpen(false), []);
   const safety = safetyOf(o);
   const key = `${o.n} ${o.y}`;
   const kept = Math.round((c.res / o.sticker) * 100);
@@ -491,11 +531,22 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
               {o.aw}
             </a>
           )}
+          {sticker && (
+            <button type="button" className="stk" onClick={() => setStickerOpen(true)}>
+              <img src={sticker.file} alt="" loading="lazy" />
+              <span className="stkcap">
+                <b>Window sticker</b>
+                {sticker.msrp ? ` \u00b7 $${sticker.msrp.toLocaleString()} MSRP when new` : ''}
+                {sticker.seating ? ` \u00b7 ${sticker.seating.toLowerCase()}` : ''}
+              </span>
+            </button>
+          )}
           <a className="lnk" href={o.url} target="_blank" rel="noopener noreferrer">
             {o.lt}
           </a>
         </div>
       )}
+      {stickerOpen && <StickerViewer sticker={sticker} title={o.n} onClose={closeSticker} />}
 
       <button type="button" className="vmore" onClick={onToggle} aria-expanded={open}>
         {open ? 'Less' : 'Details'}
