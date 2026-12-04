@@ -108,7 +108,9 @@ export const startMilesOf = (o) => {
   const y = String(o.y || '');
   const k = y.match(/~?(\d+)\s*k\s*mi/i);
   if (k) return Number(k[1]) * 1000;
-  const exact = y.match(/(\d{1,3}(?:,\d{3})+|\d{4,6})\s*mi/i);
+  // Any figure before "mi", so a nearly new car's "59 mi" counts as 59, not
+  // as an age-based guess.
+  const exact = y.match(/(\d{1,3}(?:,\d{3})+|\d{1,6})\s*mi\b/i);
   if (exact) return Number(exact[1].replace(/,/g, ''));
   const age = Math.max(0, COST_YEAR - modelYearOf(o));
   return Math.min(100000, Math.max(30000, age * 12500));
