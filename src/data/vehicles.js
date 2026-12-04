@@ -1228,6 +1228,30 @@ export const OPTIONS=[
   awd:"FWD only on hybrid",mpg:30,mpgLab:"82 MPGe",mpgBar:40,kwh100:41,phev:true,charger:true,ins:11500,res:4000,rel:1.5,cln:4.0,
   leg2:39.0,leg3:36.5,cargo:32.3,vin:"2C4RC1N79JR111891", url:"https://www.cars.com/vehicledetail/d2341640-37a1-46cd-82c3-76a93797b214/",lt:"View this listing"},
 
+ // Full-size SUVs under 50k miles and $50k, cars.com sweep 4 Dec 2026 (Austin–San
+ // Antonio). Branded-title cars (AutoSavvy) and 8-seat benches were left out.
+ {n:"Expedition MAX XLT",y:"2024 \u00b7 45k mi \u00b7 captains \u00b7 RWD \u00b7 $43,216",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:43216,cash:0,apr:.0449,offer:"Audi Dominion, San Antonio \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; listing lists \u201c2nd Row Power-Folding Captain\u2019s Chairs\u201d; clean title, no accidents, 1 owner; listed price, ask about doc fee",
+  awd:"RWD on this car",mpg:18,mpgLab:"18",ins:13000,res:21000,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:36.0,
+  vin:"1FMJK1H84REA81868", url:"https://www.cars.com/vehicledetail/67872cf1-2f49-4bad-8a9f-0ea626b8e8ca/",lt:"View this listing"},
+ {n:"GMC Yukon XL SLT",y:"2023 \u00b7 43k mi \u00b7 ask 2nd row \u00b7 2WD \u00b7 $48,441",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:48441,cash:0,apr:.0449,offer:"North Park Toyota, San Antonio \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, no accidents, 1 owner; listing does not say captains or bench, ask; listed price, ask about doc fee",
+  awd:"2WD on this car \u2014 4WD was optional",mpg:17,mpgLab:"17",ins:12500,res:22000,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
+  vin:"1GKS1GKD3PR465817", url:"https://www.cars.com/vehicledetail/67f6edec-3c17-4fac-9592-f6e511b3cbcc/",lt:"View this listing"},
+ {n:"Chevy Suburban RST",y:"2024 \u00b7 42k mi \u00b7 ask 2nd row \u00b7 2WD \u00b7 $49,629",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:49629,cash:0,apr:.0449,offer:"Covert Hutto, Hutto \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, 1 owner, but an accident is reported, ask for the report; seating not listed; listed price, ask about doc fee",
+  awd:"2WD on this car \u2014 4WD was optional",mpg:17,mpgLab:"17",ins:12500,res:23500,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
+  vin:"1GNSCEKD1RR102808", url:"https://www.cars.com/vehicledetail/fc3f4a5d-e12c-444d-9828-6edf67363dca/",lt:"View this listing"},
+ {n:"Chevy Suburban LT 4WD",y:"2023 \u00b7 40k mi \u00b7 ask 2nd row \u00b7 4WD \u00b7 $49,998",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:49998,cash:0,apr:.0449,offer:"CarMax Austin North, Austin \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; CarMax; seating not listed, ask; listed price, ask about doc fee",
+  awd:"4WD on this car",mpg:17,mpgLab:"17",ins:12500,res:22500,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
+  vin:"1GNSKCKD1PR466957", url:"https://www.cars.com/vehicledetail/30b2aa68-410d-4144-bd49-7b6627651ae7/",lt:"View this listing"},
+ {n:"Expedition MAX Limited 4WD",y:"2023 \u00b7 49k mi \u00b7 ask 2nd row \u00b7 4WD \u00b7 $44,475",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:44475,cash:0,apr:.0449,offer:"Elder Mitsubishi, Cedar Park \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, 1 owner, but an accident is reported; seating not listed; listed price, ask about doc fee",
+  awd:"4WD on this car",mpg:18,mpgLab:"18",ins:13000,res:18500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:36.0,
+  vin:"1FMJK2A8XPEA38732", url:"https://www.cars.com/vehicledetail/dd9b634c-bf71-43e0-b3e4-e3952c4897de/",lt:"View this listing"},
+ {n:"Ford Expedition XLT",y:"2021 \u00b7 31k mi \u00b7 ask 2nd row \u00b7 RWD \u00b7 $34,220",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:34220,cash:0,apr:.0449,offer:"Henna Chevrolet, Austin \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, no accidents, 1 owner; XLTs often have the 2nd-row bench, ask; listed price, ask about doc fee",
+  awd:"RWD on this car",mpg:19,mpgLab:"19",ins:12000,res:13500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
+  vin:"1FMJU1HT4MEA56069", url:"https://www.cars.com/vehicledetail/2333c27f-4acd-4cc9-8e39-a22f35a7cb7e/",lt:"View this listing"},
+ {n:"Jeep Wagoneer Series II 4x4",y:"2023 \u00b7 35k mi \u00b7 ask 2nd row \u00b7 4WD \u00b7 $42,045",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:42045,cash:0,apr:.0449,offer:"San Antonio Dodge Chrysler Jeep Ram, San Antonio \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, no accidents, 1 owner; seating not listed, ask; listed price, ask about doc fee",
+  awd:"4WD on this car",mpg:17,mpgLab:"17",ins:14000,res:16000,rel:2.0,cln:2.5,leg2:42.7,leg3:36.6,cargo:27.4,
+  vin:"1C4SJVBP2PS552367", url:"https://www.cars.com/vehicledetail/b9145cab-c0fc-4d8c-9c67-322a9eba1ab2/",lt:"View this listing"},
+
 ];
 
 export const MATRIX=[
