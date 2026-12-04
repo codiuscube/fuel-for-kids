@@ -498,7 +498,7 @@ export const SCORE_FACTORS = [
   { id: 'mpg', label: 'Fuel economy', short: 'mpg' },
   { id: 'cap', label: "Captain's chairs", short: 'captains' },
   { id: 'seats', label: 'Seven seats (or six, if roomy)', short: 'seats' },
-  { id: 'leg3', label: 'Overall legroom', short: 'legroom' },
+  { id: 'leg3', label: 'Third-row legroom', short: '3rd-row room' },
   { id: 'rel', label: 'Reliability', short: 'reliability' },
   { id: 'safe', label: 'Crash safety and auto braking', short: 'safety' },
   { id: 'awd', label: 'AWD available', short: 'AWD' },
@@ -513,10 +513,10 @@ export const SCORE_FACTORS = [
 export const DEFAULT_WEIGHTS = {
   cost: 9,
   cap: 11,
-  leg3: 8,
+  leg3: 11,
   rel: 8,
   awd: 0,
-  cargo: 3,
+  cargo: 8,
   cln: 3,
   roof: 2,
   gc: 3,
@@ -529,13 +529,15 @@ export const DEFAULT_WEIGHTS = {
 
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
 
-// Combined second-plus-third row, with a floor so a long second row cannot
-// hide a jump-seat third. 70" combined / 30" third is children-only; a
-// Sienna-class cabin (79" / 38.7") is a 1.0.
+// Mostly the third row. The Pathfinder's 41.7" second row is long but the
+// kids are tight side by side, which captain's chairs fix; its 30.7" third
+// row is the real shortfall (Cody, 4 Dec 2026). So the third row is 80% of
+// this, scaled 30" (children only) to 38.7" (a Sienna), and combined
+// second-plus-third is 20% so a car cannot win on a long second row alone.
 export const roomScore = (o) => {
   const overall = clamp01((o.leg2 + o.leg3 - 70) / 9);
   const third = clamp01((o.leg3 - 30) / 8.7);
-  return 0.5 * overall + 0.5 * third;
+  return 0.2 * overall + 0.8 * third;
 };
 
 // Minor bonuses. Sunroof is by trim, vans and SUVs. Dual/panoramic is 1,
