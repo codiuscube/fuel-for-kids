@@ -719,6 +719,7 @@ const VehicleCostView = () => {
   const resetFilters = () =>
     setF((p) => ({
       ...DEFAULT_FILTERS,
+      cat: 'all', // the default is SUVs; Clear all means everything
       gain: { ...DEFAULT_FILTERS.gain },
       maxm: PMT_MAX,
       q: p.q,

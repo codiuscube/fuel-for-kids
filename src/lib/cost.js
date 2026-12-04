@@ -34,8 +34,9 @@ export const yearsOf = (S) => (HORIZONS.includes(S.years) ? S.years : 5);
 export const PRICE_MAX = 80000;
 export const PMT_MAX = 1600;
 
+// SUVs first: the family prefers them (4 Dec 2026). Vans are one tap away.
 export const DEFAULT_FILTERS = {
-  cat: 'all',
+  cat: 'suv',
   cond: 'all',
   must: {},
   sort: 'net',
@@ -480,10 +481,12 @@ export const hasCaptains = (o) => {
   return id === 'captains' || id === 'lounge' || id === 'flex';
 };
 
-// Best overall is a weighted mix you set. Captain's chairs and skipping the
-// COVID build years lead the default mix, with seven seats, safety, overall
-// legroom, cost and reliability just behind; AWD and cargo are off by default
-// because the filters already handle them. Drag any slider; the mix renormalises to 100%.
+// Best overall is a weighted mix you set. Captain's chairs lead the default
+// (the teenagers each want their own seat), with five-year cost, seven seats
+// and safety just behind, then legroom and reliability. Skipping the COVID
+// build years is a lighter thumb than it was: reliability is already scored.
+// AWD is off because the filter handles it. Drag any slider; the mix
+// renormalises to 100%. Re-set with Cody, 4 Dec 2026.
 //
 // SCORE_KEYS is the wire order — it is what encodeWeights/parseWeights write
 // into the `w` link parameter, so new factors are appended, never inserted.
@@ -494,7 +497,7 @@ export const SCORE_FACTORS = [
   { id: 'cost', label: 'Five-year cost', short: 'cost' },
   { id: 'mpg', label: 'Fuel economy', short: 'mpg' },
   { id: 'cap', label: "Captain's chairs", short: 'captains' },
-  { id: 'seats', label: 'Seven seats', short: '7 seats' },
+  { id: 'seats', label: 'Seven seats (or six, if roomy)', short: 'seats' },
   { id: 'leg3', label: 'Overall legroom', short: 'legroom' },
   { id: 'rel', label: 'Reliability', short: 'reliability' },
   { id: 'safe', label: 'Crash safety and auto braking', short: 'safety' },
@@ -507,19 +510,19 @@ export const SCORE_FACTORS = [
 ];
 
 export const DEFAULT_WEIGHTS = {
-  cost: 7,
-  cap: 10,
+  cost: 9,
+  cap: 11,
   leg3: 8,
-  rel: 7,
+  rel: 8,
   awd: 0,
-  cargo: 0,
-  cln: 5,
-  roof: 5,
+  cargo: 3,
+  cln: 3,
+  roof: 2,
   gc: 3,
-  covid: 10,
-  mpg: 5,
-  seats: 8,
-  safe: 8,
+  covid: 6,
+  mpg: 3,
+  seats: 9,
+  safe: 9,
 };
 
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
@@ -645,12 +648,18 @@ export const normalizeWeights = (W) => {
   return { parts, sum };
 };
 
+// How big the cabin is: legroom (roomScore) weighted over cargo behind the
+// third row. Used to let a six-seater make up for the missing seat.
+export const spaceScore = (o) => 0.6 * roomScore(o) + 0.4 * Math.min(1, (o.cargo || 0) / 41.5);
+
 export const scoreParts = (r, lo, hi) => ({
   cost: hi > lo ? 1 - (r.c.net - lo) / (hi - lo) : 1,
   cap: row2Meta(r.o).frac,
-  // Seven or more is the brief. A six-seater is two captains and a two-seat
-  // third row, which carries three kids only if nobody brings a friend.
-  seats: r.o.seats >= 7 ? 1 : r.o.seats === 6 ? 0.5 : 0,
+  // Seven or more is the brief. Six is fine if the cabin is big (Cody,
+  // 4 Dec 2026): a six-seater starts at half and earns the rest from space,
+  // legroom and cargo behind the third row, so a roomy one scores near a
+  // seven-seater and a cramped one stays at half.
+  seats: r.o.seats >= 7 ? 1 : r.o.seats === 6 ? 0.5 + 0.5 * spaceScore(r.o) : 0,
   safe: safeScore(r.o),
   leg3: roomScore(r.o),
   rel: r.o.rel / 5,

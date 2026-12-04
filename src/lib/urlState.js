@@ -92,7 +92,10 @@ export const parseUrl = (search) => {
   if (SORT_IDS.includes(sort)) snap.F.sort = sort;
 
   const cat = p.get('cat');
-  if (cat === 'van' || cat === 'suv') snap.F.cat = cat;
+  if (cat === 'van' || cat === 'suv' || cat === 'all') snap.F.cat = cat;
+  // A card link from before SUVs became the default carries no cat; open it
+  // across everything so a van card is not filtered out of its own link.
+  else if (p.get('card')) snap.F.cat = 'all';
 
   const cond = p.get('cond');
   if (cond === 'new' || cond === 'used') snap.F.cond = cond;
@@ -171,7 +174,7 @@ export const toSearch = (snap) => {
   setIf(p, 'tab', tab, 'cars');
   setIf(p, 'q', F.q.trim(), '');
   setIf(p, 'sort', F.sort, 'net');
-  setIf(p, 'cat', F.cat, 'all');
+  setIf(p, 'cat', F.cat, DEFAULT_FILTERS.cat);
   setIf(p, 'cond', F.cond, 'all');
   MUST_IDS.forEach((id) => {
     if (F.must[id]) p.set(id, '1');
