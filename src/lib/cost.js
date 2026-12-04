@@ -498,7 +498,7 @@ export const SCORE_FACTORS = [
   { id: 'mpg', label: 'Fuel economy', short: 'mpg' },
   { id: 'cap', label: "Captain's chairs", short: 'captains' },
   { id: 'seats', label: 'Seven seats (or six, if roomy)', short: 'seats' },
-  { id: 'leg3', label: 'Third-row legroom', short: '3rd-row room' },
+  { id: 'leg3', label: 'Legroom, 2nd and 3rd rows', short: 'legroom' },
   { id: 'rel', label: 'Reliability', short: 'reliability' },
   { id: 'safe', label: 'Crash safety and auto braking', short: 'safety' },
   { id: 'awd', label: 'AWD available', short: 'AWD' },
@@ -529,15 +529,16 @@ export const DEFAULT_WEIGHTS = {
 
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
 
-// Mostly the third row. The Pathfinder's 41.7" second row is long but the
-// kids are tight side by side, which captain's chairs fix; its 30.7" third
-// row is the real shortfall (Cody, 4 Dec 2026). So the third row is 80% of
-// this, scaled 30" (children only) to 38.7" (a Sienna), and combined
-// second-plus-third is 20% so a car cannot win on a long second row alone.
+// Both rows, for tall teenagers. The 15-year-old is nearly 6'0" and the
+// 12-year-old is close behind (Cody, 4 Dec 2026): they ride in the captain's
+// chairs, so the second row must not be shorter than the Pathfinder's 41.7",
+// and the third row (30.7" in the Pathfinder, the real shortfall) has to
+// carry the youngest and friends. Second row scales 38" to 43", third 30"
+// (children only) to 38.7" (a Sienna); the third row is 60% of the score.
 export const roomScore = (o) => {
-  const overall = clamp01((o.leg2 + o.leg3 - 70) / 9);
+  const second = clamp01((o.leg2 - 38) / 5);
   const third = clamp01((o.leg3 - 30) / 8.7);
-  return 0.2 * overall + 0.8 * third;
+  return 0.4 * second + 0.6 * third;
 };
 
 // Minor bonuses. Sunroof is by trim, vans and SUVs. Dual/panoramic is 1,
