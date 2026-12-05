@@ -203,9 +203,10 @@ const NotesTab = () => (
           problem is that you keep cars for nine years and a lease hands the car back at three, owning nothing.
         </li>
         <li>
-          <b>Buying older is a real bet at your mileage.</b> A 2016 Odyssey at $16,590 is the cheapest thing on
-          the page at {$(N.odyssey2016.net)} over five years, and it finishes at {kmi(N.odyssey2016.endMiles)}{' '}
-          miles, which is ordinary for a Honda. A 2017 Sienna V6 at {$(N.sienna2017.net)} lands within{' '}
+          <b>Buying older is a real bet at your mileage.</b> The cheapest thing on the page is now a{' '}
+          {F.cheapest.o.y.slice(0, 4)} {F.cheapest.o.n} at {$(F.cheapest.c.net)} over five years, a market
+          estimate rather than a real car. A 2016 Odyssey at $19,990 lands at {$(N.odyssey2016.net)} and
+          finishes at {kmi(N.odyssey2016.endMiles)} miles, which is ordinary for a Honda. A 2017 Sienna V6 at {$(N.sienna2017.net)} lands within{' '}
           {gap(N.sienna2017.net, N.siennaNew.net)} of a brand-new hybrid. What you give up is a decade of safety
           engineering, a warranty, and the certainty of not shopping again in a few years.
         </li>
@@ -306,7 +307,7 @@ const NotesTab = () => (
     <div className="tldr">
       <ul>
         <li>
-          <b>Cheapest overall: 2016 Odyssey EX-L, $16,590</b> &mdash; about {$(N.odyssey2016.net)} over five
+          <b>Cheapest Odyssey: 2016 EX-L, $19,990</b> &mdash; about {$(N.odyssey2016.net)} over five
           years, {money(N.odyssey2016.pmt)} a month, finishing at {kmi(N.odyssey2016.endMiles)} miles. No automatic
           braking, no blind-spot warning, a nine-year-old crash structure. Cheap and honest about it.
         </li>
@@ -423,25 +424,38 @@ const NotesTab = () => (
 
     <Note title="Everything else that was checked" blurb="The full segment sweep, and what did not make the list">
     <div className="note">
-      <b>The rule for getting on this page.</b> Three rows, seven seats or six with captain&rsquo;s chairs,
-      second-row captain&rsquo;s chairs available on some trim, sold in Texas, and under 100,000 miles if it is
-      used. Age is not a filter: a 2016 Odyssey is here because the reviews hold up and the price is right. The
-      two 2016 Sequoia SR5s are the mileage exceptions, because they are local and you asked: Third Coast New
-      Braunfels, RWD, at 121,259 miles, and a San Antonio Marketplace 4x4 at 140,908. Read the cost-to-own
-      figure, not the sticker. Every nameplate that clears that bar is priced below, whether or not it wins.
+      <b>The rule for getting on this page.</b> Three rows, sold in Texas, and under 100,000 miles if it is
+      used. That is all. Until 5 December 2026 the second row had to offer captain&rsquo;s chairs on some trim;
+      benches are welcome now, so a bench-only nameplate is priced like everything else and simply scores lower
+      on the captain&rsquo;s-chairs weight in Best overall. Age is not a filter either: an older car is here if
+      a sub-100,000-mile example turns up. The two 2016 Sequoia SR5s are the mileage exceptions, because they
+      are local and you asked: Third Coast New Braunfels, RWD, at 121,259 miles, and a San Antonio Marketplace
+      4x4 at 140,908. Read the cost-to-own figure, not the sticker.
       <br />
       <br />
-      <b>Ruled out on the second row &mdash; no captain&rsquo;s chairs at any trim.</b> Audi Q7 and Q8, whose
-      second row is a fixed three-place bench. Land Rover Discovery and Defender 130. Mitsubishi Outlander.
-      Ford Transit Connect and Mercedes Metris, which are commercial vans with bench seating. On the GM
-      crossovers the base trims (Traverse LS and equivalents) are bench-only, so the entries below start a trim
-      up.
+      <b>Added on 5 December, all as market estimates.</b> The captain&rsquo;s-chair nameplates that were
+      simply missing: Lincoln Aviator, Cadillac XT6, the standard-length Escalade and Navigator, Lexus RX 350L
+      and the 2019 Santa Fe XL. The bench-only ones: Mitsubishi Outlander and Outlander PHEV, Audi Q7, Land
+      Rover Discovery and Genesis GV80, plus the bench Hondas: an eight-seat 2023 Pilot Sport, a 2019 Pilot EX-L
+      with the fixed bench, and a 2015 Odyssey EX. And older generations: a 2016 Town &amp; Country, a 2017 Sedona, a 2019
+      Highlander, a 2019 Explorer, a 2019 Sorento and a 2021 Acadia. None of them has been opened by VIN;
+      each links to a search page, and the price, mileage and second row need checking on a real car.
       <br />
       <br />
-      <b>Ruled out on the third row.</b> Toyota Land Cruiser, which dropped the third row from the US car
-      entirely. Ineos Grenadier, a five-seater. Tesla Model Y, whose third row is for small children. Lexus GX
-      550, 28.6 inches and 17 mpg. Pre-2020 Highlanders and pre-2021 Sorentos, whose third rows are under 28
-      inches &mdash; the newer versions of both are on the list instead.
+      <b>Small third rows are in, and the legroom figure tells on them.</b> The Outlander&rsquo;s is 18.7
+      inches, the RX 350L&rsquo;s 23.5, the 2017&ndash;2019 Highlander&rsquo;s 27.7. None of the three will
+      seat a six-foot teenager past the end of the street. They are here so you can see what they cost, not
+      because they fit the brief; sort by third row and they drop to the bottom.
+      <br />
+      <br />
+      <b>Checked and still not on the list.</b> Toyota 4Runner with the optional third row and the Mercedes
+      GLE with its optional third row: neither maker publishes a third-row legroom figure, and reviewers
+      describe both as jump seats. Tesla Model Y seven-seater: the same, for small children. Lucid Gravity:
+      new only, from about $80,000, with a bench. Toyota Land Cruiser: the US car dropped the third row, and a
+      sub-100,000-mile older one costs more than a new Sequoia. The Range Rover long-wheelbase seven-seater, past
+      $83,000. The Lexus GX 550 (28.6-inch third row, 17 mpg) is not priced yet: under the new rule it
+      qualifies, but even a used one is around $60,000, so it is left for the next sweep. Ineos Grenadier, a five-seater. Ford Transit
+      Connect and Mercedes Metris, commercial vans. Audi Q8, which has only two rows.
       <br />
       <br />
       <b>Ruled out on price.</b> Cadillac Escalade IQ and Lexus LX 700h, both past $115,000. Tahoe High Country,
@@ -449,10 +463,9 @@ const NotesTab = () => (
       you want one of those, buy it used.
       <br />
       <br />
-      <b>Ruled out on age or mileage.</b> Kia Sedona before 2018, Honda Odyssey before 2011, Toyota Sienna
-      before 2011, Chrysler Town &amp; Country: at a price worth paying they all arrive past 100,000 miles, and
-      on a fifteen-year hold they would be asked for 300,000. The Town &amp; Country is mechanically the Grand
-      Caravan that <b>is</b> on the list, so nothing is lost.
+      <b>Ruled out on mileage.</b> Honda Odyssey before 2011, Toyota Sienna before 2011 and the Nissan Quest,
+      which ended in 2017: at a price worth paying they all arrive past 100,000 miles, and on a fifteen-year
+      hold they would be asked for 300,000. If a low-mileage one turns up, it qualifies.
       <br />
       <br />
       <b>The one I had wrong.</b> I first left the redesigned Armada off because I could not verify its
@@ -963,9 +976,10 @@ const NotesTab = () => (
       <br />
       <b>The 3.0L Duramax diesel does less than you would hope.</b> It is rated 22 mpg combined in four-wheel
       drive against 17 for the 5.3 V8, but diesel is priced 22% above petrol, so 22 mpg of diesel costs nearly
-      what 17 mpg of petrol does &mdash; about {gap(N.tahoeLTDuramax.fuel, N.tahoeLT2023.fuel)} saved on fuel
+      what 17 mpg of petrol does &mdash; about {gap(N.tahoeLTDuramax.fuel, N.tahoeLS2023.fuel)} saved on fuel
       across five years, which the higher asking price hands straight back. The used 2023 LT Duramax finishes
-      within {gap(N.tahoeLTDuramax.net, N.tahoeLT2023.net)} of the petrol LT. Buy it for the torque and the
+      within {gap(N.tahoeLTDuramax.net, N.tahoeLS2023.net)} of the petrol 2023 Tahoe LS, the only
+      petrol 2023 Tahoe left on the page. Buy it for the torque and the
       towing, not the fuel bill &mdash; or, if diesel is running close to petrol when you buy, change the petrol
       price in Assumptions and look again.
       <br />
@@ -1308,9 +1322,10 @@ const NotesTab = () => (
       <b>Old and thirsty loses; old and frugal wins, and at {miK} miles a year the line between them moved.</b>{' '}
       The 2017 Expedition at $24,990 lands at roughly {$(N.expedition2017.net)} over five years because at 17
       mpg you burn {money(N.expedition2017.fuel)} in fuel alone. The 2023 Tahoe LS is worse at about{' '}
-      {$(N.tahoeLS2023.net)}. But the 2016 Odyssey at $16,590 and the 2019 Grand Caravan at $19,109 come{' '}
-      {ord(N.odyssey2016.rankLive)} and {ord(N.grandCaravan2019_21k.rankLive)} cheapest of the cars still for
-      sale, because a $16,000 van has almost nothing left to depreciate.
+      {$(N.tahoeLS2023.net)}. But the 2016 Odyssey at $19,990 comes {ord(N.odyssey2016.rankLive)} cheapest of the cars still for sale,
+      and the two at the very top are a {F.live[0].o.y.slice(0, 4)} {F.live[0].o.n} and a{' '}
+      {F.live[1].o.y.slice(0, 4)} {F.live[1].o.n}, because a $15,000 van has almost nothing left to
+      depreciate.
     </p>
     <p className="fine">
       <b>Of the older options, the 2017 Sienna is the most defensible.</b> $26,990, a {money(N.sienna2017.pmt)}{' '}

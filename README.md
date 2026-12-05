@@ -1,12 +1,14 @@
 # Three-Row Family Vehicle Comparison
 
-A single-page React app that prices one hundred and thirty-eight specific three-row
-vehicles — every one available with second-row captain's chairs — over five or
-fifteen years of ownership, and lets you sort and filter them on a phone.
+A single-page React app that prices about two hundred specific three-row
+vehicles still for sale (292 cards, with the sold ones kept for the record) over
+five or fifteen years of ownership, and lets you sort and filter them on a phone.
 
-The list is a full sweep of the segment rather than a shortlist: every nameplate
-sold in Texas that can be had with captain's chairs is here, new and used, at
-any age, capped at 100,000 miles for the used ones. What was checked and left
+The list is a full sweep of the segment rather than a shortlist: every three-row
+nameplate sold in Texas is here, new and used, at any age, capped at 100,000
+miles for the used ones. Until 5 December 2026 it only took nameplates that
+offer second-row captain's chairs; benches are welcome now and are scored lower
+on that weight in **Best overall** rather than left off. What was checked and left
 out, and why, is written down in the app's **Notes** tab.
 
 This is the only front end in this repository. Everything else that used to
@@ -282,7 +284,7 @@ src/
   App.jsx                      renders the one view
   index.css                    global reset
   vehicle-cost.css             all styling, scoped under .vehcost, mobile first
-  data/vehicles.js             the 138 listings, spec tables, and explainer copy
+  data/vehicles.js             the listings, spec tables, and explainer copy
   data/safety.js               IIHS / NHTSA / AEB by nameplate generation, with sources
   lib/cost.js                  the cost model, five or fifteen years
   lib/figures.js               the figures the Notes tab quotes, computed from the model

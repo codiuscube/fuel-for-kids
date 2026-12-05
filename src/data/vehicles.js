@@ -708,7 +708,7 @@ export const OPTIONS=[
  {n:"Santa Fe Calligraphy AWD",y:"2024 \u00b7 ~42k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,sticker:35590,cash:0,apr:.0449,offer:"Third row for kids only",
   awd:"AWD standard on this build",mpg:22,mpgLab:"22",ins:11500,res:16000,rel:3.5,cln:3.5,leg2:41.7,leg3:30.0,cargo:14.6,
   url:"https://www.carvana.com/cars/hyundai-santa-fe",lt:"Browse listings"},
- {n:"Kia Sorento SX-Prestige",y:"2023 \u00b7 ~49k mi \u00b7 AWD",cat:"suv",cond:"used",seats:7,sticker:30590,ship:1290,cash:0,apr:.0449,offer:"Smallest boot on this page",
+ {n:"Kia Sorento SX-Prestige",y:"2023 \u00b7 ~49k mi \u00b7 AWD",cat:"suv",cond:"used",seats:7,sticker:30590,ship:1290,cash:0,apr:.0449,offer:"Small boot: 12.6 cu ft behind row three",
   awd:"AWD standard on this build",mpg:24,mpgLab:"24",ins:11000,res:13500,rel:3.5,cln:3.5,leg2:41.7,leg3:29.6,cargo:12.6,
   url:"https://www.carvana.com/cars/kia-sorento",lt:"Browse listings"},
 // Older than four years, kept in because the reviews are good and the price is
@@ -785,7 +785,7 @@ export const OPTIONS=[
  {n:"Cadillac Vistiq Luxury",y:"2027 \u00b7 7 seats, AWD \u00b7 $74,449",cat:"suv",cond:"new",seats:7,sticker:74449,row2:"ask",term:72,cash:0,apr:.009,offer:"SOLD 4 Dec 2026 \u2014 was Covert Cadillac Bee Cave, 43 mi \u2014 0.9% / 72 mo through 2 Nov",
   awd:"AWD standard on this build",mpgLab:"80 MPGe",kwh100:43,mpgBar:36,ev:true,charger:true,ins:15000,res:38000,rel:2.0,cln:3.5,leg2:40.2,leg3:30.6,cargo:15.2,
   url:"https://www.cars.com/vehicledetail/23263aac-a185-4089-82d1-bf25c2b269bc/",lt:"View this listing"},
- {n:"Volvo EX90 Twin Motor Plus",y:"2025 \u00b7 ~24k mi \u00b7 6 seats",cat:"suv",cond:"used",seats:6,sticker:54590,cash:0,apr:.0449,offer:"Smallest boot on this page",
+ {n:"Volvo EX90 Twin Motor Plus",y:"2025 \u00b7 ~24k mi \u00b7 6 seats",cat:"suv",cond:"used",seats:6,sticker:54590,cash:0,apr:.0449,offer:"Smallest boot of the electrics",
   awd:"AWD standard on this build",mpgLab:"79 MPGe",kwh100:43,mpgBar:35,ev:true,charger:true,ins:14500,res:20000,rel:1.5,cln:3.5,leg2:36.5,leg3:31.9,cargo:12.9,
   url:"https://www.carvana.com/cars/volvo-ex90",lt:"Browse listings"},
 // ---------------------------------------------------------------------------
@@ -1252,6 +1252,76 @@ export const OPTIONS=[
   awd:"4WD on this car",mpg:17,mpgLab:"17",ins:14000,res:16000,rel:2.0,cln:2.5,leg2:42.7,leg3:36.6,cargo:27.4,
   vin:"1C4SJVBP2PS552367", url:"https://www.cars.com/vehicledetail/b9145cab-c0fc-4d8c-9c67-322a9eba1ab2/",lt:"View this listing"},
 
+ // Widened 5 Dec 2026: benches are welcome now, and so is any age, as long as
+ // the odometer is under 100,000. Every one of these is a market estimate on a
+ // brand search page, not a VIN: re-price on a real listing before driving out.
+ // Captain's-chair nameplates that were simply missing:
+ {n:"Lincoln Aviator Reserve AWD",y:"2022 \u00b7 ~48k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:36590,cash:0,apr:.0449,offer:"Captains optional on Reserve, check the car; CR rates its reliability among the worst here",
+  awd:"AWD standard on this build",mpg:20,mpgLab:"20",ins:12500,res:15000,rel:1.5,cln:3.0,leg2:39.0,leg3:29.2,cargo:18.3,roof:"dual",
+  url:"https://www.carvana.com/cars/lincoln-aviator",lt:"Browse listings"},
+ {n:"Cadillac XT6 Premium Luxury AWD",y:"2022 \u00b7 ~45k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:32590,cash:0,apr:.0449,offer:"IIHS TSP+; captains optional, check the car; 12.6 cu ft behind row three",
+  awd:"AWD standard on this build",mpg:20,mpgLab:"20",ins:12000,res:13000,rel:3.0,cln:3.0,leg2:39.1,leg3:29.5,cargo:12.6,roof:"ask",
+  url:"https://www.carvana.com/cars/cadillac-xt6",lt:"Browse listings"},
+ {n:"Cadillac Escalade Premium Luxury 4WD",y:"2021 \u00b7 ~62k mi \u00b7 standard length",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:56590,cash:0,apr:.0449,offer:"The short Escalade: same 34.9in third row as the ESV, 16 cu ft less boot",
+  awd:"4WD standard on this build",mpg:16,mpgLab:"16",ins:15000,res:24000,rel:2.5,cln:3.0,leg2:41.7,leg3:34.9,cargo:25.5,roof:"yes",
+  url:"https://www.carvana.com/cars/cadillac-escalade",lt:"Browse listings"},
+ {n:"Lincoln Navigator Reserve 4x4",y:"2021 \u00b7 ~60k mi \u00b7 standard length",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:44590,cash:0,apr:.0449,offer:"The short Navigator; 8-seat bench was optional, check the car",
+  awd:"4WD standard on this build",mpg:18,mpgLab:"18",ins:14500,res:18500,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:19.3,roof:"dual",
+  url:"https://www.carvana.com/cars/lincoln-navigator",lt:"Browse listings"},
+ {n:"Lexus RX 350L AWD",y:"2021 \u00b7 ~50k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:36590,cash:0,apr:.0449,offer:"Lexus reliability, a 23.5in third row and 6 cu ft of boot; captains optional",
+  awd:"AWD standard on this build",mpg:21,mpgLab:"21",ins:11500,res:19000,rel:4.5,cln:3.5,leg2:38.0,leg3:23.5,cargo:6.0,roof:"yes",
+  url:"https://www.carvana.com/cars/lexus-rx",lt:"Browse listings"},
+ {n:"Santa Fe XL Limited Ultimate AWD",y:"2019 \u00b7 ~78k mi \u00b7 market estimate",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:19590,cash:0,apr:.0449,offer:"Palisade's predecessor; captains on some Limited Ultimates, check; auto braking only with the Tech package",
+  awd:"AWD standard on this build",mpg:20,mpgLab:"20",ins:9000,res:7000,rel:3.5,cln:3.5,leg2:41.3,leg3:31.5,cargo:13.5,roof:"dual",
+  url:"https://www.carvana.com/cars/hyundai-santa-fe-xl",lt:"Browse listings"},
+ // Bench-only nameplates, ruled out until now for having no captain's chairs:
+ {n:"Mitsubishi Outlander SEL S-AWC",y:"2023 \u00b7 ~35k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:24590,cash:0,apr:.0449,offer:"The one you asked about: 18.7in third row, kids only; 10yr/100k powertrain is first-owner only",
+  awd:"AWD standard on this build",mpg:26,mpgLab:"26",ins:9000,res:11500,rel:3.5,cln:3.5,leg2:37.3,leg3:18.7,cargo:11.7,roof:"ask",
+  url:"https://www.carvana.com/cars/mitsubishi-outlander",lt:"Browse listings"},
+ {n:"Mitsubishi Outlander PHEV SEL",y:"2023 \u00b7 ~30k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:27590,cash:0,apr:.0449,offer:"38 miles on the battery, then 26 mpg; the third row is the same 19in shelf",
+  awd:"AWD standard on this build",mpg:26,mpgLab:"64 MPGe",mpgBar:38,kwh100:52,phev:true,charger:true,ins:9500,res:11000,rel:3.0,cln:3.5,leg2:37.3,leg3:19.1,cargo:11.7,roof:"ask",
+  url:"https://www.carvana.com/cars/mitsubishi-outlander",lt:"Browse listings"},
+ {n:"Audi Q7 45 TFSI Premium Plus",y:"2022 \u00b7 ~45k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:33590,cash:0,apr:.0449,offer:"Fixed three-place bench; third row is knees-to-chin; dealer-priced repairs",
+  awd:"AWD standard on this build",mpg:22,mpgLab:"22",ins:12500,res:13500,rel:2.5,cln:3.0,leg2:38.8,leg3:29.9,cargo:14.2,roof:"dual",
+  url:"https://www.carvana.com/cars/audi-q7",lt:"Browse listings"},
+ {n:"Land Rover Discovery P300 HSE",y:"2021 \u00b7 ~45k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:33590,cash:0,apr:.0449,offer:"11.1in on air suspension, best for the beach here; worst reliability record here, check it has the third row",
+  awd:"AWD standard on this build",mpg:21,mpgLab:"21",ins:13500,res:11500,rel:1.5,cln:3.0,leg2:37.4,leg3:33.5,cargo:9.1,roof:"dual",
+  url:"https://www.carvana.com/cars/land-rover-discovery",lt:"Browse listings"},
+ {n:"Genesis GV80 3.5T Advanced AWD",y:"2022 \u00b7 ~40k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:43590,cash:0,apr:.0449,offer:"Third row only on the 3.5T Advanced and up, check the car; the US never got the six-seat version",
+  awd:"AWD standard on this build",mpg:20,mpgLab:"20",ins:13000,res:20000,rel:3.0,cln:3.5,leg2:38.6,leg3:30.3,cargo:11.6,roof:"dual",
+  url:"https://www.carvana.com/cars/genesis-gv80",lt:"Browse listings"},
+ // The bench Hondas. Every Honda already here has captains or a lift-out middle
+ // seat; these are the cheaper eight-seaters that the old rule kept off.
+ {n:"Honda Pilot Sport AWD",y:"2023 \u00b7 ~45k mi \u00b7 8 seats",cat:"suv",cond:"used",seats:8,row2:"flex",sticker:32590,cash:0,apr:.0449,offer:"Market estimate; the 2023-on Pilot's middle seat lifts out and stows under the boot floor; no sunroof on Sport",
+  awd:"AWD standard on this build",mpg:21,mpgLab:"21",ins:10500,res:17000,rel:4.0,cln:3.5,leg2:40.8,leg3:32.5,cargo:18.6,roof:"no",
+  url:"https://www.carvana.com/cars/honda-pilot",lt:"Browse listings"},
+ {n:"Honda Pilot EX-L AWD",y:"2019 \u00b7 ~72k mi \u00b7 bench 2nd row \u00b7 8 seats",cat:"suv",cond:"used",seats:8,row2:"bench",sticker:22590,cash:0,apr:.0449,offer:"Market estimate; the common eight-seat Pilot, a fixed bench; six-speed on EX-L, not the troubled nine-speed",
+  awd:"AWD standard on this build",mpg:22,mpgLab:"22",ins:9500,res:9500,rel:3.5,cln:3.5,leg2:38.4,leg3:31.9,cargo:16.5,roof:"yes",
+  url:"https://www.carvana.com/cars/honda-pilot",lt:"Browse listings"},
+ {n:"Honda Odyssey EX",y:"2015 \u00b7 ~95k mi \u00b7 old body style \u00b7 8 seats",cat:"van",cond:"used",seats:8,row2:"flex",sticker:15590,cash:0,apr:.0449,offer:"Market estimate; under 100k miles is rare at this age; middle seat lifts out on this generation, check it is in the van; no automatic braking",
+  awd:"No AWD offered",mpg:22,mpgLab:"22",ins:8000,res:5000,rel:3.0,cln:3.5,leg2:40.9,leg3:38.1,cargo:38.4,roof:"no",
+  url:"https://www.carvana.com/cars/honda-odyssey",lt:"Browse listings"},
+ // Older generations, now in because benches and small third rows are, or
+ // because a low-mileage one turns up under the 100,000 cap:
+ {n:"Chrysler Town & Country Touring",y:"2016 \u00b7 ~85k mi \u00b7 Stow 'n Go buckets",cat:"van",cond:"used",seats:7,row2:"captains",sticker:13590,cash:0,apr:.0449,offer:"The Grand Caravan's twin, better trimmed; no automatic braking at all",
+  awd:"No AWD offered",mpg:20,mpgLab:"20",ins:8000,res:4000,rel:2.0,cln:4.0,leg2:36.5,leg3:32.7,cargo:33.0,roof:"ask",
+  url:"https://www.carvana.com/cars/chrysler-town-and-country",lt:"Browse listings"},
+ {n:"Kia Sedona EX",y:"2017 \u00b7 ~80k mi \u00b7 market estimate",cat:"van",cond:"used",seats:7,row2:"ask",sticker:15590,cash:0,apr:.0449,offer:"Older Sedona; 7- or 8-seat depending on the car, check",
+  awd:"No AWD offered",mpg:21,mpgLab:"21",ins:8000,res:5500,rel:3.0,cln:3.5,leg2:40.4,leg3:31.5,cargo:33.9,roof:"ask",
+  url:"https://www.carvana.com/cars/kia-sedona",lt:"Browse listings"},
+ {n:"Toyota Highlander XLE AWD",y:"2019 \u00b7 ~60k mi \u00b7 old body style",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:26590,cash:0,apr:.0449,offer:"Captains standard on XLE; 27.7in third row; the V6 before the eight-speed trouble",
+  awd:"AWD standard on this build",mpg:22,mpgLab:"22",ins:9500,res:13000,rel:4.5,cln:3.5,leg2:38.4,leg3:27.7,cargo:13.8,roof:"yes",
+  url:"https://www.carvana.com/cars/toyota-highlander",lt:"Browse listings"},
+ {n:"Ford Explorer XLT 4WD",y:"2019 \u00b7 ~65k mi \u00b7 old body style",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:20590,cash:0,apr:.0449,offer:"Cheap and roomy for its age; internal water pump on the 3.5 V6, and no standard auto braking",
+  awd:"4WD standard on this build",mpg:19,mpgLab:"19",ins:9500,res:8000,rel:2.5,cln:3.0,leg2:39.5,leg3:32.0,cargo:21.0,roof:"ask",
+  url:"https://www.carvana.com/cars/ford-explorer",lt:"Browse listings"},
+ {n:"Kia Sorento SXL V6 AWD",y:"2019 \u00b7 ~60k mi \u00b7 bench 2nd row",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:21590,cash:0,apr:.0449,offer:"Older Sorento; 31.7in third row per Kia, more than the newer one claims",
+  awd:"AWD standard on this build",mpg:20,mpgLab:"20",ins:9500,res:8500,rel:3.5,cln:3.5,leg2:39.4,leg3:31.7,cargo:11.3,roof:"dual",
+  url:"https://www.carvana.com/cars/kia-sorento",lt:"Browse listings"},
+ {n:"GMC Acadia SLT AWD",y:"2021 \u00b7 ~55k mi \u00b7 old body style",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:25590,cash:0,apr:.0449,offer:"The smaller Acadia before 2024; captains standard on SLT",
+  awd:"AWD standard on this build",mpg:24,mpgLab:"24",ins:10000,res:10500,rel:2.5,cln:3.5,leg2:39.0,leg3:29.5,cargo:12.8,roof:"ask",
+  url:"https://www.carvana.com/cars/gmc-acadia",lt:"Browse listings"},
+
 ];
 
 export const MATRIX=[
@@ -1314,7 +1384,23 @@ export const MATRIX=[
  ["suv","Infiniti QX60",66.5,14.5,22,45],
  ["suv","Tahoe 2015-2020",64.5,15.3,17,45],
  ["van","Kia Sedona",71.9,33.9,21,35],
- ["suv","Honda Pilot 2016-2022",70.3,16.5,22,48]
+ ["suv","Honda Pilot 2016-2022",70.3,16.5,22,48],
+ ["suv","Lincoln Aviator",68.2,18.3,20,40],
+ ["suv","Cadillac XT6",68.6,12.6,20,38],
+ ["suv","Cadillac Escalade",76.6,25.5,16,48],
+ ["suv","Lincoln Navigator",77.6,19.3,18,42],
+ ["suv","Lexus RX 350L",61.5,6.0,21,55],
+ ["suv","Hyundai Santa Fe XL",72.8,13.5,20,40],
+ ["suv","Mitsubishi Outlander",56.0,11.7,26,45],
+ ["suv","Outlander PHEV",56.4,11.7,38,40],
+ ["suv","Audi Q7",68.7,14.2,22,40],
+ ["suv","Land Rover Discovery",70.9,9.1,21,35],
+ ["suv","Genesis GV80",68.9,11.6,20,45],
+ ["van","Chrysler Town & Country",69.2,33.0,20,30],
+ ["suv","Highlander 2017-2019",66.1,13.8,22,55],
+ ["suv","Ford Explorer 2016-2019",71.5,21.0,19,40],
+ ["suv","Kia Sorento 2016-2020",71.1,11.3,20,42],
+ ["suv","GMC Acadia 2017-2023",68.5,12.8,24,42]
 ];
 
 export const SPECS=[
@@ -1380,6 +1466,22 @@ export const SPECS=[
  ["suv","Tahoe 2015-2020",7,39.7,24.8,15.3,"17",0],
  ["van","Kia Sedona",7,40.4,31.5,33.9,"21",0],
  ["suv","Honda Pilot 2016-2022",7,38.4,31.9,16.5,"22",0],
+ ["suv","Lincoln Aviator",7,39.0,29.2,18.3,"20",0],
+ ["suv","Cadillac XT6",7,39.1,29.5,12.6,"20",0],
+ ["suv","Cadillac Escalade",7,41.7,34.9,25.5,"16",0],
+ ["suv","Lincoln Navigator",7,41.5,36.1,19.3,"18",0],
+ ["suv","Lexus RX 350L",7,38.0,23.5,6.0,"21",0],
+ ["suv","Hyundai Santa Fe XL",7,41.3,31.5,13.5,"20",0],
+ ["suv","Mitsubishi Outlander",7,37.3,18.7,11.7,"26",0],
+ ["suv","Outlander PHEV",7,37.3,19.1,11.7,"64e",0],
+ ["suv","Audi Q7",7,38.8,29.9,14.2,"22",0],
+ ["suv","Land Rover Discovery",7,37.4,33.5,9.1,"21",0],
+ ["suv","Genesis GV80",7,38.6,30.3,11.6,"20",0],
+ ["van","Chrysler Town & Country",7,36.5,32.7,33.0,"20",0],
+ ["suv","Highlander 2017-2019",7,38.4,27.7,13.8,"22",0],
+ ["suv","Ford Explorer 2016-2019",7,39.5,32.0,21.0,"19",0],
+ ["suv","Kia Sorento 2016-2020",7,39.4,31.7,11.3,"20",0],
+ ["suv","GMC Acadia 2017-2023",7,39.0,29.5,12.8,"24",0],
  ["suv","Nissan Pathfinder 2017",7,41.7,30.7,16.0,"20",0]
 ];
 
@@ -1393,7 +1495,8 @@ export const GC=[[/Expedition Timberline/,10.6],[/Woodland/,6.9],[/Sienna/,6.3],
  [/Grand Cherokee/,8.5],[/Durango/,8.1],[/Armada PRO-4X/,9.6],[/Armada/,9.2],[/Santa Fe/,8.2],[/Sorento/,8.2],[/Flex/,5.9],
  [/Escalade/,8.0],[/Navigator/,9.0],[/QX80/,9.2],[/QX60/,7.0],[/MDX/,7.3],[/Lexus TX/,8.0],
  [/XC90/,8.5],[/X7/,8.7],[/GLS/,8.1],[/Ioniq 9/,6.5],[/Vistiq/,7.0],[/EX90/,8.0],
- [/Pilot/,7.3],[/Highlander/,8.0],[/Sedona/,6.9]];
+ [/Pilot/,7.3],[/Highlander/,8.0],[/Sedona/,6.9],
+ [/Outlander/,8.4],[/Discovery/,11.1],[/XT6/,7.5],[/Town & Country/,5.0]];
 // Documented big-ticket failures, matched on nameplate and model-year range.
 // These are named patterns rather than bad luck: a certified class action, a
 // manufacturer special-coverage extension, a TSB, or an NHTSA complaint
@@ -1483,6 +1586,10 @@ export const KNOWN=[
   {c:"10R80 clutch drum bushing",at:[70,170],usd:6500,p:.13,pt:true,
    src:"Same 10R80 gearbox and the same harsh-shift and internal-failure TSBs and class actions as the Expedition"},
  ]},
+ {m:/Explorer/,y:[2016,2019],items:[
+  {c:"Internal water pump",at:[80,180],usd:4000,p:.3,pt:true,not:/Sport|Platinum|EcoBoost/i,
+   src:"Same 3.5 Duratec as the Flex, with the water pump inside the engine on the timing chain; $3,000\u20135,000, more if coolant has reached the oil"},
+ ]},
  {m:/Flex/,y:[2009,2019],items:[
   {c:"Internal water pump",at:[80,180],usd:4000,p:.35,pt:true,
    src:"The 3.5 Duratec's water pump sits inside the engine driven off a chain, so replacing it means opening the engine: $3,000\u20135,000, and a great deal more if the failure has already put coolant into the oil. Ford was sued over it, with failures across the Duratec V6 estimated near 100,000 units"},
@@ -1531,7 +1638,9 @@ export const OWN=[[/Woodland|Sienna/,4.4,600],[/Odyssey/,4.3,550],[/Pacifica/,3.
  [/Escalade/,4.2,1000],[/Navigator/,4.4,1089],[/QX80/,4.3,819],[/QX60/,4.2,640],[/MDX/,4.4,571],
  [/Lexus TX/,4.5,550],[/XC90/,4.1,851],[/X7/,4.4,1150],[/GLS/,4.3,1100],
  [/Ioniq 9/,4.5,450],[/Vistiq/,4.3,650],[/EX90/,3.8,900],
- [/Highlander/,4.4,500],[/Sedona/,4.2,570]];
+ [/Highlander/,4.4,500],[/Sedona/,4.2,570],
+ [/Aviator/,3.9,850],[/XT6/,4.2,780],[/RX 350L/,4.6,551],[/Outlander PHEV/,4.2,560],[/Outlander/,4.3,518],
+ [/Q7/,4.1,1144],[/Discovery/,3.5,1250],[/GV80/,4.4,700],[/Town & Country/,4.0,640]];
 
 export const PRESETS=[
  ["Honda Pilot 2016-2022",38.4,31.9,16.5,22],

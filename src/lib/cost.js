@@ -100,11 +100,12 @@ export const modelYearOf = (o) => {
 
 // The model a listing belongs to, so a podium can show three different cars
 // rather than three Siennas. A long-wheelbase version (Yukon XL, Expedition
-// MAX) counts as its own model, the way the Suburban does beside the Tahoe.
-const MAKES = /^(Acura|BMW|Buick|Cadillac|Chevy|Chrysler|Dodge|Ford|GMC|Honda|Hyundai|Infiniti|Jeep|Kia|Lexus|Mazda|Mercedes|Nissan|Rivian|Subaru|Tesla|Toyota|Volvo|VW) /;
+// MAX, Escalade ESV, Navigator L) counts as its own model, the way the
+// Suburban does beside the Tahoe.
+const MAKES = /^(Acura|Audi|BMW|Buick|Cadillac|Chevy|Chrysler|Dodge|Ford|Genesis|GMC|Honda|Hyundai|Infiniti|Jeep|Kia|Land Rover|Lexus|Lincoln|Mazda|Mercedes|Mitsubishi|Nissan|Rivian|Subaru|Tesla|Toyota|Volvo|VW) /;
 export const modelOf = (o) => {
   const w = o.n.replace(MAKES, '').split(' ');
-  return /^(Grand|Model|ID\.|Santa)$/.test(w[0]) || /^(XL|MAX)$/.test(w[1] || '') ? `${w[0]} ${w[1]}` : w[0];
+  return /^(Grand|Model|ID\.|Santa|Town)$/.test(w[0]) || /^(XL|MAX|ESV|L)$/.test(w[1] || '') ? `${w[0]} ${w[1]}` : w[0];
 };
 
 export const startMilesOf = (o) => {
@@ -190,7 +191,7 @@ const scheduledCpm = (o) => {
   let cpm;
   if (o.ev) cpm = 0.018;
   else if (
-    /Defender|GLS(?:\s|$)|X7|XC90|EX90|Grand Wagoneer|Escalade|Navigator/i.test(o.n)
+    /Defender|Discovery|Q7|GLS(?:\s|$)|X7|XC90|EX90|Grand Wagoneer|Escalade|Navigator/i.test(o.n)
   ) {
     cpm = 0.05;
   } else if (/Tahoe|Suburban|Yukon|Sequoia|Expedition|Armada|QX80/i.test(o.n)) {
