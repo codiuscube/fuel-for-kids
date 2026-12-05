@@ -33,6 +33,8 @@ export const yearsOf = (S) => (HORIZONS.includes(S.years) ? S.years : 5);
 // whatever is selected as yours on the Compare tab".
 export const PRICE_MAX = 80000;
 export const PMT_MAX = 1600;
+// Odometer ceiling for the miles filter; at this value the filter is off.
+export const MILES_MAX = 150000;
 
 // SUVs first: the family prefers them (4 Dec 2026). Vans are one tap away.
 export const DEFAULT_FILTERS = {
@@ -41,6 +43,7 @@ export const DEFAULT_FILTERS = {
   must: {},
   sort: 'net',
   maxp: PRICE_MAX,
+  maxmi: MILES_MAX,
   gain: { leg2: 0, leg3: 0, cargo: 0 },
 };
 

@@ -13,6 +13,7 @@ import {
   DEFAULT_WEIGHTS,
   HORIZONS,
   PRICE_MAX,
+  MILES_MAX,
   PMT_MAX,
   baseFromSpec,
   encodeWeights,
@@ -104,6 +105,7 @@ export const parseUrl = (search) => {
     if (p.get(id) === '1') snap.F.must[id] = true;
   });
 
+  if (p.has('maxmi')) snap.F.maxmi = Math.min(MILES_MAX, Math.max(10000, int(p.get('maxmi'), MILES_MAX)));
   if (p.has('maxp')) snap.F.maxp = Math.min(PRICE_MAX, Math.max(20000, int(p.get('maxp'), PRICE_MAX)));
   if (p.has('maxm')) snap.F.maxm = Math.min(PMT_MAX, Math.max(200, int(p.get('maxm'), PMT_MAX)));
 
@@ -180,6 +182,7 @@ export const toSearch = (snap) => {
     if (F.must[id]) p.set(id, '1');
   });
   setIf(p, 'maxp', F.maxp, PRICE_MAX);
+  setIf(p, 'maxmi', F.maxmi, MILES_MAX);
   setIf(p, 'maxm', F.maxm, PMT_MAX);
   setIf(p, 'g2', F.gain.leg2, 0);
   setIf(p, 'g3', F.gain.leg3, 0);

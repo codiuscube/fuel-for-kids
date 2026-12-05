@@ -8,6 +8,8 @@ import {
   DEFAULT_WEIGHTS,
   PMT_MAX,
   PRICE_MAX,
+  MILES_MAX,
+  startMilesOf,
   SCORE_FACTORS,
   aprLabel,
   baseFromSpec,
@@ -171,6 +173,7 @@ const passesFilters = (o, F, base) => {
   if (F.must.cap && !hasCaptains(o)) return false;
   if (F.must.eff && !isEff(o)) return false;
   if (o.sticker > F.maxp) return false;
+  if (F.maxmi < MILES_MAX && startMilesOf(o) > F.maxmi) return false;
   // A hair under, to keep floating point from rejecting an exact match.
   if (GAINS.some((g) => F.gain[g.id] > 0 && o[g.id] - base[g.id] < F.gain[g.id] - 0.001)) return false;
   return true;
@@ -181,6 +184,7 @@ const activeFilterCount = (F) =>
   (F.cond !== 'all' ? 1 : 0) +
   Object.values(F.must).filter(Boolean).length +
   (F.maxp < PRICE_MAX ? 1 : 0) +
+  (F.maxmi < MILES_MAX ? 1 : 0) +
   (F.maxm < PMT_MAX ? 1 : 0) +
   GAINS.filter((g) => F.gain[g.id] > 0).length;
 
@@ -890,6 +894,11 @@ const VehicleCostView = () => {
                       Under {money(F.maxp)} <CloseIcon />
                     </button>
                   )}
+                  {F.maxmi < MILES_MAX && (
+                    <button type="button" className="fpill" onClick={() => setF((p) => ({ ...p, maxmi: MILES_MAX }))}>
+                      Under {Math.round(F.maxmi / 1000)}k mi <CloseIcon />
+                    </button>
+                  )}
                   {F.maxm < PMT_MAX && (
                     <button type="button" className="fpill" onClick={() => setF((p) => ({ ...p, maxm: PMT_MAX }))}>
                       Under {money(F.maxm)}/mo <CloseIcon />
@@ -1152,6 +1161,21 @@ const VehicleCostView = () => {
               value={F.maxp}
               onChange={(v) => setF((p) => ({ ...p, maxp: v }))}
               aria-label="Maximum asking price"
+            />
+          </div>
+
+          <div className="fgroup">
+            <h3>
+              Miles on the odometer{' '}
+              <output>{F.maxmi >= MILES_MAX ? 'Any' : `up to ${Math.round(F.maxmi / 1000)}k`}</output>
+            </h3>
+            <RangeInput
+              min={10000}
+              max={MILES_MAX}
+              step={5000}
+              value={F.maxmi}
+              onChange={(v) => setF((p) => ({ ...p, maxmi: v }))}
+              aria-label="Maximum miles"
             />
           </div>
 
