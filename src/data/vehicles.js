@@ -1256,7 +1256,7 @@ export const OPTIONS=[
  // came with them, so the links are Marketplace searches; message the seller.
  {n:"Expedition MAX XLT",y:"2024 \u00b7 66k mi \u00b7 private seller \u00b7 $39,500 OBO",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:39500,cash:0,apr:.0449,offer:"Facebook Marketplace, New Braunfels, private seller \u2014 cut from $41,500, or best offer; black leather, heated and cooled front seats, sunroof, ceramic tint, new Toyo Open Country tyres; seller says the 60k service is done (transmission, coolant, brake and differential fluids), ask for the receipts; 2nd row and 4x4 not stated, ask; private sale, so Texas taxes the higher of the price or 80% of standard presumptive value",
   awd:"4x4 or RWD not stated, ask",mpg:18,mpgLab:"18",ins:13000,res:18000,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:36.0,roof:"yes",
-  url:"https://www.facebook.com/marketplace/search/?query=2024%20Ford%20Expedition%20MAX%20XLT",lt:"Find on Marketplace"},
+  url:"https://www.facebook.com/share/1JEtLTRSxF/",lt:"View this listing"},
  {n:"Rivian R1S Adventure",y:"2023 \u00b7 51,658 mi \u00b7 Quad-Motor, Large pack \u00b7 $52,792",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:52792,cash:0,apr:.0449,offer:"City Limits Subaru, Buda \u2014 via Facebook Marketplace, listed 5 days before 7 Dec 2026; seven seats means the 2nd-row bench, like every R1S before 2027; Green over Black; listed price, ask about doc fee",
   awd:"AWD standard",kwh100:49,mpgLab:"69 MPGe",mpgBar:34,ev:true,charger:true,ins:16000,res:16500,rel:2.0,cln:4.0,
   leg2:37.6,leg3:32.8,cargo:17.7,vin:"7PDSGABA1PN009280",
