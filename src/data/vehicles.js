@@ -1252,6 +1252,16 @@ export const OPTIONS=[
   awd:"4WD on this car",mpg:17,mpgLab:"17",ins:14000,res:16000,rel:2.0,cln:2.5,leg2:42.7,leg3:36.6,cargo:27.4,
   vin:"1C4SJVBP2PS552367", url:"https://www.cars.com/vehicledetail/b9145cab-c0fc-4d8c-9c67-322a9eba1ab2/",lt:"View this listing"},
 
+ // Facebook Marketplace, sent by Cody as screenshots 7 Dec 2026. No listing links
+ // came with them, so the links are Marketplace searches; message the seller.
+ {n:"Expedition MAX XLT",y:"2024 \u00b7 ~55k mi est. \u00b7 miles not shown \u00b7 $39,500",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:39500,cash:0,apr:.0449,offer:"Facebook Marketplace, New Braunfels \u2014 cut from $41,500, listed 10 days before 7 Dec 2026; mileage was not in the screenshot, so it is modelled at 55,000 (a guess from the price), ask; XLT came with a bench or optional captains, ask; drivetrain not shown; if it is a private sale, Texas taxes the higher of the price or 80% of standard presumptive value",
+  awd:"4x4 or RWD not shown, ask",mpg:18,mpgLab:"18",ins:13000,res:20000,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:36.0,
+  url:"https://www.facebook.com/marketplace/search/?query=2024%20Ford%20Expedition%20MAX%20XLT",lt:"Find on Marketplace"},
+ {n:"Rivian R1S Adventure",y:"2023 \u00b7 51,658 mi \u00b7 Quad-Motor, Large pack \u00b7 $52,792",cat:"suv",cond:"used",seats:7,row2:"bench",sticker:52792,cash:0,apr:.0449,offer:"City Limits Subaru, Buda \u2014 via Facebook Marketplace, listed 5 days before 7 Dec 2026; seven seats means the 2nd-row bench, like every R1S before 2027; Green over Black; listed price, ask about doc fee",
+  awd:"AWD standard",kwh100:49,mpgLab:"69 MPGe",mpgBar:34,ev:true,charger:true,ins:16000,res:16500,rel:2.0,cln:4.0,
+  leg2:37.6,leg3:32.8,cargo:17.7,vin:"7PDSGABA1PN009280",
+  url:"https://www.facebook.com/marketplace/search/?query=2023%20Rivian%20R1S%20Adventure%20Buda",lt:"Find on Marketplace"},
+
  // Widened 5 Dec 2026: benches are welcome now, and so is any age, as long as
  // the odometer is under 100,000. Every one of these is a market estimate on a
  // brand search page, not a VIN: re-price on a real listing before driving out.
