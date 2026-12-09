@@ -58,7 +58,7 @@ The default view, and the one built for a phone.
 | Filter sheet | Condition, must-haves (AWD / 7 seats / 30+ mpg / minivan / SUV), **more room than yours**, max asking price, max monthly payment |
 | More room than yours | Three sliders — second-row legroom, third-row legroom, cargo — each asking for a minimum *gain* over your current car rather than an absolute figure. `+5.0"` third row means five inches more than the 2017 Pathfinder, or whatever you have picked as yours on the Compare tab. Each slider stops at the biggest gain anything on the list actually offers, and greys out when nothing beats your car on that measure; swapping the comparison car pulls any filter now out of reach back down |
 | Filter pills | Every active filter shows as a chip under the toolbar; tap the × to drop just that one |
-| Gear icon | The assumptions — down payment, miles per year, fuel price, electricity rate, plug-in share, charger install, how long you keep it (5 or 15 years), loan term |
+| Gear icon | The assumptions — down payment, miles per year, fuel price, electricity rate, plug-in share, charger install, how long you keep it (5, 10 or 15 years; every card shows all three), loan term |
 
 Each card is five scannable lines: rank, name, year and mileage, condition and
 body chips, the five-year cost as a rounded figure (`$47.9k`, not `$47,932`),

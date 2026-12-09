@@ -54,7 +54,7 @@ export const bizTaxFor = (o, S, basis) => {
 // Fifteen years is running it into the ground: no sale beyond a token value,
 // insurance easing as the car ages, repairs climbing on the same curve, and a
 // flag on the card for the year the odometer passes 250,000 miles.
-export const HORIZONS = [5, 15];
+export const HORIZONS = [5, 10, 15];
 export const LIFE_MILES = 250000;
 export const yearsOf = (S) => (HORIZONS.includes(S.years) ? S.years : 5);
 

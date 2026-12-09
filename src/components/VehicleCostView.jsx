@@ -38,6 +38,7 @@ import {
   weightMixLabel,
   sizeOf,
   matchesCat,
+  HORIZONS,
 } from '../lib/cost';
 import { cardId, hrefFor, parseUrl } from '../lib/urlState';
 import { vinOf } from '../lib/vin';
@@ -388,12 +389,24 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
         <span className="vcost">
           <span className="vnet">{shortMoney(c.net)}</span>
           <span className="vnetlab">{Y}-yr cost</span>
+          <span className="vmo">
+            ~{money(c.m)}/mo{hasPromoFinance(o) ? ` · ${c.term} mo` : ''}
+          </span>
           <span className="vask">{money(o.sticker)} ask</span>
         </span>
       </button>
 
+      {c.span && (
+        <div className="vspan" aria-label="Cost to own by how long you keep it">
+          {c.span.map(([y, v]) => (
+            <span key={y} className={y === Y ? 'on' : undefined}>
+              {y} yrs <b>{shortMoney(v)}</b>
+            </span>
+          ))}
+        </div>
+      )}
+
       <div className="vfacts">
-        <Fact value={money(c.m)} label={hasPromoFinance(o) ? `/mo · ${c.term}` : '/mo'} />
         <Fact value={o.mpgLab} label={/e$/i.test(o.mpgLab) ? '' : ' mpg'} />
         <Fact value={`${o.leg3.toFixed(1)}"`} label=" 3rd row" />
         <Fact value={o.cargo.toFixed(1)} label=" cu ft" />
@@ -638,7 +651,16 @@ const VehicleCostView = () => {
     [why],
   );
 
-  const priced = useMemo(() => OPTIONS.map((o) => ({ o, c: compute(o, S) })), [S]);
+  // Every card shows all three horizons, so price each car at 5, 10 and 15 years.
+  const priced = useMemo(
+    () =>
+      OPTIONS.map((o) => {
+        const c = compute(o, S);
+        c.span = HORIZONS.map((y) => [y, y === c.years ? c.net : compute(o, { ...S, years: y }).net]);
+        return { o, c };
+      }),
+    [S],
+  );
 
   const matching = useMemo(() => {
     const q = F.q.trim().toLowerCase();
