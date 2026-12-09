@@ -132,7 +132,7 @@ net = depreciation + interest + fuel + insurance + maintenance
 
 | Assumption | Default | Why |
 | --- | --- | --- |
-| Down payment | $10,000 | |
+| Down payment | $20,000 | Cody, 9 Dec 2026 |
 | Miles per year | 15,000 | 75,000 over five years; the Pathfinder has averaged about 11,000 since it was bought in 2022, so this is a round figure with headroom for a new school run |
 | Petrol | $3.00/gal | |
 | Electricity | $0.113/kWh | GVEC marginal rate: $0.085 generation + $0.0238 distribution, then 2% franchise fee and 1.5% city tax |
