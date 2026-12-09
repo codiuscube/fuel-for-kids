@@ -34,6 +34,7 @@ export const CITY_MILES = {
   Hutto: 74,
   Leander: 75,
   Georgetown: 76,
+  'Marble Falls': 85,
   Houston: 175,
 };
 
