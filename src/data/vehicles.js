@@ -1249,9 +1249,6 @@ export const OPTIONS=[
  {n:"GMC Yukon XL SLT",y:"2023 \u00b7 43k mi \u00b7 ask 2nd row \u00b7 2WD \u00b7 $48,441",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:48441,cash:0,apr:.0449,offer:"North Park Toyota, San Antonio \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, no accidents, 1 owner; listing does not say captains or bench, ask; listed price, ask about doc fee",
   awd:"2WD on this car \u2014 4WD was optional",mpg:17,mpgLab:"17",ins:12500,res:22000,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
   vin:"1GKS1GKD3PR465817", url:"https://www.cars.com/vehicledetail/67f6edec-3c17-4fac-9592-f6e511b3cbcc/",lt:"View this listing"},
- {n:"Chevy Suburban RST",y:"2024 \u00b7 42k mi \u00b7 ask 2nd row \u00b7 2WD \u00b7 $49,629",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:49629,cash:0,apr:.0449,offer:"Covert Hutto, Hutto \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, 1 owner, but an accident is reported, ask for the report; seating not listed; listed price, ask about doc fee",
-  awd:"2WD on this car \u2014 4WD was optional",mpg:17,mpgLab:"17",ins:12500,res:23500,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
-  vin:"1GNSCEKD1RR102808", url:"https://www.cars.com/vehicledetail/fc3f4a5d-e12c-444d-9828-6edf67363dca/",lt:"View this listing"},
  {n:"Chevy Suburban LT 4WD",y:"2023 \u00b7 40k mi \u00b7 ask 2nd row \u00b7 4WD \u00b7 $49,998",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:49998,cash:0,apr:.0449,offer:"CarMax Austin North, Austin \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; CarMax; seating not listed, ask; listed price, ask about doc fee",
   awd:"4WD on this car",mpg:17,mpgLab:"17",ins:12500,res:22500,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
   vin:"1GNSKCKD1PR466957", url:"https://www.cars.com/vehicledetail/30b2aa68-410d-4144-bd49-7b6627651ae7/",lt:"View this listing"},
@@ -1285,9 +1282,9 @@ export const OPTIONS=[
  {n:"Chevy Suburban Z71 4WD",y:"2023 · 86k mi · ask 2nd row · 5.3L · $43,884",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:43884,cash:0,apr:.0449,offer:"Covert Chevrolet Bastrop on Facebook Marketplace — sweep 9 Dec 2026; 5.3L; seating not stated, ask; listed price, ask about doc fee",
   awd:"4WD on this car",mpg:17,mpgLab:"17",ins:12500,res:17500,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
   vin:"1GNSKDKD9PR523640", url:"https://www.facebook.com/marketplace/item/1596738997982083/",lt:"View this listing"},
- {n:"Chevy Suburban RST",y:"2024 · 42k mi · captains · 5.3L · $49,926",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:49926,cash:0,apr:.0449,offer:"Facebook Marketplace — sweep 9 Dec 2026; listing says “second row bucket”; 5.3L by VIN; $49,926 is the current price (cut from $57,148 on 7 Dec; the $56,126 in the text is out of date); drivetrain not stated, ask",
-  awd:"2WD or 4WD, not stated — ask",mpg:17,mpgLab:"17",ins:12500,res:23600,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
-  url:"https://www.facebook.com/marketplace/item/933728726063524/",lt:"View this listing"},
+ {n:"Chevy Suburban RST",y:"2024 · 42k mi · captains · 5.3L · 2WD · $49,926",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:49926,cash:0,apr:.0449,offer:"Covert Chevrolet, Hutto (about 70 mi from New Braunfels), on Facebook Marketplace — sweep 9 Dec 2026; the same truck was on cars.com 4 Dec at $49,629 with an ACCIDENT REPORTED, ask for the report; clean title, 1 owner; listing says “second row bucket”; 5.3L by VIN; $49,926 is the current price (cut from $57,148 on 7 Dec; the $56,126 in the text is out of date); 2WD per the cars.com listing; listed price, ask about doc fee",
+  awd:"2WD on this car",mpg:17,mpgLab:"17",ins:12500,res:23600,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
+  vin:"1GNSCEKD1RR102808", url:"https://www.facebook.com/marketplace/item/933728726063524/",lt:"View this listing"},
 
  // Facebook Marketplace sweep, part 2, 9 Dec 2026 (60 miles of 78130): Tahoe,
  // Yukon, regular Expedition, Escalade ESV, Navigator L, plus the bench cars
