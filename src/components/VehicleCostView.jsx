@@ -36,6 +36,8 @@ import {
   row2Meta,
   row2Of,
   weightMixLabel,
+  sizeOf,
+  matchesCat,
 } from '../lib/cost';
 import { cardId, hrefFor, parseUrl } from '../lib/urlState';
 import { vinOf } from '../lib/vin';
@@ -90,7 +92,10 @@ const MUSTS = [
   { id: 'eff', label: '30+ mpg' },
   { id: 'van', label: 'Minivan only' },
   { id: 'suv', label: 'SUV only' },
+  { id: 'full', label: 'Full-size SUV' },
+  { id: 'mid', label: 'Mid-size SUV' },
 ];
+const BODY_IDS = ['van', 'suv', 'full', 'mid'];
 
 const PODIUM = [
   { label: 'Gold', cls: 'gold' },
@@ -145,7 +150,8 @@ const gainRange = (g, base) => {
 // $58,231 reads as five separate digits on a phone; $58.2k reads as one number.
 const shortMoney = (v) => (v >= 10000 ? `$${(v / 1000).toFixed(1)}k` : money(v));
 
-const bodyLabel = (cat) => (cat === 'van' ? 'Minivan' : 'SUV');
+const bodyLabel = (cat) =>
+  cat === 'van' ? 'Minivan' : cat === 'full' ? 'Full-size SUV' : cat === 'mid' ? 'Mid-size SUV' : 'SUV';
 
 // Everything a search box should reasonably match on: name, year, mileage,
 // finance note and drivetrain text all live in different fields.
@@ -162,11 +168,11 @@ const haystack = (o) => {
           : 'ask second row unverified buckets';
   const covid = covidLabel(o);
   const safe = safeLabel(o) || '';
-  return `${o.n} ${o.y} ${o.offer} ${o.awd} ${o.cat} ${o.cond} ${meta.label} ${meta.short} ${aliases}${covid ? ` ${covid} covid` : ''} ${safe}`.toLowerCase();
+  return `${o.n} ${o.y} ${o.offer} ${o.awd} ${o.cat} ${sizeOf(o) === 'full' ? 'full-size fullsize' : sizeOf(o) === 'mid' ? 'mid-size midsize' : ''} ${o.cond} ${meta.label} ${meta.short} ${aliases}${covid ? ` ${covid} covid` : ''} ${safe}`.toLowerCase();
 };
 
 const passesFilters = (o, F, base) => {
-  if (F.cat !== 'all' && o.cat !== F.cat) return false;
+  if (!matchesCat(o, F.cat)) return false;
   if (F.cond !== 'all' && o.cond !== F.cond) return false;
   if (F.must.awd && !hasAWD(o)) return false;
   if (F.must.s7 && o.seats < 7) return false;
@@ -361,7 +367,7 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
           <span className="vchips">
             <span className={o.cond === 'new' ? 'chip nw' : 'chip'}>{o.cond === 'new' ? 'New' : 'Used'}</span>
             {isSold(o) && <span className="chip warn">Sold</span>}
-            <span className="chip">{bodyLabel(o.cat)}</span>
+            <span className="chip">{bodyLabel(sizeOf(o) || o.cat)}</span>
             <span className={o.seats < 7 ? 'chip warn' : 'chip'}>{o.seats} seats</span>
             <span className={`chip ${row2.chip}`}>{row2.label}</span>
             {covid && <span className="chip warn">{covid}</span>}
@@ -651,6 +657,8 @@ const VehicleCostView = () => {
   const ranked = bestOf(matching.filter((r) => !isSold(r.o)), W) || [];
   const podiums = PODIUMS.map((p) => ({
     ...p,
+    // With one size of SUV picked, the SUV podium says which.
+    label: p.id === 'suv' && (F.cat === 'full' || F.cat === 'mid') ? bodyLabel(F.cat) : p.label,
     items: topModels(p.id === 'all' ? ranked : ranked.filter((x) => x.r.o.cat === p.id)),
   })).filter((p) => p.items.length);
   // With SUV only or Minivan only on, Overall would repeat the one podium left.
@@ -713,17 +721,17 @@ const VehicleCostView = () => {
   };
 
   const setMust = (id) => {
-    if (id === 'van' || id === 'suv') {
+    if (BODY_IDS.includes(id)) {
       setF((p) => ({ ...p, cat: p.cat === id ? 'all' : id }));
       return;
     }
     setF((p) => ({ ...p, must: { ...p.must, [id]: !p.must[id] } }));
   };
-  const mustOn = (id) => (id === 'van' || id === 'suv' ? F.cat === id : !!F.must[id]);
+  const mustOn = (id) => (BODY_IDS.includes(id) ? F.cat === id : !!F.must[id]);
   const resetFilters = () =>
     setF((p) => ({
       ...DEFAULT_FILTERS,
-      cat: 'all', // the default is SUVs; Clear all means everything
+      cat: 'all', // the default is full-size SUVs; Clear all means everything
       gain: { ...DEFAULT_FILTERS.gain },
       maxm: PMT_MAX,
       q: p.q,
@@ -880,7 +888,7 @@ const VehicleCostView = () => {
                       {F.cond === 'new' ? 'New' : 'Used'} <CloseIcon />
                     </button>
                   )}
-                  {MUSTS.filter((m) => m.id !== 'van' && m.id !== 'suv' && F.must[m.id]).map((m) => (
+                  {MUSTS.filter((m) => !BODY_IDS.includes(m.id) && F.must[m.id]).map((m) => (
                     <button key={m.id} type="button" className="fpill" onClick={() => setMust(m.id)}>
                       {m.label} <CloseIcon />
                     </button>

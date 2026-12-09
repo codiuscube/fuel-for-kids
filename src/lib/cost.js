@@ -36,9 +36,10 @@ export const PMT_MAX = 1600;
 // Odometer ceiling for the miles filter; at this value the filter is off.
 export const MILES_MAX = 150000;
 
-// SUVs first: the family prefers them (4 Dec 2026). Vans are one tap away.
+// Full-size SUVs first (Cody, 9 Dec 2026: the Palisade and Telluride are not
+// in the running for now). Mid-size SUVs and vans are one tap away.
 export const DEFAULT_FILTERS = {
-  cat: 'suv',
+  cat: 'full',
   cond: 'all',
   must: {},
   sort: 'net',
@@ -423,6 +424,16 @@ export const gcFor = (o) => {
 
 // A car is AWD unless its note says otherwise: "No AWD", "FWD only", "RWD",
 // or a specific car that is "FWD on this car" / "2WD on this car".
+// Full-size means the body-on-frame trucks: Tahoe / Suburban / Yukon / Escalade,
+// Expedition / Navigator, Sequoia, Armada / QX80, Wagoneer. Every other SUV on
+// the list (Palisade, Telluride, Pilot, Grand Highlander, GLS, X7...) is mid-size.
+const FULL_SIZE = /Tahoe|Suburban|Yukon|Escalade|Expedition|Navigator|Sequoia|Armada|QX80|Wagoneer|Lexus LX/;
+export const sizeOf = (o) => (o.cat !== 'suv' ? null : FULL_SIZE.test(o.n) ? 'full' : 'mid');
+// The body filter: 'all', 'van', 'suv', or one size of SUV.
+export const CATS = ['all', 'van', 'suv', 'full', 'mid'];
+export const matchesCat = (o, cat) =>
+  cat === 'all' ? true : cat === 'full' || cat === 'mid' ? sizeOf(o) === cat : o.cat === cat;
+
 export const hasAWD = (o) => !/No AWD|FWD only|FWD on this|RWD|2WD/i.test(o.awd);
 
 // A listing re-checked and found sold. It stays on the list for the record,
@@ -490,7 +501,8 @@ export const hasCaptains = (o) => {
 // and safety just behind, then legroom and reliability. Skipping the COVID
 // build years is a lighter thumb than it was: reliability is already scored.
 // AWD is off because the filter handles it. Drag any slider; the mix
-// renormalises to 100%. Re-set with Cody, 4 Dec 2026.
+// renormalises to 100%. Re-set with Cody, 4 Dec 2026; captains raised 11 → 18
+// on 9 Dec 2026 (benches allowed, captains strongly preferred).
 //
 // SCORE_KEYS is the wire order — it is what encodeWeights/parseWeights write
 // into the `w` link parameter, so new factors are appended, never inserted.
@@ -516,7 +528,7 @@ export const SCORE_FACTORS = [
 
 export const DEFAULT_WEIGHTS = {
   cost: 9,
-  cap: 11,
+  cap: 18,
   leg3: 11,
   rel: 8,
   awd: 0,

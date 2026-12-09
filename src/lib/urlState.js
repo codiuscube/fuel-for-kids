@@ -19,6 +19,7 @@ import {
   encodeWeights,
   parseWeights,
   weightsEqual,
+  CATS,
 } from './cost';
 
 export const TABS = ['cars', 'compare', 'notes'];
@@ -93,7 +94,7 @@ export const parseUrl = (search) => {
   if (SORT_IDS.includes(sort)) snap.F.sort = sort;
 
   const cat = p.get('cat');
-  if (cat === 'van' || cat === 'suv' || cat === 'all') snap.F.cat = cat;
+  if (CATS.includes(cat)) snap.F.cat = cat;
   // A card link from before SUVs became the default carries no cat; open it
   // across everything so a van card is not filtered out of its own link.
   else if (p.get('card')) snap.F.cat = 'all';
