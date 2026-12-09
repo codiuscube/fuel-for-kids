@@ -76,6 +76,9 @@ export const DEFAULT_FILTERS = {
   sort: 'net',
   maxp: PRICE_MAX,
   maxmi: 50000,
+  // Within 50 miles of New Braunfels (Cody, 9 Dec 2026). Cars without a place
+  // (Carvana delivery, market estimates) are never hidden by it.
+  maxdist: 50,
   gain: { leg2: 0, leg3: 0, cargo: 0 },
 };
 

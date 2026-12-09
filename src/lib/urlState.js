@@ -21,6 +21,7 @@ import {
   weightsEqual,
   CATS,
 } from './cost';
+import { DIST_MAX } from './distance';
 
 export const TABS = ['cars', 'compare', 'notes'];
 export const SORT_IDS = ['net', 'pmt', 'price', 'leg3', 'cargo', 'mpg', 'rel', 'safe', 'res'];
@@ -105,6 +106,8 @@ export const parseUrl = (search) => {
   // car is not hidden by the used / under-50k default.
   else if (p.get('card')) snap.F.cond = 'all';
   if (!p.has('maxmi') && p.get('card')) snap.F.maxmi = MILES_MAX;
+  if (p.has('dist')) snap.F.maxdist = Math.min(DIST_MAX, Math.max(10, int(p.get('dist'), DIST_MAX)));
+  else if (p.get('card')) snap.F.maxdist = DIST_MAX;
 
   MUST_IDS.forEach((id) => {
     if (p.get(id) === '1') snap.F.must[id] = true;
@@ -191,6 +194,7 @@ export const toSearch = (snap) => {
   });
   setIf(p, 'maxp', F.maxp, PRICE_MAX);
   setIf(p, 'maxmi', F.maxmi, DEFAULT_FILTERS.maxmi);
+  setIf(p, 'dist', F.maxdist, DEFAULT_FILTERS.maxdist);
   setIf(p, 'maxm', F.maxm, PMT_MAX);
   setIf(p, 'g2', F.gain.leg2, 0);
   setIf(p, 'g3', F.gain.leg3, 0);

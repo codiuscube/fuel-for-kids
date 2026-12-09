@@ -41,6 +41,7 @@ import {
   HORIZONS,
 } from '../lib/cost';
 import { cardId, hrefFor, parseUrl } from '../lib/urlState';
+import { DIST_MAX, distanceOf } from '../lib/distance';
 import { vinOf } from '../lib/vin';
 import STICKERS from '../data/stickers.json';
 import { useScrollGuard } from '../lib/scrollGuard';
@@ -169,7 +170,7 @@ const haystack = (o) => {
           : 'ask second row unverified buckets';
   const covid = covidLabel(o);
   const safe = safeLabel(o) || '';
-  return `${o.n} ${o.y} ${o.offer} ${o.awd} ${o.cat} ${sizeOf(o) === 'full' ? 'full-size fullsize' : sizeOf(o) === 'mid' ? 'mid-size midsize' : ''} ${o.cond} ${meta.label} ${meta.short} ${aliases}${covid ? ` ${covid} covid` : ''} ${safe}`.toLowerCase();
+  return `${o.n} ${o.y} ${o.offer} ${distanceOf(o).city || ''} ${o.awd} ${o.cat} ${sizeOf(o) === 'full' ? 'full-size fullsize' : sizeOf(o) === 'mid' ? 'mid-size midsize' : ''} ${o.cond} ${meta.label} ${meta.short} ${aliases}${covid ? ` ${covid} covid` : ''} ${safe}`.toLowerCase();
 };
 
 const passesFilters = (o, F, base) => {
@@ -181,6 +182,10 @@ const passesFilters = (o, F, base) => {
   if (F.must.eff && !isEff(o)) return false;
   if (o.sticker > F.maxp) return false;
   if (F.maxmi < MILES_MAX && startMilesOf(o) > F.maxmi) return false;
+  if (F.maxdist < DIST_MAX) {
+    const d = distanceOf(o).mi;
+    if (d != null && d > F.maxdist) return false;
+  }
   // A hair under, to keep floating point from rejecting an exact match.
   if (GAINS.some((g) => F.gain[g.id] > 0 && o[g.id] - base[g.id] < F.gain[g.id] - 0.001)) return false;
   return true;
@@ -192,6 +197,7 @@ const activeFilterCount = (F) =>
   Object.values(F.must).filter(Boolean).length +
   (F.maxp < PRICE_MAX ? 1 : 0) +
   (F.maxmi < MILES_MAX ? 1 : 0) +
+  (F.maxdist < DIST_MAX ? 1 : 0) +
   (F.maxm < PMT_MAX ? 1 : 0) +
   GAINS.filter((g) => F.gain[g.id] > 0).length;
 
@@ -354,6 +360,7 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
   const key = `${o.n} ${o.y}`;
   const kept = Math.round((c.res / o.sticker) * 100);
   const row2 = row2Meta(o);
+  const dist = distanceOf(o);
 
   return (
     <article className={badge ? `vcard flagged ${badgeTone || ''}` : 'vcard'} id={cid} data-card={cid}>
@@ -364,6 +371,7 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
           <span className="vname">{o.n}</span>
           <span className="vmeta">
             {o.y.replace(/ · \$[\d,]+$/, '')}
+            {dist.mi != null || dist.label === 'Carvana delivers' ? ` · ${dist.label}` : ''}
           </span>
           <span className="vchips">
             <span className={o.cond === 'new' ? 'chip nw' : 'chip'}>{o.cond === 'new' ? 'New' : 'Used'}</span>
@@ -764,6 +772,7 @@ const VehicleCostView = () => {
       cat: 'all',
       cond: 'all',
       maxmi: MILES_MAX,
+      maxdist: DIST_MAX,
       gain: { ...DEFAULT_FILTERS.gain },
       maxm: PMT_MAX,
       q: p.q,
@@ -937,6 +946,11 @@ const VehicleCostView = () => {
                   {F.maxmi < MILES_MAX && (
                     <button type="button" className="fpill" onClick={() => setF((p) => ({ ...p, maxmi: MILES_MAX }))}>
                       Under {Math.round(F.maxmi / 1000)}k mi <CloseIcon />
+                    </button>
+                  )}
+                  {F.maxdist < DIST_MAX && (
+                    <button type="button" className="fpill" onClick={() => setF((p) => ({ ...p, maxdist: DIST_MAX }))}>
+                      Within {F.maxdist} mi <CloseIcon />
                     </button>
                   )}
                   {F.maxm < PMT_MAX && (
@@ -1217,6 +1231,24 @@ const VehicleCostView = () => {
               onChange={(v) => setF((p) => ({ ...p, maxmi: v }))}
               aria-label="Maximum miles"
             />
+          </div>
+
+          <div className="fgroup">
+            <h3>
+              Distance from New Braunfels{' '}
+              <output>{F.maxdist >= DIST_MAX ? 'Any' : `within ${F.maxdist} mi`}</output>
+            </h3>
+            <RangeInput
+              min={10}
+              max={DIST_MAX}
+              step={5}
+              value={F.maxdist}
+              onChange={(v) => setF((p) => ({ ...p, maxdist: v }))}
+              aria-label="Maximum distance"
+            />
+            <p className="fine" style={{ margin: '6px 0 0' }}>
+              Driving miles to the town in the listing. Carvana delivers, so its cars always show.
+            </p>
           </div>
 
           <div className="fgroup">
