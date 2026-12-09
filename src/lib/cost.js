@@ -17,7 +17,7 @@ export const DEFAULT_ASSUMPTIONS = {
   elec: 0.55,
   charger: 1000,
   term: 60,
-  years: 5,
+  years: 10, // Cody, 9 Dec 2026: rank by ten years
   // Business write-off (Cody, 9 Dec 2026): 100% business use from purchase to
   // 31 Dec 2026, then the family car. Deducted at 30% in 2026, mostly taxed
   // back at 22% in 2027. See bizTaxFor.

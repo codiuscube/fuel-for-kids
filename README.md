@@ -148,7 +148,7 @@ net = depreciation + interest + fuel + insurance + maintenance
 | Plug-in miles on battery | 55% | |
 | Charger install | $1,000 | ~$1,600 typical install less GVEC's $600 rebate |
 | Loan term | 60 months | |
-| Horizon | 5 years | The family's history says closer to 15; both views are one tap apart |
+| Horizon | 10 years | Cody, 9 Dec 2026. Every card also shows 5 and 15 |
 
 ---
 
