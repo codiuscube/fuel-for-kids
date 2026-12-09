@@ -205,6 +205,16 @@
 //   - Not checked: two Facebook Marketplace Sequoias (login), the five dealer
 //     search-page cards, and the 50 market-estimate cards, whose prices are
 //     still the October estimates.
+//
+// 9 Dec 2026, a Facebook Marketplace sweep of full-size SUVs within 60 miles
+// of 78130 (Suburban, Yukon XL, Expedition MAX, Timberline), under 100k miles
+// and $50k, captains or seating shown in photos, clean title. Six cars added,
+// each the cheapest for its model year. Skipped: benches, over 100k, a 2023
+// Suburban LT with an open lien, and listings with no second-row photo.
+//   - Not searched yet: Tahoe, standard Yukon, Sequoia, Escalade ESV,
+//     Navigator L and non-MAX Expeditions.
+//   - Wagoneers, EV9, EX90 and Grand Cherokee L were excluded from the
+//     search on reliability (Cody, 9 Dec).
 // ---------------------------------------------------------------------------
 
 // 2026 Carnival Hybrid KFA. The 30 Sep ladder (1.90% / 48, 2.99% / 60, 3.99% /
@@ -1251,6 +1261,30 @@ export const OPTIONS=[
  {n:"Jeep Wagoneer Series II 4x4",y:"2023 \u00b7 35k mi \u00b7 ask 2nd row \u00b7 4WD \u00b7 $42,045",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:42045,cash:0,apr:.0449,offer:"San Antonio Dodge Chrysler Jeep Ram, San Antonio \u2014 cars.com sweep 4 Dec 2026, under 50k miles and $50k; clean title, no accidents, 1 owner; seating not listed, ask; listed price, ask about doc fee",
   awd:"4WD on this car",mpg:17,mpgLab:"17",ins:14000,res:16000,rel:2.0,cln:2.5,leg2:42.7,leg3:36.6,cargo:27.4,
   vin:"1C4SJVBP2PS552367", url:"https://www.cars.com/vehicledetail/b9145cab-c0fc-4d8c-9c67-322a9eba1ab2/",lt:"View this listing"},
+ // Facebook Marketplace sweep, 9 Dec 2026 (60 miles of 78130; Suburban, Yukon XL,
+ // Expedition MAX and Timberline searched, under 100k miles and $50k). Each is the
+ // cheapest qualifier for its model year and beats the card already listed. The
+ // 2023 Yukon XL SLT at $43,125 (seating and title not stated) was left out: the
+ // $38,454 2023 SLT above has captains confirmed. Expeditions: the 3.5L EcoBoost
+ // has a cam-phaser and 10-speed history, so ask for service records.
+ {n:"Expedition MAX Limited",y:"2021 · 95k mi · captains · $22,998",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:22998,cash:0,apr:.0449,offer:"Facebook Marketplace, New Braunfels — sweep 9 Dec 2026; captain’s chairs in the photos; clean title; drivetrain not stated, ask; ask for service records: cam phaser and 10-speed history",
+  awd:"4WD or RWD, not stated — ask",mpg:18,mpgLab:"18",ins:12000,res:8000,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:36.0,
+  url:"https://www.facebook.com/marketplace/item/957741920723056/",lt:"View this listing"},
+ {n:"Expedition MAX Limited",y:"2024 · 73k mi · captains · RWD · $39,344",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:39344,cash:0,apr:.0449,offer:"San Antonio dealer on Facebook Marketplace — sweep 9 Dec 2026; listing says captain’s chairs; Carfax 1-owner, clean title; listed price, ask about doc fee; ask for service records: cam phaser and 10-speed history",
+  awd:"RWD on this car",mpg:18,mpgLab:"18",ins:13000,res:17800,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:36.0,
+  url:"https://www.facebook.com/marketplace/item/1186817727116648/",lt:"View this listing"},
+ {n:"Ford Expedition Timberline 4WD",y:"2023 · 86k mi · captains · $42,912",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:42912,cash:0,apr:.0449,offer:"North Austin Nissan on Facebook Marketplace — sweep 9 Dec 2026; captain’s chairs on the dealer’s photo card; clean title; listed price, ask about doc fee; ask for service records: cam phaser and 10-speed history",
+  awd:"4WD standard",mpg:17,mpgLab:"17",ins:12500,res:17800,rel:2.5,cln:3.0,leg2:41.5,leg3:36.1,cargo:20.9,
+  url:"https://www.facebook.com/marketplace/item/902759129553125/",lt:"View this listing"},
+ {n:"GMC Yukon XL SLT 4WD",y:"2022 · 96k mi · captains · $36,690",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:36690,cash:0,apr:.0449,offer:"Facebook Marketplace, New Braunfels — sweep 9 Dec 2026; captain’s chairs in the photos; clean title; engine not stated (SLT came with the 5.3L), confirm it is not the recalled 6.2L",
+  awd:"4WD on this car",mpg:17,mpgLab:"17",ins:12500,res:14900,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
+  url:"https://www.facebook.com/marketplace/item/1137131925491013/",lt:"View this listing"},
+ {n:"Chevy Suburban Z71 4WD",y:"2023 · 86k mi · ask 2nd row · 5.3L · $43,884",cat:"suv",cond:"used",seats:7,row2:"ask",sticker:43884,cash:0,apr:.0449,offer:"Covert Chevrolet Bastrop on Facebook Marketplace — sweep 9 Dec 2026; 5.3L; seating not stated, ask; listed price, ask about doc fee",
+  awd:"4WD on this car",mpg:17,mpgLab:"17",ins:12500,res:17500,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
+  vin:"1GNSKDKD9PR523640", url:"https://www.facebook.com/marketplace/item/1596738997982083/",lt:"View this listing"},
+ {n:"Chevy Suburban RST",y:"2024 · 42k mi · captains · 5.3L · $49,926",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:49926,cash:0,apr:.0449,offer:"Facebook Marketplace — sweep 9 Dec 2026; listing says “second row bucket”; 5.3L by VIN; the description also says $56,126, so confirm the price; drivetrain not stated, ask",
+  awd:"2WD or 4WD, not stated — ask",mpg:17,mpgLab:"17",ins:12500,res:23600,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
+  url:"https://www.facebook.com/marketplace/item/933728726063524/",lt:"View this listing"},
 
  // Facebook Marketplace, sent by Cody as screenshots 7 Dec 2026. No listing links
  // came with them, so the links are Marketplace searches; message the seller.
