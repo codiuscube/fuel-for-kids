@@ -2,7 +2,7 @@
 
 A single-page React app that prices about two hundred specific three-row
 vehicles still for sale (292 cards, with the sold ones kept for the record) over
-five or fifteen years of ownership, and lets you sort and filter them on a phone.
+five, ten or fifteen years of ownership, and lets you sort and filter them on a phone.
 
 The list is a full sweep of the segment rather than a shortlist: every three-row
 nameplate sold in Texas is here, new and used, at any age, capped at 100,000
@@ -295,7 +295,7 @@ src/
   vehicle-cost.css             all styling, scoped under .vehcost, mobile first
   data/vehicles.js             the listings, spec tables, and explainer copy
   data/safety.js               IIHS / NHTSA / AEB by nameplate generation, with sources
-  lib/cost.js                  the cost model, five or fifteen years
+  lib/cost.js                  the cost model, five, ten or fifteen years
   lib/figures.js               the figures the Notes tab quotes, computed from the model
   components/
     VehicleCostView.jsx        app shell, Cars tab, sheets, cards
