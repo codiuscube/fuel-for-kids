@@ -421,7 +421,14 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
             <span>{Y > 5 ? `Worth at yr ${Y}` : 'Sell for'} {money(c.res)}</span>
             {!!c.chg && <span>Charger {money(c.chg)}</span>}
             {!!c.evfee && <span>TX EV fee {money(c.evfee)}</span>}
+            {!!c.biz.net && <span>Tax write-off −{money(c.biz.net)}</span>}
           </div>
+          {!!c.biz.net && (
+            <p className="fine" style={{ margin: '-4px 0 8px' }}>
+              {c.biz.heavy ? 'Full-size, over 6,000 lb: writes off' : 'Under 6,000 lb: write-off capped at'}{' '}
+              {money(c.biz.deduct)} · saves {money(c.biz.now)} in 2026 · {money(c.biz.back)} taxed back in 2027
+            </p>
+          )}
           <p className="fine" style={{ margin: '-4px 0 12px' }}>
             {money(c.mntWear)} oil, tires, brakes · {money(c.mntRepair)} repairs after warranty
             {c.mntKnown > 0 ? ` · ${money(c.mntKnown)} known issues` : ''} · about {endK}k miles by the end of

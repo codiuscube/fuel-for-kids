@@ -99,8 +99,16 @@ assumptions:
 
 ```
 net = depreciation + interest + fuel + insurance + maintenance
-      + charger install + Texas EV fee
+      + charger install + Texas EV fee − business tax write-off
 ```
+
+- **Business write-off** (on by default, gear icon): bought and used 100% for
+  the business until 31 Dec 2026, then the family car. Full-size SUVs (over
+  6,000 lb GVWR) write off price + tax + fees in 2026; everything else is capped
+  at $20,200 (IRC 280F). In 2027 business use drops to 50% or less, so all but
+  the 10% the slow ADS schedule allows is taxed back. Defaults: 30% now, 22%
+  back; the five-year cost keeps the difference. New and used are treated the
+  same. A planning model, not tax advice: confirm with the accountant.
 
 - **Price** is sticker plus shipping, then Texas sales tax at a flat **6.25%**
   plus **$400** in fees.
@@ -133,6 +141,7 @@ net = depreciation + interest + fuel + insurance + maintenance
 | Assumption | Default | Why |
 | --- | --- | --- |
 | Down payment | $20,000 | Cody, 9 Dec 2026 |
+| Business write-off | On, 30% now / 22% back | Cody, 9 Dec 2026 |
 | Miles per year | 15,000 | 75,000 over five years; the Pathfinder has averaged about 11,000 since it was bought in 2022, so this is a round figure with headroom for a new school run |
 | Petrol | $3.00/gal | |
 | Electricity | $0.113/kWh | GVEC marginal rate: $0.085 generation + $0.0238 distribution, then 2% franchise fee and 1.5% city tax |

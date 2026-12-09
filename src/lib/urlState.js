@@ -159,6 +159,9 @@ export const parseUrl = (search) => {
   if (p.has('elec')) S.elec = Math.min(1, Math.max(0, num(p.get('elec'), S.elec)));
   if (p.has('chg')) S.charger = Math.max(0, int(p.get('chg'), S.charger));
   if (p.has('term')) S.term = Math.max(12, int(p.get('term'), S.term));
+  if (p.has('biz')) S.biz = p.get('biz') !== '0';
+  if (p.has('tn')) S.taxNow = Math.min(0.6, Math.max(0, num(p.get('tn'), S.taxNow * 100) / 100));
+  if (p.has('tl')) S.taxLater = Math.min(0.6, Math.max(0, num(p.get('tl'), S.taxLater * 100) / 100));
   if (p.has('yr')) {
     const yr = int(p.get('yr'), S.years);
     if (HORIZONS.includes(yr)) S.years = yr;
@@ -206,6 +209,9 @@ export const toSearch = (snap) => {
   if (!almost(S.elec, D.elec)) p.set('elec', String(S.elec));
   if (S.charger !== D.charger) p.set('chg', String(S.charger));
   if (S.term !== D.term) p.set('term', String(S.term));
+  if (S.biz !== D.biz) p.set('biz', S.biz ? '1' : '0');
+  if (!almost(S.taxNow, D.taxNow)) p.set('tn', String(Math.round(S.taxNow * 100)));
+  if (!almost(S.taxLater, D.taxLater)) p.set('tl', String(Math.round(S.taxLater * 100)));
   if (S.years !== D.years) p.set('yr', String(S.years));
   if (W && !weightsEqual(W, DEFAULT_WEIGHTS)) p.set('w', encodeWeights(W));
 

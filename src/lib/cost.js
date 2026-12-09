@@ -18,6 +18,36 @@ export const DEFAULT_ASSUMPTIONS = {
   charger: 1000,
   term: 60,
   years: 5,
+  // Business write-off (Cody, 9 Dec 2026): 100% business use from purchase to
+  // 31 Dec 2026, then the family car. Deducted at 30% in 2026, mostly taxed
+  // back at 22% in 2027. See bizTaxFor.
+  biz: true,
+  taxNow: 0.3,
+  taxLater: 0.22,
+};
+
+// First-year depreciation cap for a vehicle under 6,000 lb GVWR (IRC 280F,
+// with bonus depreciation). $20,200 is the 2025 figure; the 2026 one is about
+// the same. Heavy (full-size) SUVs have no cap.
+export const LIGHT_FIRST_YEAR_CAP = 20200;
+// What the slow schedule (ADS, 5 years, half-year convention) allows in year
+// one. When business use drops to 50% or less in 2027, everything deducted
+// above this is taxed back as income.
+export const ADS_FIRST_YEAR = 0.1;
+
+// The tax effect of buying it for the business before 31 Dec and switching to
+// family use in 2027. Basis is price + sales tax + fees, less any rebate.
+// Full-size SUVs (over 6,000 lb GVWR) write off the whole basis; every other
+// car is capped. In 2027 everything above the ADS amount is recaptured at the
+// later rate. The sale after that is a personal car sold below its basis, so no
+// further tax. Ignores the value of having the money for a year.
+export const bizTaxFor = (o, S, basis) => {
+  if (!S.biz) return { now: 0, back: 0, net: 0, deduct: 0, heavy: false };
+  const heavy = sizeOf(o) === 'full';
+  const deduct = heavy ? basis : Math.min(LIGHT_FIRST_YEAR_CAP, basis);
+  const now = deduct * S.taxNow;
+  const back = Math.max(0, deduct - basis * ADS_FIRST_YEAR) * S.taxLater;
+  return { now, back, net: now - back, deduct, heavy };
 };
 
 // Ownership horizons. Five years sells the car at the published resale figure.
@@ -336,8 +366,10 @@ export const compute = (o, S) => {
   // inside the horizon. 0 means it was already past when you bought it.
   const lifeYear =
     start >= LIFE_MILES ? 0 : S.miles > 0 ? Math.ceil((LIFE_MILES - start) / S.miles) : Infinity;
+  const biz = bizTaxFor(o, S, price + tax - o.cash);
   return {
-    net: dep + interest + fuel + ins + mnt.total + chg + evfee,
+    net: dep + interest + fuel + ins + mnt.total + chg + evfee - biz.net,
+    biz,
     years: Y,
     endMiles,
     pastLife: lifeYear <= Y ? lifeYear : null,

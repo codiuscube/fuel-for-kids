@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { WHY } from '../data/vehicles';
-import { HORIZONS, money } from '../lib/cost';
+import { HORIZONS, LIGHT_FIRST_YEAR_CAP, money } from '../lib/cost';
 import RangeInput from './RangeInput';
 
 // ---------------------------------------------------------------------------
@@ -289,6 +289,46 @@ export const Assumptions = ({ S, setS, idp }) => {
           A few other specials stay locked to the term on the card.
         </p>
       </div>
+      <div className="ctrl">
+        <label>Business write-off</label>
+        <div className="seg">
+          {[
+            [true, 'On'],
+            [false, 'Off'],
+          ].map(([v, l]) => (
+            <button key={l} type="button" aria-pressed={!!S.biz === v} onClick={() => set('biz', v)}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <p className="fine" style={{ margin: '8px 0 0' }}>{WHY.biz}</p>
+      </div>
+      {S.biz && (
+        <>
+          <Slider
+            id={`${idp}taxNow`}
+            label="Tax rate, 2026 (write-off)"
+            why={`Your top rate this year. Full-size SUVs write off the whole price plus sales tax; everything else is capped at ${money(LIGHT_FIRST_YEAR_CAP)}.`}
+            out={`${Math.round(S.taxNow * 100)}%`}
+            min={10}
+            max={45}
+            step={1}
+            value={Math.round(S.taxNow * 100)}
+            onChange={(v) => set('taxNow', v / 100)}
+          />
+          <Slider
+            id={`${idp}taxLater`}
+            label="Tax rate, 2027 (paid back)"
+            why="When it becomes the family car, about 90% of the write-off is taxed back as income at next year's rate."
+            out={`${Math.round(S.taxLater * 100)}%`}
+            min={10}
+            max={45}
+            step={1}
+            value={Math.round(S.taxLater * 100)}
+            onChange={(v) => set('taxLater', v / 100)}
+          />
+        </>
+      )}
     </div>
   );
 };

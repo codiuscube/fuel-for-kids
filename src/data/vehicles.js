@@ -1923,6 +1923,8 @@ export const WHY = {
     "One-time Level 2 charger installation, charged only to the electrics and the plug-in Pacifica. Default is a typical $1,600 job less GVEC's $600 rebate.",
   evfee:
     'Texas Senate Bill 505 charges battery EVs $200 a year in road-use fees, $1,000 over five years and $3,000 over fifteen. Hybrids and plug-in hybrids are exempt.',
+  biz:
+    'Bought and used 100% for the business until 31 Dec 2026, then the family car. A full-size SUV (over 6,000 lb) writes off its whole price in 2026; mid-size SUVs and minivans are capped. Most of it is taxed back in 2027 at the lower rate, and the five-year cost keeps the difference. New and used are treated the same. Confirm with your accountant.',
   down:
     'Cash you put in on day one. It reduces the loan and therefore the interest, but not the total cost of the car. Your Pathfinder sale should fund most of this.',
   miles:
