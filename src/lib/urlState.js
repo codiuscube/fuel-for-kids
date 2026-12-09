@@ -10,6 +10,7 @@ import { OPTIONS, PRESETS, SPECS } from '../data/vehicles';
 import {
   DEFAULT_ASSUMPTIONS,
   DEFAULT_FILTERS,
+  YEAR_FLOOR,
   DEFAULT_WEIGHTS,
   HORIZONS,
   PRICE_MAX,
@@ -108,6 +109,8 @@ export const parseUrl = (search) => {
   if (!p.has('maxmi') && p.get('card')) snap.F.maxmi = MILES_MAX;
   if (p.has('dist')) snap.F.maxdist = Math.min(DIST_MAX, Math.max(10, int(p.get('dist'), DIST_MAX)));
   else if (p.get('card')) snap.F.maxdist = DIST_MAX;
+  if (p.has('yr')) snap.F.minyr = Math.min(2026, Math.max(YEAR_FLOOR, int(p.get('yr'), YEAR_FLOOR)));
+  else if (p.get('card')) snap.F.minyr = YEAR_FLOOR;
 
   MUST_IDS.forEach((id) => {
     if (p.get(id) === '1') snap.F.must[id] = true;
@@ -195,6 +198,7 @@ export const toSearch = (snap) => {
   setIf(p, 'maxp', F.maxp, PRICE_MAX);
   setIf(p, 'maxmi', F.maxmi, DEFAULT_FILTERS.maxmi);
   setIf(p, 'dist', F.maxdist, DEFAULT_FILTERS.maxdist);
+  setIf(p, 'yr', F.minyr, DEFAULT_FILTERS.minyr);
   setIf(p, 'maxm', F.maxm, PMT_MAX);
   setIf(p, 'g2', F.gain.leg2, 0);
   setIf(p, 'g3', F.gain.leg3, 0);

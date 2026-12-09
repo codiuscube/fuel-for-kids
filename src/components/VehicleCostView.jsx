@@ -5,6 +5,7 @@ import { OPTIONS, SPECS, PRESETS, WHY } from '../data/vehicles';
 import {
   DEFAULT_ASSUMPTIONS,
   DEFAULT_FILTERS,
+  YEAR_FLOOR,
   DEFAULT_WEIGHTS,
   PMT_MAX,
   PRICE_MAX,
@@ -39,6 +40,7 @@ import {
   sizeOf,
   matchesCat,
   HORIZONS,
+  modelYearOf,
 } from '../lib/cost';
 import { cardId, hrefFor, parseUrl } from '../lib/urlState';
 import { DIST_MAX, distanceOf } from '../lib/distance';
@@ -182,6 +184,7 @@ const passesFilters = (o, F, base) => {
   if (F.must.eff && !isEff(o)) return false;
   if (o.sticker > F.maxp) return false;
   if (F.maxmi < MILES_MAX && startMilesOf(o) > F.maxmi) return false;
+  if (F.minyr > YEAR_FLOOR && modelYearOf(o) < F.minyr) return false;
   if (F.maxdist < DIST_MAX) {
     const d = distanceOf(o).mi;
     if (d != null && d > F.maxdist) return false;
@@ -198,6 +201,7 @@ const activeFilterCount = (F) =>
   (F.maxp < PRICE_MAX ? 1 : 0) +
   (F.maxmi < MILES_MAX ? 1 : 0) +
   (F.maxdist < DIST_MAX ? 1 : 0) +
+  (F.minyr > YEAR_FLOOR ? 1 : 0) +
   (F.maxm < PMT_MAX ? 1 : 0) +
   GAINS.filter((g) => F.gain[g.id] > 0).length;
 
@@ -773,6 +777,7 @@ const VehicleCostView = () => {
       cond: 'all',
       maxmi: MILES_MAX,
       maxdist: DIST_MAX,
+      minyr: YEAR_FLOOR,
       gain: { ...DEFAULT_FILTERS.gain },
       maxm: PMT_MAX,
       q: p.q,
@@ -951,6 +956,11 @@ const VehicleCostView = () => {
                   {F.maxdist < DIST_MAX && (
                     <button type="button" className="fpill" onClick={() => setF((p) => ({ ...p, maxdist: DIST_MAX }))}>
                       Within {F.maxdist} mi <CloseIcon />
+                    </button>
+                  )}
+                  {F.minyr > YEAR_FLOOR && (
+                    <button type="button" className="fpill" onClick={() => setF((p) => ({ ...p, minyr: YEAR_FLOOR }))}>
+                      {F.minyr} or newer <CloseIcon />
                     </button>
                   )}
                   {F.maxm < PMT_MAX && (
@@ -1231,6 +1241,23 @@ const VehicleCostView = () => {
               onChange={(v) => setF((p) => ({ ...p, maxmi: v }))}
               aria-label="Maximum miles"
             />
+          </div>
+
+          <div className="fgroup">
+            <h3>
+              Model year <output>{F.minyr <= YEAR_FLOOR ? 'Any' : `${F.minyr} or newer`}</output>
+            </h3>
+            <RangeInput
+              min={YEAR_FLOOR}
+              max={2026}
+              step={1}
+              value={F.minyr}
+              onChange={(v) => setF((p) => ({ ...p, minyr: v }))}
+              aria-label="Oldest model year"
+            />
+            <p className="fine" style={{ margin: '6px 0 0' }}>
+              2020–2023 are COVID-era builds. 2024 stays in but scores a little lower.
+            </p>
           </div>
 
           <div className="fgroup">

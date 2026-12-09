@@ -68,6 +68,9 @@ export const MILES_MAX = 150000;
 
 // Full-size SUVs first (Cody, 9 Dec 2026: the Palisade and Telluride are not
 // in the running for now). Mid-size SUVs and vans are one tap away.
+// Oldest model year the year slider reaches; at this value it means any year.
+export const YEAR_FLOOR = 2015;
+
 export const DEFAULT_FILTERS = {
   cat: 'full',
   // Used and under 50,000 miles first (Cody, 9 Dec 2026).
@@ -79,6 +82,9 @@ export const DEFAULT_FILTERS = {
   // Within 50 miles of New Braunfels (Cody, 9 Dec 2026). Cars without a place
   // (Carvana delivery, market estimates) are never hidden by it.
   maxdist: 50,
+  // 2024 and newer (Cody, 9 Dec 2026: off COVID-era builds; 2024 is iffy but
+  // stays in, demoted by the COVID score).
+  minyr: 2024,
   gain: { leg2: 0, leg3: 0, cargo: 0 },
 };
 
@@ -653,13 +659,15 @@ export const mpgScore = (o) => clamp01(((o.mpgBar || o.mpg || 0) - 14) / 26);
 
 // 2020–2022 factory years: shutdowns, then the chip shortage, cars leaving
 // without modules, and a well-documented QC dip. 2021–2022 are the worst.
-// 2023 still carries some of that hangover. 2019 and earlier, and 2024+,
-// are treated as normal builds. Higher score = not a COVID-year car.
+// 2023 still carries a lot of that hangover, and 2024 a little (Cody, 9 Dec
+// 2026: "even 2024 is iffy"). 2019 and earlier, and 2025+, are treated as
+// normal builds. Higher score = not a COVID-year car.
 export const covidScore = (o) => {
   const y = modelYearOf(o);
   if (y === 2021 || y === 2022) return 0;
   if (y === 2020) return 0.15;
-  if (y === 2023) return 0.55;
+  if (y === 2023) return 0.35;
+  if (y === 2024) return 0.75;
   return 1;
 };
 
@@ -667,6 +675,7 @@ export const covidLabel = (o) => {
   const y = modelYearOf(o);
   if (y >= 2020 && y <= 2022) return 'COVID build';
   if (y === 2023) return '2023 QC';
+  if (y === 2024) return '2024, late hangover';
   return null;
 };
 
