@@ -760,7 +760,10 @@ const VehicleCostView = () => {
   const resetFilters = () =>
     setF((p) => ({
       ...DEFAULT_FILTERS,
-      cat: 'all', // the default is full-size SUVs; Clear all means everything
+      // The defaults are full-size, used, under 50k miles; Clear all means everything.
+      cat: 'all',
+      cond: 'all',
+      maxmi: MILES_MAX,
       gain: { ...DEFAULT_FILTERS.gain },
       maxm: PMT_MAX,
       q: p.q,

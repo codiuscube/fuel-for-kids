@@ -70,11 +70,12 @@ export const MILES_MAX = 150000;
 // in the running for now). Mid-size SUVs and vans are one tap away.
 export const DEFAULT_FILTERS = {
   cat: 'full',
-  cond: 'all',
+  // Used and under 50,000 miles first (Cody, 9 Dec 2026).
+  cond: 'used',
   must: {},
   sort: 'net',
   maxp: PRICE_MAX,
-  maxmi: MILES_MAX,
+  maxmi: 50000,
   gain: { leg2: 0, leg3: 0, cargo: 0 },
 };
 
