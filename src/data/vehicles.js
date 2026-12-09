@@ -691,7 +691,7 @@ export const OPTIONS=[
  {n:"Nissan Armada PRO-4X",y:"2026 \u00b7 4WD std \u00b7 2.9% \u00b7 $73,195",cat:"suv",cond:"new",seats:7,row2:"bench",sticker:73195,cash:0,apr:.029,offer:"SOLD 4 Dec 2026 \u2014 was Nissan of Boerne \u2014 split bench; lists $69,695 with $3,500 cash, which excludes 2.9%",
   awd:"4WD standard",mpg:17,mpgLab:"17",aw:"2026 SUV of Texas, Texas Auto Writers",awUrl:"https://usa.nissannews.com/en-US/releases/nissan-armada-pro-4x-named-2026-suv-of-texas",ins:13500,res:34500,rel:2.5,cln:3.0,leg2:39.2,leg3:32.9,cargo:20.4,
   url:"https://www.cars.com/vehicledetail/7a7ef3d8-d200-4741-962d-70a32df3121e/",lt:"View this listing"},
- {n:"Nissan Armada SL 4x4",y:"2026 \u00b7 4WD \u00b7 $59,635",cat:"suv",cond:"new",seats:7,sticker:59635,cash:0,apr:.0449,offer:"Nissan of Boerne \u2014 $59,635 all-in on 4 Dec 2026; the 2.9% ended 2 Nov, so RBFCU",
+ {n:"Nissan Armada SL 4x4",y:"2026 \u00b7 4WD \u00b7 $59,635",cat:"suv",cond:"new",seats:7,sticker:59635,cash:0,apr:.0449,aprByTerm:{36:.009},offer:"Nissan 0.9% / 36 mo through 4 Jan 2027 (U.S. News, 8 Dec), else RBFCU \u2014 Nissan of Boerne \u2014 $59,635 all-in on 4 Dec 2026 (the old 2.9% / 72 ended 2 Nov)",
   awd:"4WD standard on this build",mpg:17,mpgLab:"17",aw:"2026 SUV of Texas, Texas Auto Writers",awUrl:"https://usa.nissannews.com/en-US/releases/nissan-armada-pro-4x-named-2026-suv-of-texas",ins:13500,res:31000,rel:2.5,cln:3.0,leg2:39.2,leg3:32.9,cargo:20.4,
   vin:"JN8AY3BB8T9144929", url:"https://www.cars.com/vehicledetail/eea841f1-2b7c-4aa8-ac32-57603ec42368/",lt:"View this listing"},
  {n:"Nissan Armada SL 4x4",y:"2025 \u00b7 ~31k mi \u00b7 redesigned body",cat:"suv",cond:"used",seats:7,sticker:52590,cash:0,apr:.0449,offer:"The redesign, used",
@@ -1082,7 +1082,7 @@ export const OPTIONS=[
  {n:"Chevy Tahoe Z71 4WD",y:"2022 \u00b7 96k mi \u00b7 captains \u00b7 $36,672",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:36672,cash:0,apr:.0449,offer:"Nissan of Boerne, Boerne \u2014 cars.com sweep 4 Dec 2026; listing says \u201cSecond row bucket seats\u201d; listed price, ask about doc fee",
   awd:"4WD on this car",mpg:17,mpgLab:"17",ins:12500,res:15000,rel:3,cln:3,leg2:42,leg3:34.9,cargo:25.5,
   vin:"1GNSKPKD6NR312880", url:"https://www.cars.com/vehicledetail/dc4a7fa0-85a0-43c1-917c-26f42eedee16/",lt:"View this listing"},
- {n:"Chevy Suburban LT",y:"2027 \u00b7 new \u00b7 captains \u00b7 $71,390",cat:"suv",cond:"new",seats:7,row2:"captains",sticker:71390,cash:0,apr:.0449,offer:"AutoNation Chevrolet West Austin, Austin \u2014 cars.com sweep 4 Dec 2026; listing says \u201cSeats; Second Row Bucket\u201d; listed price, ask about doc fee",
+ {n:"Chevy Suburban LT",y:"2027 \u00b7 new \u00b7 captains \u00b7 $71,390",cat:"suv",cond:"new",seats:7,row2:"captains",sticker:71390,cash:0,apr:.0449,aprByTerm:{36:0},offer:"GM 0% / 36 mo through 4 Jan 2027 (U.S. News, 8 Dec), else RBFCU \u2014 AutoNation Chevrolet West Austin, Austin \u2014 cars.com sweep 4 Dec 2026; listing says \u201cSeats; Second Row Bucket\u201d; listed price, ask about doc fee",
   awd:"RWD on this car",mpg:17,mpgLab:"17",ins:12500,res:40000,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
   vin:"1GNS5CKD4VR106229", url:"https://www.cars.com/vehicledetail/16cf5aad-4625-409b-bc87-ccb8de95ad0b/",lt:"View this listing"},
  {n:"Chevy Suburban RST 4WD",y:"2026 \u00b7 13k mi \u00b7 captains \u00b7 $70,219",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:70219,cash:0,apr:.0449,offer:"Group 1 Chevrolet Northwest, San Antonio \u2014 cars.com sweep 4 Dec 2026; listing says \u201cSEATS, SECOND ROW BUCKET\u201d; listed price, ask about doc fee",
@@ -1753,13 +1753,13 @@ export const RELIABILITY_GROUPS = [
 
 export const FINANCE_OFFERS = [
   ['Kia EV9', '0% / 60 mo + $5,000', 'Or $10,000 cash. Do not stack.'],
-  ['Nissan Armada', 'RBFCU 4.49%', 'The 2.9% / 72 or $3,500 cash ended 2 Nov 2026. The one Armada left is priced at its listed price on RBFCU.'],
+  ['Nissan Armada', '0.9% / 36 mo (2026)', 'Through 4 Jan 2027 (U.S. News, 8 Dec 2026). 2027: 1.9% / 36, 2.9% / 60, or $3,000 holiday cash. Longer terms at RBFCU.'],
   ['Carnival 2026, hybrid and V6', '1.90% / 48 mo', 'KFA, on kia.com 4 Dec 2026. Or $1,500 cash ($2,000 on SX Prestige) + $750 bonus, at RBFCU.'],
   ['Carnival 2027, hybrid and V6', '2.90% / 48 mo', 'KFA, on kia.com 4 Dec 2026; the 60 and 72 month rungs are gone. Or $750 cash, at RBFCU.'],
   ['Telluride Hybrid 2027', '3.99% / 48 mo', 'KFA, on kia.com 4 Dec 2026. Ask about the $750 Competitive Bonus for non-Kia owners.'],
   ['Carnival, discount path', '$1,500–$2,000 off + $750', 'KFA Dealer Choice + bonus cash. Bank / KFA 4.49% sell rate.'],
   ['Grand Highlander', '4.99% / 60 mo', 'Also at 72 months.'],
-  ['Chevy / GMC full-size', '5.9% / 60 mo', 'Tahoe, Suburban, Yukon. No cash back.'],
+  ['Chevy / GMC full-size', '0% / 36 mo', 'Through 4 Jan 2027, GM Financial. Suburban 2026–27, Yukon XL 2026–27, Yukon 2026. Tahoe 2026: sources disagree (0% / 36 or 5.9% / 60), ask. 2027 Tahoe: none. $500 first-responder / military cash. Longer terms at RBFCU.'],
   ['Toyota Sienna', 'No APR special', 'Lease offer only — so RBFCU 4.49%.'],
   ['Used, any brand', 'RBFCU 4.49%', 'Same rate new or used, 60 mo or less.'],
 ];
