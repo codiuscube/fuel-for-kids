@@ -10,7 +10,7 @@ export const TAX = 0.0625;
 export const FEES = 400;
 
 export const DEFAULT_ASSUMPTIONS = {
-  down: 10000,
+  down: 20000, // Cody, 9 Dec 2026: $20k down, RBFCU pre-approval at 4.49%
   miles: 15000,
   gas: 3.0,
   kwh: 0.113,
