@@ -1528,6 +1528,22 @@ export const OPTIONS=[
  {n:"Expedition MAX XLT",y:"2024 \u00b7 60k mi \u00b7 ask 2nd row \u00b7 $35,275",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:35275,cash:0,apr:.0449,offer:"San Antonio dealer \u2014 Autotrader 9 Dec 2026; ACCIDENT OR DAMAGE REPORTED; one owner; listing names both captain\u2019s chairs and a bench, ask; no sunroof listed; ask for service records: cam phaser and 10-speed history",
   awd:"4WD or RWD, not stated \u2014 ask",mpg:18,mpgLab:"18",ins:13000,res:16100,rel:2.5,cln:3,leg2:41.5,leg3:36.1,cargo:36,
   vin:"1FMJK1J85REA78178", url:"https://www.autotrader.com/cars-for-sale/vehicle/792569308",lt:"View this listing"},
+ // 2025-26 MAX Active comparisons for the Northside offer page, Autotrader 9 Dec 2026.
+ {n:"Expedition MAX Active",y:"2025 \u00b7 53k mi \u00b7 ask 2nd row \u00b7 RWD \u00b7 $50,233",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:50233,cash:0,apr:.0449,offer:"Pleasanton dealer \u2014 Autotrader 9 Dec 2026; one owner, no accidents; seating and sunroof not checked",
+  awd:"RWD on this car",mpg:19,mpgLab:"19",ins:13000,res:25100,rel:2.5,cln:3,leg2:41.1,leg3:36.5,cargo:36.1,
+  vin:"1FMJK1H80SEA36089", url:"https://www.autotrader.com/cars-for-sale/vehicle/797177048",lt:"View this listing"},
+ {n:"Expedition MAX Active",y:"2025 \u00b7 32k mi \u00b7 ask 2nd row \u00b7 RWD \u00b7 $51,113",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:51113,cash:0,apr:.0449,offer:"Conroe dealer (Houston area) \u2014 Autotrader 9 Dec 2026; one owner, no accidents; seating and sunroof not checked",
+  awd:"RWD on this car",mpg:19,mpgLab:"19",ins:13000,res:25600,rel:2.5,cln:3,leg2:41.1,leg3:36.5,cargo:36.1,
+  vin:"1FMJK1H85SEA29462", url:"https://www.autotrader.com/cars-for-sale/vehicle/786469346",lt:"View this listing"},
+ {n:"Expedition MAX Active",y:"2025 \u00b7 22k mi \u00b7 ask 2nd row \u00b7 4WD \u00b7 $55,218",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:55218,cash:0,apr:.0449,offer:"Houston dealer \u2014 Autotrader 9 Dec 2026; one owner, no accidents; seating and sunroof not checked",
+  awd:"4WD on this car",mpg:18,mpgLab:"18",ins:13000,res:27600,rel:2.5,cln:3,leg2:41.1,leg3:36.5,cargo:36.1,
+  vin:"1FMJK1J82SEA38968", url:"https://www.autotrader.com/cars-for-sale/vehicle/793684244",lt:"View this listing"},
+ {n:"Expedition MAX Active",y:"2025 \u00b7 14k mi \u00b7 ask 2nd row \u00b7 RWD \u00b7 $54,777",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:54777,cash:0,apr:.0449,offer:"Plano dealer \u2014 Autotrader 9 Dec 2026; one owner, no accidents; seating and sunroof not checked",
+  awd:"RWD on this car",mpg:19,mpgLab:"19",ins:13000,res:27400,rel:2.5,cln:3,leg2:41.1,leg3:36.5,cargo:36.1,
+  vin:"1FMJK1H81SEA56416", url:"https://www.autotrader.com/cars-for-sale/vehicle/796562919",lt:"View this listing"},
+ {n:"Expedition MAX Active",y:"2026 \u00b7 2k mi \u00b7 ask 2nd row \u00b7 $64,308",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:64308,cash:0,apr:.0449,offer:"Dealer about 99 mi away \u2014 Autotrader 9 Dec 2026; nearly new; seating and sunroof not checked",
+  awd:"4WD or RWD, not stated \u2014 ask",mpg:18,mpgLab:"18",ins:13000,res:35400,rel:2.5,cln:3,leg2:41.1,leg3:36.5,cargo:36.1,
+  url:"https://www.autotrader.com/cars-for-sale/vehicle/770735687",lt:"View this listing"},
  // Carvana 2024 Expedition sweep (captain’s-chair filter) and Autotrader dealer search
  // within 75 mi of 78130, 9 Dec 2026 (evening).
  {n:"Expedition MAX Limited",y:"2024 \u00b7 55k mi \u00b7 captains \u00b7 sunroof \u00b7 RWD \u00b7 $41,990 \u00b7 +$1,590 shipping",cat:"suv",cond:"used",seats:7,row2:"captains",sticker:41990,ship:1590,cash:0,apr:.0449,offer:"Carvana \u2014 sweep 9 Dec 2026; captain\u2019s chairs per Carvana\u2019s filter and feature list; sunroof confirmed in Carvana\u2019s photos; fixed price, 7-day return; ask for service records: cam phaser and 10-speed history",

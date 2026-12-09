@@ -37,6 +37,9 @@ export const CITY_MILES = {
   'Marble Falls': 85,
   Devine: 60,
   Killeen: 110,
+  Pleasanton: 52,
+  Conroe: 165,
+  Plano: 245,
   Houston: 175,
 };
 
