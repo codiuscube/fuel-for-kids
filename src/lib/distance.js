@@ -35,6 +35,8 @@ export const CITY_MILES = {
   Leander: 75,
   Georgetown: 76,
   'Marble Falls': 85,
+  Devine: 60,
+  Killeen: 110,
   Houston: 175,
 };
 
