@@ -186,22 +186,24 @@ export const warrantyOf = (o) => {
   if (kiaHyundai(o)) {
     return { bumperY: 5, bumperM: 60000, ptY: 5, ptM: 60000 };
   }
-  // GM's 3.0L Duramax carries 5 years / 100,000 miles on the powertrain, not
-  // the 60,000 of its gas engines (the 2025 Suburban LT Duramax's window
-  // sticker, read 9 Dec 2026).
+  // GM's Duramax diesels add a separate 5 years / 100,000 miles on the engine
+  // alone (engM). The transmission and the rest of the powertrain stay on the
+  // usual 5 years / 60,000 (GM's warranty booklets, checked 9 Dec 2026).
   if (o.diesel && /Chevy|Chevrolet|GMC|Cadillac|Duramax/i.test(o.n)) {
-    return { bumperY: 3, bumperM: 36000, ptY: 5, ptM: 100000 };
+    return { bumperY: 3, bumperM: 36000, ptY: 5, ptM: 60000, engM: 100000 };
   }
   return { bumperY: 3, bumperM: 36000, ptY: 5, ptM: 60000 };
 };
 
 // Share of unscheduled repairs you actually pay. Tires, brakes and
 // deductibles still land on you during bumper coverage (~22%). After bumper
-// but inside powertrain, engine/trans work is covered (~62% paid). After
-// that you pay all of it.
+// but inside powertrain, engine/trans work is covered (~62% paid). With only
+// the engine still covered (a GM diesel between 60,000 and 100,000 miles),
+// about half of that cover is left (~81% paid). After that you pay all of it.
 const unscheduledPay = (w, age, odo) => {
   if (age < w.bumperY && odo < w.bumperM) return 0.22;
   if (age < w.ptY && odo < w.ptM) return 0.62;
+  if (w.engM && age < w.ptY && odo < w.engM) return 0.81;
   return 1;
 };
 

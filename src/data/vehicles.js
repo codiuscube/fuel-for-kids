@@ -1395,7 +1395,7 @@ export const OPTIONS=[
  {n:"Chevy Suburban LS",y:"2025 \u00b7 33k mi \u00b7 ask 2nd row \u00b7 5.3L \u00b7 $51,995",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:51995,cash:0,apr:.0449,offer:"New Braunfels dealer on cars.com \u2014 sweep 9 Dec 2026; seating not listed; LS is usually a bench, ask; listed price, ask about doc fee",
   awd:"RWD on this car \u2014 NHTSA decodes the VIN as 4x2",mpg:17,mpgLab:"17",ins:13000,res:26000,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,
   vin:"1GNS5BRDXSR149484", url:"https://www.cars.com/vehicledetail/472d448d-11d9-4fe1-961d-7fb3067c3f15/",lt:"View this listing"},
- {n:"Chevy Suburban LT Duramax",y:"2025 \u00b7 26k mi \u00b7 captains \u00b7 3.0L diesel \u00b7 RWD \u00b7 $55,220",cat:"suv",diesel:true,cond:"used",seats:7,row2:"captains",sticker:55220,cash:0,apr:.0449,offer:"Austin dealer on cars.com \u2014 sweep 9 Dec 2026; GM window sticker (MSRP $72,985): Comfort Package (heated 2nd-row captain\u2019s chairs, power-fold 3rd row, 10-speaker Bose surround, heated wheel, memory seat), panoramic sunroof, Max Trailering, Radiant Red; 23 mpg; diesel powertrain warranty 5 yr/100k; listed price, ask about doc fee",
+ {n:"Chevy Suburban LT Duramax",y:"2025 \u00b7 26k mi \u00b7 captains \u00b7 3.0L diesel \u00b7 RWD \u00b7 $55,220",cat:"suv",diesel:true,cond:"used",seats:7,row2:"captains",sticker:55220,cash:0,apr:.0449,offer:"Austin dealer on cars.com \u2014 sweep 9 Dec 2026; GM window sticker (MSRP $72,985): Comfort Package (heated 2nd-row captain\u2019s chairs, power-fold 3rd row, 10-speaker Bose surround, heated wheel, memory seat), panoramic sunroof, Max Trailering, Radiant Red; 23 mpg; diesel engine warranty 5 yr/100k (the transmission stays at 5 yr/60k); listed price, ask about doc fee",
   awd:"RWD on this car",mpg:23,mpgLab:"23",ins:13000,res:27600,rel:3,cln:3,leg2:42,leg3:36.7,cargo:41.5,roof:"dual",
   vin:"1GNS5CR83SR261634", url:"https://www.cars.com/vehicledetail/0ec5bc77-8dba-4d6f-8bd2-295db154bec9/",lt:"View this listing"},
  {n:"Chevy Suburban LS",y:"2026 \u00b7 38k mi \u00b7 ask 2nd row \u00b7 5.3L \u00b7 RWD \u00b7 $55,675",cat:"suv",cond:"used",seats:8,row2:"ask",sticker:55675,cash:0,apr:.0449,offer:"Austin dealer on cars.com \u2014 sweep 9 Dec 2026; seating not listed; LS is usually a bench, ask; listed price, ask about doc fee",
@@ -1933,17 +1933,21 @@ export const KNOWN=[
  ]},
  // The 3.0L Duramax diesel (9 Dec 2026). Matched on the name, so a diesel card
  // must say Duramax or diesel in it.
- {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2020,2022],items:[
+ // The SUVs kept the LM2 through 2024 and got the LZ0 for 2025 (pickups changed
+ // in 2023).
+ {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2020,2024],items:[
   {c:"Oil pump belt (scheduled)",at:[140,160],usd:3000,p:1,pt:false,eng:/Duramax|diesel/i,
    src:"The LM2's oil pump runs off a belt at the back of the engine, replaced at 150,000 miles; the belt is cheap but the transmission has to come out, about $1,500\u20133,500"},
  ]},
- {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2023,2026],items:[
+ {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2025,2026],items:[
   {c:"Oil pump belt (scheduled)",at:[190,210],usd:3000,p:1,pt:false,eng:/Duramax|diesel/i,
-   src:"The LZ0 (2023 on) stretches the oil pump belt interval to 200,000 miles; same transmission-out job, about $1,500\u20133,500. Inside a ten-year hold at 15,000 miles a year only if you buy past 50,000"},
+   src:"The LZ0 (2025 on in the SUVs) stretches the oil pump belt interval to 200,000 miles; same transmission-out job, about $1,500\u20133,500. Inside a ten-year hold at 15,000 miles a year only if you buy past 50,000"},
  ]},
  {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2020,2026],items:[
   {c:"Diesel emissions parts (DEF, SCR, DPF)",at:[60,200],usd:2000,p:.45,pt:false,eng:/Duramax|diesel/i,
    src:"DEF heaters, pumps and NOx sensors are the 3.0L Duramax's most reported repair across all years, and a clogged particulate filter needs a cleaning or a new one; a sensor or pump runs $500\u20131,500, a filter $3,000 and up. Owner reports and repair guides, not a GM bulletin; check what GM's emissions warranty still covers"},
+  {c:"Coolant control valve",at:[30,150],usd:1100,p:.25,pt:false,eng:/Duramax|diesel/i,
+   src:"GM bulletin 25-NA-185 (version 4, Oct 2026) covers 2021\u20132027 LM2 and LZ0 SUVs: the valve fails, sets P1098 and runs the fans after shutdown. GM's special coverage is for certain pickups, so on an SUV past 36,000 miles it is yours; 3.5 hours' labour plus the valve and an ECM update, about $1,100 (my estimate)"},
  ]},
  {m:/Tahoe|Suburban|Yukon/,y:[2021,2026],items:[
   {c:"L87 6.2L engine, second failure",at:[30,150],usd:13000,p:.015,pt:true,eng:/6\.2|Denali|AT4|High Country/i,
