@@ -21,6 +21,7 @@ import {
   knownStatus,
   gcFor,
   hasAWD,
+  driveLabel,
   hasCaptains,
   hasPromoFinance,
   isEff,
@@ -87,7 +88,7 @@ const SORTS = [
 ];
 
 const MUSTS = [
-  { id: 'awd', label: 'AWD available', hint: 'Offered on the model — confirm on the listing' },
+  { id: 'awd', label: 'AWD or 4WD', hint: 'Either counts. Hides cars whose drivetrain is unknown.' },
   { id: 's7', label: '7 seats' },
   {
     id: 'cap',
@@ -173,7 +174,7 @@ const haystack = (o) => {
           : 'ask second row unverified buckets';
   const covid = covidLabel(o);
   const safe = safeLabel(o) || '';
-  return `${o.n} ${o.y} ${o.offer} ${distanceOf(o).city || ''} ${o.awd} ${o.cat} ${sizeOf(o) === 'full' ? 'full-size fullsize' : sizeOf(o) === 'mid' ? 'mid-size midsize' : ''} ${o.cond} ${meta.label} ${meta.short} ${aliases}${covid ? ` ${covid} covid` : ''} ${safe}`.toLowerCase();
+  return `${o.n} ${o.y} ${o.offer} ${distanceOf(o).city || ''} ${o.awd}${hasAWD(o) ? ' awd 4wd 4x4' : ''} ${o.cat} ${sizeOf(o) === 'full' ? 'full-size fullsize' : sizeOf(o) === 'mid' ? 'mid-size midsize' : ''} ${o.cond} ${meta.label} ${meta.short} ${aliases}${covid ? ` ${covid} covid` : ''} ${safe}`.toLowerCase();
 };
 
 const passesFilters = (o, F, base) => {
@@ -396,7 +397,7 @@ const CostCard = ({ o, c, base, rank, badge, badgeTone, open, onToggle, cid }) =
                 {aprLabel(c.apr)} · {c.term} mo
               </span>
             )}
-            {hasAWD(o) && <span className="chip">AWD</span>}
+            {hasAWD(o) && <span className="chip">{driveLabel(o)}</span>}
           </span>
         </span>
         <span className="vcost">

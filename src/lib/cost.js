@@ -476,7 +476,11 @@ export const CATS = ['all', 'van', 'suv', 'full', 'mid'];
 export const matchesCat = (o, cat) =>
   cat === 'all' ? true : cat === 'full' || cat === 'mid' ? sizeOf(o) === cat : o.cat === cat;
 
-export const hasAWD = (o) => !/No AWD|FWD only|FWD on this|RWD|2WD/i.test(o.awd);
+// AWD and 4WD count the same (Cody, 9 Dec 2026). A drivetrain nobody has
+// confirmed ("not stated", bare "ask") counts as neither.
+export const hasAWD = (o) => !/No AWD|FWD only|FWD on this|RWD|2WD|not stated|^ask$/i.test(o.awd);
+// What the card chip says: trucks are 4WD, everything else AWD.
+export const driveLabel = (o) => (/4WD|4x4|four.wheel/i.test(o.awd) ? '4WD' : 'AWD');
 
 // A listing re-checked and found sold. It stays on the list for the record,
 // but it should not win the podium — you cannot buy it.
@@ -566,7 +570,7 @@ export const SCORE_FACTORS = [
   { id: 'leg3', label: 'Legroom, 2nd and 3rd rows', short: 'legroom' },
   { id: 'rel', label: 'Reliability', short: 'reliability' },
   { id: 'safe', label: 'Crash safety and auto braking', short: 'safety' },
-  { id: 'awd', label: 'AWD available', short: 'AWD' },
+  { id: 'awd', label: 'AWD or 4WD', short: 'AWD/4WD' },
   { id: 'cargo', label: 'Cargo behind 3rd', short: 'cargo' },
   { id: 'cln', label: 'Easy to clean', short: 'cleanability' },
   { id: 'roof', label: 'Sunroof', short: 'sunroof' },
