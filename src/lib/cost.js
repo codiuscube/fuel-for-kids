@@ -544,7 +544,14 @@ export const hasCaptains = (o) => {
 // build years is a lighter thumb than it was: reliability is already scored.
 // AWD is off because the filter handles it. Drag any slider; the mix
 // renormalises to 100%. Re-set with Cody, 4 Dec 2026; captains raised 11 → 18
-// on 9 Dec 2026 (benches allowed, captains strongly preferred).
+// on 9 Dec 2026 (benches allowed, captains strongly preferred). Sunroof raised
+// 2 → 5 the same day: Cody and Chelsea now name it alongside captains, and at 2
+// it was worth about $4,700 of ten-year cost against captains' $42,000.
+//
+// Each weight runs 0 to WEIGHT_MAX. It was 10 until 9 Dec 2026, which the
+// captains and legroom defaults had outgrown: the slider could not show 18,
+// and any shared link (written as soon as one slider moved) came back with
+// both cut to 10, taking captains from 19% of the mix to 11%.
 //
 // SCORE_KEYS is the wire order — it is what encodeWeights/parseWeights write
 // into the `w` link parameter, so new factors are appended, never inserted.
@@ -568,6 +575,8 @@ export const SCORE_FACTORS = [
   { id: 'suv', label: 'SUV over minivan (looks)', short: 'SUV look' },
 ];
 
+export const WEIGHT_MAX = 20;
+
 export const DEFAULT_WEIGHTS = {
   cost: 9,
   cap: 18,
@@ -576,7 +585,7 @@ export const DEFAULT_WEIGHTS = {
   awd: 0,
   cargo: 8,
   cln: 3,
-  roof: 2,
+  roof: 5,
   gc: 3,
   covid: 6,
   mpg: 3,
@@ -701,7 +710,7 @@ export const parseWeights = (raw) => {
   }
   const W = {};
   SCORE_KEYS.forEach((k, i) => {
-    W[k] = Math.max(0, Math.min(10, parts[i]));
+    W[k] = Math.max(0, Math.min(WEIGHT_MAX, parts[i]));
   });
   return W;
 };

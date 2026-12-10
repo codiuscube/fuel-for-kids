@@ -37,6 +37,7 @@ import {
   row2Meta,
   row2Of,
   weightMixLabel,
+  WEIGHT_MAX,
   sizeOf,
   matchesCat,
   HORIZONS,
@@ -1327,7 +1328,7 @@ const VehicleCostView = () => {
                 <RangeInput
                   id={`w-${f.id}`}
                   min={0}
-                  max={10}
+                  max={WEIGHT_MAX}
                   step={1}
                   value={W[f.id] || 0}
                   onChange={(v) => setWeight(f.id, v)}

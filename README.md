@@ -68,9 +68,11 @@ money goes. **Details** expands the full cost breakdown, the versus-your-car
 specs, drivetrain and ground clearance, and the listing link.
 
 A **Best overall** strip sits at the top of the list and can be hidden. It is
-a weighted mix you can drag: captain's chairs and skipping COVID build years
-lead the default, with seven seats, crash safety, overall legroom, cost and
-reliability just behind, then cleanability, sunroof, fuel economy and clearance.
+a weighted mix you can drag, each factor from 0 to 20. Captain's chairs lead
+the default by a wide margin (18%), then legroom in the second and third rows
+(11%); five-year cost, seven seats and crash safety (9% each); reliability and
+cargo behind the third row (8%); skipping COVID build years and the SUV look
+(6%); the sunroof (5%); and cleanability, fuel economy and clearance (3% each).
 Safety is IIHS award, the IIHS rear-seat (updated moderate overlap) result, NHTSA
 stars and whether automatic emergency braking is standard, from
 `src/data/safety.js`, with a confidence label on every card. Seven seats and
