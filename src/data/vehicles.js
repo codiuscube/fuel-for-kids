@@ -1931,6 +1931,20 @@ export const KNOWN=[
   {c:"A/C condenser",at:[50,120],usd:1200,p:.45,pt:false,
    src:"GM Special Coverage 17336 \u2014 thermal cycling cracks the condenser at the bracket weld"},
  ]},
+ // The 3.0L Duramax diesel (9 Dec 2026). Matched on the name, so a diesel card
+ // must say Duramax or diesel in it.
+ {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2020,2022],items:[
+  {c:"Oil pump belt (scheduled)",at:[140,160],usd:3000,p:1,pt:false,eng:/Duramax|diesel/i,
+   src:"The LM2's oil pump runs off a belt at the back of the engine, replaced at 150,000 miles; the belt is cheap but the transmission has to come out, about $1,500\u20133,500"},
+ ]},
+ {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2023,2026],items:[
+  {c:"Oil pump belt (scheduled)",at:[190,210],usd:3000,p:1,pt:false,eng:/Duramax|diesel/i,
+   src:"The LZ0 (2023 on) stretches the oil pump belt interval to 200,000 miles; same transmission-out job, about $1,500\u20133,500. Inside a ten-year hold at 15,000 miles a year only if you buy past 50,000"},
+ ]},
+ {m:/Tahoe|Suburban|Yukon|Escalade/,y:[2020,2026],items:[
+  {c:"Diesel emissions parts (DEF, SCR, DPF)",at:[60,200],usd:2000,p:.45,pt:false,eng:/Duramax|diesel/i,
+   src:"DEF heaters, pumps and NOx sensors are the 3.0L Duramax's most reported repair across all years, and a clogged particulate filter needs a cleaning or a new one; a sensor or pump runs $500\u20131,500, a filter $3,000 and up. Owner reports and repair guides, not a GM bulletin; check what GM's emissions warranty still covers"},
+ ]},
  {m:/Tahoe|Suburban|Yukon/,y:[2021,2026],items:[
   {c:"L87 6.2L engine, second failure",at:[30,150],usd:13000,p:.015,pt:true,eng:/6\.2|Denali|AT4|High Country/i,
    src:"Recall 25V274 re-oils or replaces L87s built Mar 2021 \u2013 May 2024 free; NHTSA opened EA26005 on 20 Aug 2026 over 499 complaints of engines failing again after that remedy. Priced here is the second failure, not the first \u2014 GM pays for the first"},

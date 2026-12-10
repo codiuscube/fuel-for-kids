@@ -186,6 +186,12 @@ export const warrantyOf = (o) => {
   if (kiaHyundai(o)) {
     return { bumperY: 5, bumperM: 60000, ptY: 5, ptM: 60000 };
   }
+  // GM's 3.0L Duramax carries 5 years / 100,000 miles on the powertrain, not
+  // the 60,000 of its gas engines (the 2025 Suburban LT Duramax's window
+  // sticker, read 9 Dec 2026).
+  if (o.diesel && /Chevy|Chevrolet|GMC|Cadillac|Duramax/i.test(o.n)) {
+    return { bumperY: 3, bumperM: 36000, ptY: 5, ptM: 100000 };
+  }
   return { bumperY: 3, bumperM: 36000, ptY: 5, ptM: 60000 };
 };
 
@@ -228,6 +234,13 @@ const mileFactor = (odo) => {
 // AAA's 2025 "maintenance, repair and tires" average is about 11¢/mile, but
 // that figure includes a prepaid extended warranty; this is the wear-item
 // slice only, with bigger tires costing more.
+// What a diesel costs per mile on top of the same truck with a gas engine,
+// before any repairs (9 Dec 2026, owner reports and GM's schedule for the 3.0L
+// Duramax): DEF at about 2,000 miles a gallon and $5 a gallon ($0.0025); fuel
+// filters every 30,000 miles at about $200 ($0.0067); and oil changes about $25
+// dearer every 7,500 miles ($0.0033). About $190 a year at 15,000 miles.
+export const DIESEL_CPM = 0.0125;
+
 const scheduledCpm = (o) => {
   let cpm;
   if (o.ev) cpm = 0.018;
@@ -240,6 +253,7 @@ const scheduledCpm = (o) => {
   } else if (o.cat === 'van') cpm = 0.026;
   else cpm = 0.03;
   if (/\d+"?\s*lift|\b35s\b|on 35/i.test(`${o.y} ${o.n}`)) cpm *= 1.35;
+  if (o.diesel) cpm += DIESEL_CPM;
   return cpm;
 };
 
